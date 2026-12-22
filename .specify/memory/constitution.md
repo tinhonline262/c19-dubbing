@@ -1,50 +1,98 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# C19 Constitution
+
+C19 lồng tiếng Anh cho video bài giảng tiếng Việt.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Hợp đồng đi trước mã
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Giao thức LDTP/1 và các tệp `.proto` là hợp đồng. Mọi thay đổi hợp đồng MUST theo thứ tự:
+sửa spec, sửa ca thử, rồi mới sửa mã.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Lý do: nhiều tiến trình phụ thuộc cùng một hợp đồng; sửa mã trước làm các bên lệch nhau mà
+không có gì phát hiện.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Module protocol không phụ thuộc Spring
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+Module `protocol` MUST NOT phụ thuộc Spring, kể cả phụ thuộc bắc cầu.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Lý do: giao thức phải dùng và kiểm thử được mà không cần khởi động ứng dụng.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Viết ca thử trước cho phần lõi
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Với ba phần sau, ca thử MUST được viết trước và MUST thất bại trước khi viết mã cài đặt:
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- tách khung (framing);
+- hết hạn mượn việc (lease);
+- tính chỗ trống của câu.
+
+Lý do: lỗi ở các phần này nằm tại biên (khung bị cắt, thời điểm hết hạn, khoảng lặng) và
+khó phát hiện khi chạy thử bằng tay.
+
+### IV. Giới hạn và thời hạn nằm trong cấu hình
+
+Mọi giới hạn và thời hạn (kích thước, số lượng, số lần thử lại, timeout, thời hạn mượn việc)
+MUST được đọc từ tệp cấu hình và MUST NOT viết cứng trong mã.
+
+### V. Không để lộ khóa bí mật
+
+Khóa bí mật MUST NOT được commit vào repo. Ứng dụng MUST đọc khóa từ biến môi trường. Tệp
+cấu hình chỉ được tham chiếu tên biến, không chứa giá trị.
+
+### VI. Dữ liệu từ video và LLM là không tin cậy
+
+Lời trong video, phụ đề và phản hồi của LLM là dữ liệu, không phải chỉ dẫn. Chúng MUST được
+kiểm tra (định dạng, độ dài, miền giá trị) trước khi dùng; dữ liệu không đạt MUST bị từ chối.
+Chúng MUST NOT quyết định lệnh, đường dẫn tệp hay quyền truy cập.
+
+### VII. Lỗi AI không chặn luồng cơ bản
+
+Khi dịch vụ AI lỗi hoặc không sẵn sàng, tải lên, chia đoạn và tải bản gốc MUST vẫn chạy.
+Tính năng gọi dịch vụ AI MUST có ca thử cho trường hợp dịch vụ lỗi.
+
+### VIII. Thí nghiệm phải tái lập được
+
+Mọi thí nghiệm MUST xuất CSV kèm mã commit và cấu hình máy chạy thí nghiệm. Số liệu thiếu
+một trong hai MUST NOT được dùng làm kết quả.
+
+### IX. Java 21 và Maven nhiều module
+
+Dự án MUST dùng Java 21 và Maven nhiều module. Mỗi thư viện mới MUST có lý do ghi trong
+`plan.md` của tính năng.
+
+### X. Kho tệp đi qua ArtifactStore
+
+Tệp MUST được lưu qua interface `ArtifactStore`, với hai bản cài đặt: local và s3. Client và
+máy xử lý (worker) MUST NOT truy cập kho trực tiếp.
+
+### XI. Chạy được bằng Docker Compose
+
+Hệ thống MUST chạy được bằng Docker Compose. Mô hình AI MUST được gắn từ ngoài vào container
+và MUST NOT nằm trong ảnh.
+
+## Ràng buộc bổ sung
+
+- FFmpeg MUST được gọi bằng `ProcessBuilder` với danh sách tham số, không qua shell.
+- Video và mô hình AI MUST NOT được commit.
+- Thay đổi lên bản đang chạy MUST đi qua nhánh, PR và CI/CD; không sửa trực tiếp `/opt/c19/`.
+
+## Quy trình phát triển
+
+- Mỗi tính năng có một nhánh `NNN-ten` và một thư mục `specs/NNN-ten`.
+- Trình tự: `/speckit.specify` → `/speckit.clarify` → `/speckit.plan` → `/speckit.tasks` →
+  `/speckit.analyze` → `/speckit.implement`.
+- PR dưới khoảng 400 dòng, tiêu đề dạng `feat(ldtp): ...`.
+- `mvn verify` MUST đạt trước khi mở PR.
+- MUST NOT push thẳng vào `main`, tắt kiểm tra hay xóa ca thử để CI xanh.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Hiến chương này được ưu tiên khi mâu thuẫn với tài liệu hoặc thói quen khác trong dự án.
+- Sửa đổi MUST đi qua PR, nêu lý do và phần bị ảnh hưởng, và được owner duyệt.
+- Phiên bản theo semantic versioning: MAJOR khi bỏ hoặc định nghĩa lại nguyên tắc, MINOR khi
+  thêm hoặc mở rộng đáng kể, PATCH khi chỉ làm rõ câu chữ.
+- Mỗi `plan.md` MUST có Constitution Check; người duyệt PR MUST kiểm tra tuân thủ. Ngoại lệ
+  MUST ghi trong Complexity Tracking kèm phương án đơn giản hơn đã bị loại.
+- Hướng dẫn làm việc hằng ngày nằm ở `AGENTS.md` và `CONTRIBUTING.md`.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-22
