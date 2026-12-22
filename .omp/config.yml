@@ -1,0 +1,3 @@
+# Hỏi trước khi chạy lệnh; đọc và sửa tệp thì không hỏi
+tools:
+  approvalMode: write

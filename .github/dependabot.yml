@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}
+    groups: {actions: {patterns: ["*"]}}
+  - package-ecosystem: maven
+    directory: /
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}
+    groups: {maven: {update-types: [minor, patch]}}
+  - package-ecosystem: docker
+    directory: /deploy
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7}

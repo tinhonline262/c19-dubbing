@@ -1,0 +1,10 @@
+name: Tính năng
+description: Việc mới, sẽ thành một spec
+labels: [feature]
+body:
+  - type: textarea
+    attributes: {label: Người dùng cần gì}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Thế nào là xong}
+    validations: {required: true}

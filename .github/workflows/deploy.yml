@@ -1,0 +1,71 @@
+name: deploy
+# main -> build ảnh -> staging. Tag vX.Y.Z -> đưa đúng ảnh đó lên production.
+on:
+  push:
+    branches: [main]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+permissions: {}
+
+jobs:
+  build:
+    if: vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: {contents: read, packages: write}
+    strategy:
+      matrix: {module: [coordinator, worker]}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - id: name
+        run: echo "prefix=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: deploy/${{ matrix.module }}.Dockerfile
+          push: true
+          tags: ${{ steps.name.outputs.prefix }}-${{ matrix.module }}:sha-${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            c19.app=true
+          cache-from: type=gha,scope=${{ matrix.module }}
+          cache-to: type=gha,scope=${{ matrix.module }},mode=max
+
+  staging:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: {packages: read}
+    environment: staging
+    concurrency: {group: deploy-staging}
+    steps:
+      - &ssh
+        name: Deploy
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ vars.DEPLOY_HOST }}
+          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+          TOKEN: ${{ github.token }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          (umask 077; printf '%s\n' "$KEY" > ~/.ssh/key)
+          # Khóa này chỉ chạy được lệnh deploy của đúng môi trường
+          printf '%s\n' "$TOKEN" | ssh -i ~/.ssh/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            "root@$HOST" "$GITHUB_SHA"
+
+  production:
+    if: vars.DEPLOY_ENABLED == 'true' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: {packages: read}
+    environment: production
+    concurrency: {group: deploy-production}
+    steps:
+      - *ssh

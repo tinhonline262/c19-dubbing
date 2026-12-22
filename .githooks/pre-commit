@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Bật bằng: git config core.hooksPath .githooks
+set -euo pipefail
+if [[ $(git branch --show-current) == main ]]; then
+  echo "Không commit thẳng vào main; tạo nhánh: git switch -c feat/ten-viec"; exit 1
+fi
+if git diff --cached --name-only | grep -E '(^|/)\.env($|\.)|\.(pem|key|p12)$' | grep -v '\.env\.example$'; then
+  echo "Các tệp trên không được commit"; exit 1
+fi
+if command -v gitleaks >/dev/null; then gitleaks git --staged --redact --no-banner; fi

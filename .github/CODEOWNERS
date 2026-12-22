@@ -1,0 +1,11 @@
+# Dòng khớp sau cùng được áp dụng
+*                       @tinhonline262 @Member1 @Member2
+
+# Phần ảnh hưởng tới server, quyền và hợp đồng giao thức: owner phải duyệt
+/.github/               @tinhonline262
+/.githooks/             @tinhonline262
+/.omp/                  @tinhonline262
+/AGENTS.md              @tinhonline262
+/deploy/                @tinhonline262
+/.specify/memory/       @tinhonline262
+*.proto                 @tinhonline262

@@ -1,0 +1,114 @@
+name: ci
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  detect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      java: ${{ steps.f.outputs.java }}
+      extension: ${{ steps.f.outputs.extension }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - id: f
+        run: |
+          echo "java=$([[ -f pom.xml ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "extension=$([[ -f extension/package-lock.json ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+  java:
+    needs: detect
+    if: needs.detect.outputs.java == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: mvn -B -ntp verify
+
+  extension:
+    needs: detect
+    if: needs.detect.outputs.extension == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults: {run: {working-directory: extension}}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: '22', cache: npm, cache-dependency-path: extension/package-lock.json}
+      - run: npm ci --ignore-scripts
+      - run: npm run lint --if-present
+      - run: npm test --if-present
+      - run: npm run build --if-present
+
+  repo-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Tìm khóa bí mật bị lộ
+        run: docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --no-banner
+      - name: Kiểm workflow
+        run: docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:1.7.12 -color
+      - name: Kiểm Compose
+        env:
+          IMAGE_PREFIX: x
+          IMAGE_TAG: x
+          HTTP_PORT: 18080
+          LDTP_PORT: 19000
+          S3_ACCESS_KEY: x
+          S3_SECRET_KEY: x
+          JWT_SECRET: x
+          WORKER_TOKEN: x
+        run: docker compose -f deploy/compose.prod.yml config -q
+      - name: Mọi cổng Docker phải gắn 127.0.0.1
+        run: |
+          if grep -nE '^\s+- "\$?\{?[A-Z0-9_:?}]+:[0-9]+"' deploy/compose.prod.yml; then
+            echo "::error::Cổng mở ra ngoài sẽ vượt qua ufw"; exit 1
+          fi
+
+  pr-title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - env: {TITLE: "${{ github.event.pull_request.title }}"}
+        run: |
+          re='^(feat|fix|docs|test|refactor|perf|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+'
+          [[ $TITLE =~ $re ]] || { echo "::error::Tiêu đề PR cần dạng: feat(ldtp): nối lại khi đứt mạng"; exit 1; }
+
+  dependency-review:
+    if: github.event_name == 'pull_request' && !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with: {fail-on-severity: high}
+
+  # Kiểm tra bắt buộc duy nhất; thêm job mới thì thêm vào needs
+  ci-ok:
+    if: always()
+    needs: [detect, java, extension, repo-checks, pr-title, dependency-review]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - env: {RESULTS: "${{ join(needs.*.result, ' ') }}"}
+        run: |
+          echo "$RESULTS"
+          [[ ! $RESULTS =~ (failure|cancelled) ]]

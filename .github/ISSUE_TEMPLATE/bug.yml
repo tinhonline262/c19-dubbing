@@ -1,0 +1,12 @@
+name: Báo lỗi
+description: Có gì đó chạy sai
+labels: [bug]
+body:
+  - type: textarea
+    attributes: {label: Các bước gây lỗi}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Mong đợi và thực tế}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Mã commit}
