@@ -4,12 +4,11 @@ import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/feedback";
-import { PLANS } from "@/lib/plans";
+import { formatPrice, PLANS } from "@/lib/plans";
 import { isRunning, LIMITS } from "@/lib/workspace";
 import { PageHeader } from "./shell";
 import { useWorkspace } from "./workspace-provider";
 
-const PRICE_FORMAT = new Intl.NumberFormat("vi-VN");
 const CURRENT_PLAN_ID = "personal";
 
 export function BillingView() {
@@ -59,7 +58,8 @@ export function BillingView() {
                 {plan.id === CURRENT_PLAN_ID && <Badge tone="accent">Đang xem thử</Badge>}
               </div>
               <p className="text-xl font-medium">
-                {plan.monthlyPrice === null ? "Chưa công bố" : `${PRICE_FORMAT.format(plan.monthlyPrice)} đ`}
+                {formatPrice(plan.monthlyPriceUsd)}{" "}
+                {plan.monthlyPriceUsd > 0 && <span className="text-sm font-normal text-faint">mỗi tháng</span>}
               </p>
               <p className="text-sm text-muted">{plan.audience}</p>
             </CardContent>

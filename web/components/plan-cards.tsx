@@ -3,9 +3,7 @@ import { BorderBeam } from "@/components/effects/border-beam";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
-import { PLANS } from "@/lib/plans";
-
-const PRICE_FORMAT = new Intl.NumberFormat("vi-VN");
+import { formatPrice, PLANS } from "@/lib/plans";
 
 // Quy mô tăng dần từ gói trái sang gói phải; ba mảng màu trùng với mép ba cột bên dưới.
 const SLOPE = "polygon(0 78%, 15% 75%, 33% 66%, 50% 53%, 67% 38%, 84% 21%, 100% 4%, 100% 100%, 0 100%)";
@@ -40,9 +38,7 @@ export function PlanCards() {
               <p className="min-h-12 text-muted">{plan.audience}</p>
             </div>
             <div className="grid gap-1">
-              <p className="text-4xl font-medium tracking-tight">
-                {plan.monthlyPrice === null ? "Chưa công bố" : `${PRICE_FORMAT.format(plan.monthlyPrice)} đ`}
-              </p>
+              <p className="text-4xl font-medium tracking-tight">{formatPrice(plan.monthlyPriceUsd)}</p>
               <p className="text-sm text-faint">{plan.priceNote}</p>
             </div>
             <ButtonLink
