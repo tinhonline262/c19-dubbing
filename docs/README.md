@@ -9,6 +9,7 @@
 | [docker.md](docker.md) | Chạy trên 4 laptop |
 | [operations.md](operations.md) | Đưa vào vận hành: Nginx, Tailscale (P8) |
 | [extension.md](extension.md) | Làm web demo và tiện ích Chrome |
+| [design-system.md](design-system.md) | Làm giao diện: logo, màu, chữ, nút, hiệu ứng |
 | [speckit-commands.md](speckit-commands.md) | Dán lệnh vào omp |
 
 Đây là bản chính. Đổi thiết kế thì sửa ở đây bằng PR.

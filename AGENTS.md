@@ -17,6 +17,7 @@ Hiện mới có khung mã, chưa có tính năng. Đừng giả định lớp h
 | Giao thức, cấu hình, số liệu | `docs/design.md` |
 | Ranh giới module, port, mở rộng | `docs/architecture.md` |
 | Đặt tên, định dạng, ca thử | `docs/code-convention.md` |
+| Logo, màu, chữ, thành phần giao diện | `docs/design-system.md` |
 | Phase hiện tại và cổng phải qua | `docs/phases.md` |
 | Spec, plan, tasks của từng tính năng | `specs/NNN-ten/` |
 
@@ -31,6 +32,7 @@ Hiện mới có khung mã, chưa có tính năng. Đừng giả định lớp h
 | `coordinator` | Spring Boot: REST, SSE, LDTP, gRPC, H2, FFmpeg, LLM | Cổng 8080, `/actuator/health` |
 | `worker` | xin việc, VAD, chép lời, đọc | Không dùng Spring |
 | `client-cli`, `loadtest` | công cụ dòng lệnh | Chỉ dùng `protocol` |
+| `web` | Next.js: landing, web demo, hệ thiết kế | Xuất tệp tĩnh; số liệu và tính năng lấy từ `docs/`, phần giả lập phải ghi rõ |
 | `deploy/` | Dockerfile và Compose trên server | |
 
 Phụ thuộc: `coordinator`, `worker` → `core`, `protocol`, `dispatch-api`, `logging`. Mã bên ngoài biết lõi,
@@ -46,6 +48,7 @@ mvn -pl coordinator -am test                   # một module và các module n�
 mvn -pl coordinator -am test -Dtest=CoordinatorHealthTest -Dsurefire.failIfNoSpecifiedTests=false
 mvn -pl coordinator -am package -DskipTests    # rồi: java -jar coordinator/target/coordinator.jar
 docker build -f deploy/coordinator.Dockerfile -t c19-coordinator .
+cd web && npm ci && npm test && npm run typecheck && npm run build    # Node 22.18+
 ```
 
 ## Quy trình
