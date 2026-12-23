@@ -124,7 +124,7 @@ Chỉ thêm khi tới phase cần dùng, vì mỗi công cụ đều tốn công
 | Prometheus, Grafana | Chỉ khi còn thời gian; CSV đủ cho báo cáo | P5 |
 
 - **SonarQube:** nếu dùng thì dùng bản Cloud, không tự cài trên server (tốn ít nhất 4 GB RAM).
-  Gói cho dự án mã nguồn mở cần giấy phép được OSI công nhận, mà repo chưa có `LICENSE`.
+  Gói cho dự án mã nguồn mở cần giấy phép được OSI công nhận; repo dùng MIT nên đủ điều kiện này.
 - **Không dùng:** jqwik (tác giả không muốn agent AI dùng), JMeter và Gatling (trùng k6).
 
 ## Bốn quyết định cần bạn chốt
