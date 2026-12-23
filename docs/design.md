@@ -22,30 +22,7 @@ Yêu cầu phi chức năng: 50 client tải lên cùng lúc không lỗi giao t
 
 Một laptop điều phối giữ toàn bộ trạng thái; ba laptop xử lý không lưu gì, nên tắt một máy không làm mất việc.
 
-*Diagram: Tệp đi qua TCP tự viết, lệnh đi qua gRPC (Kiến trúc: 1 máy điều phối, 3 máy xử lý)*
-
 ![Tệp đi qua TCP tự viết, lệnh đi qua gRPC](images/architecture-overview.png)
-
-HTTPS, SSE\
-TCP LDTP\
-TCP LDTP\
-tệp WAV\
-gRPC\
-xin việc\
-HTTPS, JSON\
-Trình duyệt · tiến độ, kết quả\
-Ứng dụng CLI · tải lên, tải xuống\
-Laptop 1: máy điều phối\
-REST và SSE · đăng nhập, tạo job\
-Máy chủ tệp TCP · khung LDTP/1, tiếp tục\
-Lập lịch gRPC · cho mượn việc 30 giây\
-FFmpeg và dịch · cắt đoạn, ghép, gọi LLM\
-Kho tệp S3 · SeaweedFS, chỉ nội bộ\
-API LLM bên ngoài\
-3 máy xử lý\
-Laptop 2 · VAD, chép lời, · đọc tiếng Anh\
-Laptop 3 · VAD, chép lời, · đọc tiếng Anh\
-Laptop 4 · VAD, chép lời, · đọc tiếng Anh
 
 Trình duyệt không mở được socket TCP thô, vì vậy việc tải lên đi qua ứng dụng CLI viết bằng Java. CLI đăng nhập bằng REST để lấy token, rồi dùng token đó trong HELLO. Trình duyệt dùng để xem tiến độ, xem thử và tải kết quả.
 
@@ -53,36 +30,9 @@ Trình duyệt không mở được socket TCP thô, vì vậy việc tải lên
 
 Khâu đọc tiếng Anh chỉ bắt đầu khi đã có bản dịch của cả bài, vì chỗ trống của một câu phụ thuộc vào câu kế tiếp.
 
-*Diagram: Chép lời và đọc chạy song song, dịch và ghép thì không (Sơ đồ tuần tự của luồng chính; nét đậm màu là kênh TCP tự viết)*
-
 ![Chép lời và đọc chạy song song, dịch và ghép thì không](images/main-flow.png)
 
-CLI / web\
-Điều phối\
-Máy xử lý\
-LLM\
-1\. Tải lên\
-2\. Chép lời\
-3\. Dịch\
-4\. Đọc\
-5\. Ghép\
-HELLO, UPLOAD\_INIT\
-UPLOAD\_READY (offset)\
-DATA × n, chờ ACK\
-UPLOAD\_OK\
-cắt đoạn 30 giây\
-LeaseTask\
-việc TRANSCRIBE\
-CompleteTask (lời Việt)\
-3 máy cùng lúc\
-danh sách câu (JSON)\
-bản dịch (JSON)\
-LeaseTask\
-việc SYNTHESIZE\
-WAV, rồi CompleteTask\
-3 máy cùng lúc\
-ghép với hình gốc\
-SSE: DONE
+*Nét đậm màu là kênh TCP tự viết.*
 
 Trước khi chép lời, máy xử lý tải đoạn WAV của mình qua chính kênh TCP này. Hình bỏ bớt bước đó cho gọn.
 
@@ -126,76 +76,19 @@ HLD cho thấy ba kênh và nơi từng thứ nằm; hai sơ đồ LLD chia ti�
 
 **HLD: các khối và ba kênh nối**
 
-*Diagram: Ba kênh nối máy điều phối với client, máy xử lý và kho tệp (HLD: máy điều phối, client, máy xử lý, kho tệp và LLM)*
-
 ![Ba kênh nối máy điều phối với client, máy xử lý và kho tệp](images/hld.png)
-
-Laptop 1: máy điều phối\
-Trình duyệt, Chrome · phát HLS, nghe SSE\
-CLI Java · tải tệp qua LDTP\
-LLM bên ngoài · thử Gemini Flash-Lite · lỗi thì vào DEGRADED\
-REST, SSE, HLS :8443 · trạng thái job, danh sách phát HLS\
-Máy chủ LDTP :9000 · Netty, khung 16 byte, kiểm SHA-256\
-CacheService và H2 · tra khóa SHA-256, lưu trạng thái job\
-Pipeline · FFmpeg cắt và ghép, gọi LLM để dịch\
-Điều phối gRPC :9090 · hàng đợi, lease 30 s, tối đa 3 lần\
-SeaweedFS S3 · raw, seg, tts, · out, cache · 127.0.0.1:8333\
-3 máy xử lý · chép lời, đọc TTS · kéo việc qua gRPC\
-Ô nhấn màu: kênh TCP tự thiết kế theo đề bài. Mọi mũi tên đi cả hai chiều.
 
 Client chỉ nói chuyện với máy điều phối, qua REST, SSE, HLS hoặc LDTP. Máy xử lý chỉ kéo việc qua gRPC; chỉ máy điều phối chạm vào kho tệp và LLM.
 
 **LLD 1: lớp trong từng module**
 
-*Diagram: Ba đường chạy dọc qua máy điều phối: tải lên, xử lý job, phân việc (LLD: lớp trong module coordinator, worker và phần dùng chung)*
-
 ![Ba đường chạy dọc qua máy điều phối: tải lên, xử lý job, phân việc](images/lld-classes.png)
-
-Laptop 1: module coordinator\
-LdtpServer · Netty, khung 16 byte\
-JobController · REST và SSE cho job\
-HlsController · index.m3u8 và đoạn .m4s\
-UploadService · nhận, nối lại, SHA-256\
-JobService · trạng thái job, lưu H2\
-HlsPublisher · nối đoạn đúng thứ tự\
-CacheService · khóa SHA-256, 1 lần chạy\
-PipelineOrchestrator · cắt, dịch, ghép (FFmpeg)\
-Scheduler · hàng đợi, lease, heartbeat\
-ArtifactStore · SeaweedFS S3, cache/\
-TranslationService · LlmClient, lọc prompt\
-GrpcDispatchService · nhận việc qua LeaseTask\
-Laptop 2 đến 4: module worker\
-TaskRunner · chép lời hoặc đọc TTS\
-LdtpClient · tải đoạn, nộp kết quả\
-LeaseLoop · LeaseTask, Heartbeat\
-Dùng chung cho cả hai bên\
-protocol · Frame, FrameCodec, mã lỗi\
-dispatch-api · dispatch.proto, stub gRPC\
-gRPC :9090\
-Ô nhấn màu: hai đầu của kênh LDTP. Tên lớp là đề xuất, chốt khi chạy /speckit.plan.
 
 Ba cột của máy điều phối là ba đường chạy: tải lên (trái), xử lý job (giữa), phân việc và phát HLS (phải). `ArtifactStore` và `LlmClient` là giao diện, nên đổi SeaweedFS hay nhà cung cấp LLM không đụng vào pipeline.
 
 **LLD 2: trạng thái của một job**
 
-*Diagram: Mỗi job đi qua tám trạng thái; trúng cache thì nhảy thẳng đến DONE (LLD: trạng thái của một job, có PLAYABLE, DEGRADED và đường tắt cache)*
-
 ![Mỗi job đi qua tám trạng thái; trúng cache thì nhảy thẳng đến DONE](images/job-states.png)
-
-UPLOADED · nhận qua LDTP\
-SPLITTING · FFmpeg, ở máy 1\
-TRANSCRIBING · máy xử lý, song song\
-TRANSLATING · LLM, ở máy 1\
-SYNTHESIZING · máy xử lý, song song\
-PLAYABLE · đoạn đầu đã phát được\
-MUXING · ghép nốt, ENDLIST\
-DONE · xem lại, trúng cache\
-DEGRADED · video gốc, phụ đề Việt · nút Dịch lại\
-LLM lỗi\
-trúng cache kết quả cuối\
-PLAYABLE: đoạn 0 đã nối vào index.m3u8 trong khi các đoạn sau vẫn đang làm.\
-Một việc quá 3 lần thử thì job bị đánh dấu lỗi; lease 30 s hết hạn thì việc được giao lại.\
-Ô nhấn màu: trạng thái cho phép xem khi đang xử lý. Ô cam: LLM lỗi nhưng job vẫn dùng được.
 
 Hai lối rẽ rời khỏi đường chính: trúng cache kết quả cuối thì từ `UPLOADED` sang `DONE` ngay, và LLM lỗi thì job dừng ở `DEGRADED`.
 
@@ -441,12 +334,9 @@ Câu tràn sẽ đẩy câu sau, nhưng độ lệch tự hết khi gặp khoả
 
 Với giọng Piper, một máy đã đủ nhanh; chia cho 3 máy chỉ đáng giá khi dùng giọng Kokoro hoặc video dài. RTF và thời gian FFmpeg là số đo trên máy ảo 2 vCPU Xeon 2,1 GHz; thời gian dịch và rút gọn vẫn là ước tính.
 
-*Chart: Chỉ giọng đẹp mới thật sự cần 3 máy (Tính từ RTF đo ngày 19/12/2026: chép lời 0,03, Piper 0,10, Kokoro 0,92; đoạn 30 giây)*
-
 ![Chỉ giọng đẹp mới thật sự cần 3 máy](images/load.png)
 
-Phút xử lý một video 30 phút, mỗi máy chạy 1 tiến trình 1 luồng\
-không chia được (tách, dịch, ghép) · chia được cho nhiều máy (chép lời, đọc)
+*Tính từ RTF đo ngày 19/12/2026: chép lời 0,03, Piper 0,10, Kokoro 0,92; đoạn 30 giây.*
 
 Đây là luận điểm tốt cho báo cáo: chia máy không phải lúc nào cũng có lợi. Với Piper, 56% thời gian trên 3 máy nằm ở phần không chia được; với Kokoro chỉ còn 15%. TN1 nên đo cả hai hồ sơ để chứng minh.
 
@@ -623,20 +513,9 @@ TN1 và TN2 là trọng tâm của đề tài, phải có đủ số liệu trư
 
 Sau Tết chỉ còn 9 ngày tới hạn, nên từ 4/2 trở đi không viết thêm tính năng. Kế hoạch lấy [kỳ nghỉ 4–10/2 của công chức, viên chức](https://www.careerlink.vn/cam-nang-viec-lam/luat-lao-dong/lich-nghi-le-2027) làm mốc; nếu trường nghỉ khác thì dời buổi đo theo.
 
-*Chart: Code và đo kiểm phải xong trước khi nghỉ Tết (Kế hoạch 20/12/2026 – 18/2/2027; nét đứt là ngày bắt đầu nghỉ Tết)*
-
 ![Code và đo kiểm phải xong trước khi nghỉ Tết](images/timeline.png)
 
-Theo ngày, từ 12/2026 đến 2/2027\
-Bản thử trên một máy\
-001 Kênh tệp TCP\
-002 Phân việc, chép lời\
-003 Dịch, đọc, ghép\
-004 Bảo mật, web\
-Đo trên 4 laptop\
-Nghỉ Tết\
-Báo cáo, slide, quay thử\
-Nộp, sớm 1 ngày
+*Kế hoạch 20/12/2026 – 18/2/2027; nét đứt là ngày bắt đầu nghỉ Tết.*
 
 Mỗi giai đoạn code là một feature của Spec Kit, có cổng kiểm tra riêng. Không qua cổng thì không mở feature kế tiếp.
 
@@ -713,19 +592,7 @@ Giai đoạn 1 là web demo cùng tiện ích, thiết kế ở [extension.md](e
 
 Làm được, với điều kiện chỉ phát bản đã lồng sẵn cho video của chính nhóm. Đây là phần mở rộng, không thay kênh TCP và không nằm trong 5 chức năng chính.
 
-*Diagram: Tiện ích chỉ phát bản đã lồng sẵn, không tải video (Tiện ích Chrome: ba thành phần trong trình duyệt, một máy điều phối)*
-
 ![Tiện ích chỉ phát bản đã lồng sẵn, không tải video](images/extension-youtube.png)
-
-Chrome\
-Content script · theo dõi trình phát, · giảm tiếng gốc\
-Service worker · đăng nhập, hỏi video · đã lồng tiếng chưa\
-Offscreen document · phát tiếng Anh, · chỉnh cho khớp hình\
-Máy điều phối · REST sẵn có, · thêm 2 đường dẫn\
-vị trí phát\
-phát, dừng, tua\
-HTTPS, JSON\
-tệp tiếng Anh
 
 Nhóm tải tệp gốc của mình lên qua CLI như bình thường và gắn thêm mã video YouTube. Khi người xem mở video đó, tiện ích phát dải tiếng Anh chạy cùng hình.
 

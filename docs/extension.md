@@ -19,21 +19,7 @@ Tiêu chí ổn định (đề xuất):
 
 ## Kiến trúc giai đoạn 1
 
-*Diagram: Trang demo phát video gốc; tiện ích phát tiếng Anh đè lên (Giai đoạn 1: web demo, tiện ích và máy điều phối)*
-
 ![Trang demo phát video gốc; tiện ích phát tiếng Anh đè lên](images/extension-phase1.png)
-
-Chrome của người xem\
-Máy điều phối\
-Tab web demo và content script · thẻ video phát tiếng gốc, mang mã bài giảng · đọc đồng hồ video, hạ âm lượng gốc\
-Offscreen document · hls.js và thẻ audio phát tiếng Anh · đồng bộ theo đồng hồ nhận được\
-Service worker · tạo lại offscreen, đưa mã truy cập\
-Web demo · trang xem bài giảng · video gốc\
-API và HLS · trạng thái, SSE · đoạn âm thanh tiếng Anh\
-video\
-HTTPS\
-đồng hồ mỗi 250 ms\
-tạo, cấp mã
 
 | Thành phần | Làm | Không làm |
 | --- | --- | --- |
@@ -119,30 +105,7 @@ Thay tên máy bằng tên Tailscale thật. Thư viện hls.js phải đóng g�
 
 ## Kiến trúc đầy đủ qua ba giai đoạn
 
-*Diagram: Thêm trang web chỉ thêm adapter, ba tầng dưới giữ nguyên (Kiến trúc đầy đủ của tiện ích qua ba giai đoạn)*
-
 ![Thêm trang web chỉ thêm adapter, ba tầng dưới giữ nguyên](images/extension-full.png)
-
-Adapter theo trang (content script)\
-Web demo · giai đoạn 1, có sẵn mã bài\
-YouTube · giai đoạn 2 và 3\
-Udemy và trang khác · giai đoạn 3, đọc phụ đề\
-Lõi tiện ích\
-SessionController · đồng hồ, epoch, nút bấm\
-OriginalAudio · hạ rồi trả lại âm lượng\
-Service worker · quyền, mã, tạo offscreen\
-Offscreen document\
-DubClient · trạng thái bài, SSE\
-TrackPlayer · hls.js và thẻ audio\
-DriftController · chỉnh tốc độ hoặc nhảy\
-Máy điều phối\
-Lecture API · từ tệp gốc, giai đoạn 1, 2\
-Caption API · từ phụ đề, giai đoạn 3\
-Pipeline và cache · dịch, đọc, xuất HLS\
-thẻ video, mã bài, phụ đề\
-đồng hồ mỗi 250 ms\
-HTTPS\
-Ô nhấn màu: phần làm ở giai đoạn 1, cùng toàn bộ lõi, offscreen và pipeline.
 
 Cả ba giai đoạn dùng chung một trình phát: máy chủ luôn trả một dải tiếng Anh đã khớp trục thời gian. Giai đoạn 3 chỉ đổi đầu vào từ tệp video sang phụ đề.
 
