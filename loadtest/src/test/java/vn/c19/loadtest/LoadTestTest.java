@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class LoadTestTest {
 
     @Test
-    void chuaCoLenhThiKhongBaoThanhCong() {
+    void failsWhileNoCommandExists() {
         assertEquals(2, LoadTest.run(new PrintStream(OutputStream.nullOutputStream())));
     }
 }

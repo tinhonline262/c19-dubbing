@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class WorkerMainTest {
 
     @Test
-    void chayChoToiKhiBiDung() throws InterruptedException {
+    void keepsRunningUntilInterrupted() throws InterruptedException {
         var worker = Thread.ofPlatform().daemon().start(() -> {
             try {
                 WorkerMain.main(new String[0]);

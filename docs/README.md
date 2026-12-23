@@ -5,6 +5,7 @@
 | [phases.md](phases.md) | Muốn biết làm gì tiếp, PR nào, cổng nào |
 | [design.md](design.md) | Cần giao thức, cấu hình, số liệu, thử nghiệm |
 | [architecture.md](architecture.md) | Viết hoặc duyệt mã |
+| [code-convention.md](code-convention.md) | Đặt tên, định dạng, viết ca thử |
 | [docker.md](docker.md) | Chạy trên 4 laptop |
 | [extension.md](extension.md) | Làm web demo và tiện ích Chrome |
 | [speckit-commands.md](speckit-commands.md) | Dán lệnh vào omp |

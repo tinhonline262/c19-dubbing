@@ -9,6 +9,10 @@ Thiết kế: `docs/design.md`. Spec từng tính năng: `specs/`. Nguyên tắc
 3. PR nhỏ, dưới khoảng 400 dòng. Tiêu đề dạng `feat(ldtp): ...`.
 4. `mvn verify` phải đạt trước khi mở PR.
 
+## Quy ước mã
+Theo `docs/code-convention.md`. Định danh (lớp, phương thức, kể cả phương thức ca thử, biến,
+khóa cấu hình) viết bằng tiếng Anh. Chú thích, thông báo và tài liệu viết tiếng Việt.
+
 ## Không được
 - Commit khóa, `.env`, video, mô hình AI.
 - Push thẳng vào `main`, tắt kiểm tra, xóa ca thử để CI xanh.

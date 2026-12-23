@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class ClientCliTest {
 
     @Test
-    void chuaCoLenhThiKhongBaoThanhCong() {
+    void failsWhileNoCommandExists() {
         assertEquals(2, ClientCli.run(new PrintStream(OutputStream.nullOutputStream())));
     }
 }
