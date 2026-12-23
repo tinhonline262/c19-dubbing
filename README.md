@@ -10,14 +10,19 @@
 Hệ thống nhận video bài giảng tiếng Việt, chia đoạn cho nhiều máy xử lý song song và trả về video
 lồng tiếng Anh kèm phụ đề.
 
+**[dubbing.tkerouters.tech][web-url]** · [Demo][demo-url] · [Dashboard mẫu][dashboard-url] ·
 [Tài liệu](docs/README.md) · [Báo lỗi][bug-url] · [Đề xuất tính năng][feature-url]
 
-> **Trạng thái:** mới có khung mã. Chưa tải lên hay lồng tiếng được.
+[![Trang chủ C19: bài giảng tiếng Việt, nghe bằng tiếng Anh](docs/images/web/landing.webp)][web-url]
+
+> **Trạng thái:** trang web đã chạy, demo và dashboard dùng dữ liệu mẫu. Phần xử lý mới có khung mã,
+> chưa tải lên hay lồng tiếng được.
 
 <details>
   <summary>Mục lục</summary>
   <ol>
     <li><a href="#về-dự-án">Về dự án</a></li>
+    <li><a href="#ảnh-chụp">Ảnh chụp</a></li>
     <li><a href="#bắt-đầu">Bắt đầu</a></li>
     <li><a href="#sử-dụng">Sử dụng</a></li>
     <li><a href="#lộ-trình">Lộ trình</a></li>
@@ -45,17 +50,17 @@ Chi tiết: [thiết kế](docs/design.md), [kiến trúc mã](docs/architecture
 
 Đang dùng:
 
-| <img src="docs/images/icons/java.svg" height="48" alt="Java"> | <img src="docs/images/icons/spring.svg" height="48" alt="Spring"> | <img src="docs/images/icons/docker.svg" height="48" alt="Docker"> | <img src="docs/images/icons/github-actions.svg" height="48" alt="GitHub Actions"> |
-| :---: | :---: | :---: | :---: |
-| Java 21 | Spring Boot 4 | Docker | GitHub Actions |
+| <img src="docs/images/icons/java.svg" height="48" alt="Java"> | <img src="docs/images/icons/spring.svg" height="48" alt="Spring"> | <img src="docs/images/icons/typescript.svg" height="48" alt="TypeScript"> | <img src="docs/images/icons/docker.svg" height="48" alt="Docker"> | <img src="docs/images/icons/github-actions.svg" height="48" alt="GitHub Actions"> |
+| :---: | :---: | :---: | :---: | :---: |
+| Java 21 | Spring Boot 4 | TypeScript | Docker | GitHub Actions |
 
 Cùng Maven nhiều module, JUnit 6, và Next.js cho trang web.
 
 Theo thiết kế, chưa có trong mã:
 
-| <img src="docs/images/icons/typescript.svg" height="48" alt="TypeScript"> | <img src="docs/images/icons/chrome.svg" height="48" alt="Chrome"> |
-| :---: | :---: |
-| TypeScript | Tiện ích Chrome |
+| <img src="docs/images/icons/chrome.svg" height="48" alt="Chrome"> |
+| :---: |
+| Tiện ích Chrome |
 
 Cùng Netty, gRPC, H2, SeaweedFS, FFmpeg và sherpa-onnx.
 
@@ -74,8 +79,22 @@ Mỗi thư mục có README riêng.
 | [`client-cli/`](client-cli/README.md) | tải lên, tải xuống |
 | [`loadtest/`](loadtest/README.md) | client mô phỏng |
 | [`web/`](web/README.md) | landing page, web demo, dashboard, hệ thiết kế; Next.js |
-| [`deploy/`](deploy/README.md) | Dockerfile và Compose |
+| [`deploy/`](deploy/README.md) | Dockerfile, Compose, cấu hình Nginx cho trang web |
 | [`docs/`](docs/README.md) | thiết kế và quy ước |
+
+<p align="right">(<a href="#readme-top">lên đầu</a>)</p>
+
+## Ảnh chụp
+
+Tiến độ, máy và video trong ảnh là giả lập hoặc dữ liệu mẫu.
+
+**Thử tắt một máy giữa chừng**, ở [trang chủ][web-url]: đoạn của máy đó quay về hàng đợi rồi máy khác nhận.
+
+![Bảng mô phỏng ba máy xử lý mười đoạn video, kèm nhật ký máy điều phối](docs/images/web/console.webp)
+
+| [Demo][demo-url] | [Dashboard][dashboard-url] |
+| :---: | :---: |
+| ![Trình phát với phụ đề Anh, phụ đề Việt và dòng thời gian hai thứ tiếng](docs/images/web/demo.webp) | ![Trang tổng quan: video đang xử lý, máy đang nối và lỗi cần dịch lại](docs/images/web/dashboard.webp) |
 
 <p align="right">(<a href="#readme-top">lên đầu</a>)</p>
 
@@ -86,6 +105,7 @@ Mỗi thư mục có README riêng.
 - JDK 21
 - Maven 3.6.3 trở lên
 - Docker, nếu muốn build ảnh
+- Node 22.18 trở lên, nếu làm trang web
 
 ### Cài đặt
 
@@ -102,7 +122,13 @@ Công cụ tra cứu mã `graphify` là tùy chọn, cách cài ở [CONTRIBUTIN
 
 ## Sử dụng
 
-Hiện chỉ máy điều phối có đầu ra dùng được: kiểm tra sức khỏe.
+Trang web, mở ở `http://localhost:3000`:
+
+```bash
+cd web && npm ci && npm run dev
+```
+
+Máy điều phối, hiện chỉ trả lời kiểm tra sức khỏe:
 
 ```bash
 mvn -pl coordinator -am package -DskipTests
@@ -166,6 +192,9 @@ phép riêng; mô hình chép lời dự kiến (Zipformer 30M) theo CC BY-NC-ND
 
 [ci-shield]: https://github.com/tinhonline262/c19-dubbing/actions/workflows/ci.yml/badge.svg?branch=main
 [ci-url]: https://github.com/tinhonline262/c19-dubbing/actions/workflows/ci.yml
+[web-url]: https://dubbing.tkerouters.tech
+[demo-url]: https://dubbing.tkerouters.tech/demo/
+[dashboard-url]: https://dubbing.tkerouters.tech/app/
 [license-shield]: https://img.shields.io/github/license/tinhonline262/c19-dubbing
 [license-url]: LICENSE
 [contributors-shield]: https://img.shields.io/github/contributors/tinhonline262/c19-dubbing
