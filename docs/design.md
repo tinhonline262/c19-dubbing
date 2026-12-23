@@ -695,7 +695,7 @@ Chỗ nghẽn tùy vào giọng đọc: với Piper, máy điều phối nghẽn
 
 **Thêm máy xử lý:** chỉ cần chạy thêm container xử lý với token hợp lệ. Máy điều phối không phải sửa cấu hình vì máy xử lý tự gọi tới.
 
-**Nginx đặt ở đâu:** bài demo 1 Nginx và 3 máy chủ phù hợp khi có nhiều máy điều phối giống nhau. Khi đó Nginx chia REST ở tầng HTTP và chia cổng 9000 bằng module `stream`. Ở quy mô đồ án chỉ có một máy điều phối nên chưa cần chia tải; trên server chung, Nginx chỉ giữ TLS, giới hạn tần suất và che cổng nội bộ.
+**Nginx đặt ở đâu:** bài demo 1 Nginx và 3 máy chủ phù hợp khi có nhiều máy điều phối giống nhau. Khi đó Nginx chia REST ở tầng HTTP và chia cổng 9000 bằng module `stream`. Ở quy mô đồ án chỉ có một máy điều phối nên chưa cần chia tải; trên server chung, Nginx chỉ giữ TLS, giới hạn tần suất và che cổng nội bộ. Khi đưa vào vận hành (P8), Nginx làm cổng vào có rate limit và cân bằng tải, nối các máy qua Tailscale: xem [operations.md](operations.md).
 
 **Khi có nhiều máy điều phối**, cần thêm ba thứ:
 

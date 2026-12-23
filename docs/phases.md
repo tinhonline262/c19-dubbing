@@ -1,6 +1,6 @@
 # Các phase cần duyệt
 
-Dự án có 7 phase chính nối tiếp và 1 phase tiện ích chạy song song. Phase sau chỉ bắt đầu khi phase trước qua cổng; code và đo xong trước kỳ nghỉ Tết 4/2.
+Dự án có 7 phase chính nối tiếp và 1 phase tiện ích chạy song song; P8 đưa vào vận hành sau khi nộp. Phase sau chỉ bắt đầu khi phase trước qua cổng; code và đo xong trước kỳ nghỉ Tết 4/2.
 
 ## Tổng quan
 
@@ -14,6 +14,7 @@ Dự án có 7 phase chính nối tiếp và 1 phase tiện ích chạy song son
 | P5 Đo kiểm | Số liệu trên 4 laptop | 1–3/2 | Đủ CSV, mỗi cấu hình 3 lần | Chờ duyệt |
 | P6 Báo cáo và nộp | Báo cáo, slide, nhật ký AI, mã nguồn | 11–18/2 | Giải nén chạy được trên máy khác | Chờ duyệt |
 | P7 Web demo và tiện ích | Nghe tiếng Anh ngay trên trang | 7–31/1, song song | Lệch p95 dưới 200 ms | Chờ duyệt |
+| P8 Vận hành | Nginx làm cổng vào, Tailscale, cân bằng tải | Sau khi nộp | Tắt một máy điều phối, job vẫn xong | Chờ duyệt |
 
 ## Bạn duyệt ở hai lúc trong mỗi phase
 
@@ -107,6 +108,20 @@ Mỗi phase trên viết luôn mục báo cáo của mình, nên P6 chỉ còn m
 | 7.4 | Nghe phần đã xong, nút gửi xử lý | 7.3 |
 
 Hai PR đầu dùng tệp mẫu nên không phải chờ máy chủ. Một người làm riêng phase này; P3 trễ thì dừng ở 7.2 và người đó quay lại giúp P3. YouTube và Udemy để sau khi nộp.
+
+## P8: Vận hành, sau khi nộp
+
+Thiết kế và tiêu chí ở [operations.md](operations.md).
+
+| PR | Nội dung |
+| --- | --- |
+| 8.1 | Đưa cấu hình Nginx vào `deploy/`, ACL Tailscale |
+| 8.2 | Rate limit và IP thật; đạt tiêu chí V1 |
+| 8.3 | H2 sang PostgreSQL, mượn việc bằng `SKIP LOCKED` |
+| 8.4 | Quyền giữ job, tiến độ qua `LISTEN/NOTIFY`, tệp tải dở ở kho chung |
+| 8.5 | Hai máy điều phối sau Nginx; đạt tiêu chí V2 |
+
+**Cổng:** tắt một máy điều phối giữa chừng, job vẫn xong và không mất đoạn nào.
 
 ## Công cụ thêm theo phase
 
