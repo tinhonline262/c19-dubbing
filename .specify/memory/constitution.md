@@ -60,6 +60,13 @@ một trong hai MUST NOT được dùng làm kết quả.
 Dự án MUST dùng Java 21 và Maven nhiều module. Mỗi thư viện mới MUST có lý do ghi trong
 `plan.md` của tính năng.
 
+Ngoại lệ: `web/` dùng TypeScript, Next.js và npm. Thư mục này MUST chỉ chứa giao diện, MUST xuất
+được thành tệp tĩnh và MUST NOT chứa nghiệp vụ, khóa hay truy cập kho tệp. Lý do của mỗi thư viện
+ghi trong `web/README.md`.
+
+Lý do: giao diện nhiều trang viết bằng Next.js nhanh hơn; xuất tĩnh thì server không phải chạy thêm
+Node, và mọi nghiệp vụ vẫn nằm ở máy điều phối.
+
 ### X. Kho tệp đi qua ArtifactStore
 
 Tệp MUST được lưu qua interface `ArtifactStore`, với hai bản cài đặt: local và s3. Client và
@@ -121,4 +128,4 @@ Lý do: các máy không nâng cấp cùng lúc và deploy có thể quay lui.
   MUST ghi trong Complexity Tracking kèm phương án đơn giản hơn đã bị loại.
 - Hướng dẫn làm việc hằng ngày nằm ở `AGENTS.md` và `CONTRIBUTING.md`.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23
+**Version**: 1.3.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23
