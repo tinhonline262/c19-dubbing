@@ -1,0 +1,109 @@
+syntax = "proto3";
+package c19.dispatch.v1;
+
+option java_multiple_files = true;
+option java_package = "vn.c19.dispatch.v1";
+
+service Dispatch {
+  rpc Register(RegisterRequest) returns (RegisterReply);
+  rpc LeaseTask(LeaseRequest) returns (LeaseReply);  // chờ tối đa 20 giây nếu chưa có việc
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatReply);
+  rpc CompleteTask(CompleteRequest) returns (CompleteReply);
+  rpc FailTask(FailRequest) returns (FailReply);
+}
+
+enum TaskKind {
+  TASK_KIND_UNSPECIFIED = 0;
+  TRANSCRIBE = 1;
+  SYNTHESIZE = 2;
+  SPLIT = 3;
+  MUX = 4;
+}
+
+// TRANSCRIBE: key là mã ngôn ngữ, ví dụ "vi". SYNTHESIZE: key là mã giọng, ví dụ "en-ljspeech".
+// SPLIT và MUX: key để trống.
+message Capability {
+  TaskKind kind = 1;
+  string key = 2;
+}
+
+message RegisterRequest {
+  string worker_name = 1;
+  int32 cpu_threads = 2;
+  repeated Capability capabilities = 3;
+}
+message RegisterReply {
+  string worker_id = 1;
+  int32 heartbeat_seconds = 2;
+}
+
+message LeaseRequest { string worker_id = 1; }
+message LeaseReply { optional Task task = 1; }  // trống nghĩa là hỏi lại
+
+message Task {
+  string task_id = 1;
+  int32 attempt = 2;  // tăng mỗi lần giao lại
+  Capability needs = 3;
+  string input_artifact_id = 4;  // tải qua LDTP; SPLIT và MUX: video gốc
+  int64 segment_start_ms = 5;
+  repeated Utterance utterances = 6;  // SYNTHESIZE và MUX
+  repeated Segment segments = 7;      // MUX: WAV đã đọc của từng đoạn
+}
+
+message Segment {
+  int32 index = 1;
+  int64 start_ms = 2;
+  int64 duration_ms = 3;
+  string artifact_id = 4;
+}
+
+message Utterance {
+  string id = 1;
+  int64 start_ms = 2;  // tính từ đầu video
+  int64 end_ms = 3;
+  int64 slot_ms = 4;
+  string source_text = 5;
+  string target_text = 6;
+  int64 audio_offset_ms = 7;  // vị trí và độ dài câu trong WAV của đoạn
+  int64 audio_ms = 8;
+  int32 segment_index = 9;
+  double speed = 10;
+  int64 dub_start_ms = 11;  // MUX: nơi đặt câu trong video
+}
+
+message HeartbeatRequest {
+  string worker_id = 1;
+  string task_id = 2;
+  int32 attempt = 3;
+}
+message HeartbeatReply { bool still_owner = 1; }  // false thì bỏ việc đang làm
+
+message CompleteRequest {
+  string worker_id = 1;
+  string task_id = 2;
+  int32 attempt = 3;
+  repeated Utterance utterances = 4;  // TRANSCRIBE: lời gốc; SYNTHESIZE: vị trí tiếng
+  string output_artifact_id = 5;      // SYNTHESIZE: WAV của đoạn; MUX: video kết quả
+  int64 compute_ms = 6;
+  repeated Segment segments = 7;      // SPLIT
+  int64 media_duration_ms = 8;        // SPLIT
+  int32 skipped_words = 9;            // SYNTHESIZE: số từ phải đọc theo chữ cái
+}
+message CompleteReply { bool accepted = 1; }
+
+enum FailureCode {
+  FAILURE_CODE_UNSPECIFIED = 0;
+  TRANSIENT = 1;     // thử lại được
+  NOT_A_VIDEO = 2;   // các mã còn lại: không thử lại
+  NO_AUDIO = 3;
+  TOO_LONG = 4;
+}
+
+message FailRequest {
+  string worker_id = 1;
+  string task_id = 2;
+  int32 attempt = 3;
+  FailureCode code = 4;
+  string detail = 5;  // không chứa lời giảng
+}
+message FailReply {}

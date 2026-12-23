@@ -1,0 +1,58 @@
+# Feature Specification: Chép lời và đọc tiếng Anh thật trong chuỗi job
+
+**Feature Branch**: `066-speech-tasks`
+
+**Issue**: [#66](https://github.com/tinhonline262/c19-dubbing/issues/66)
+
+**Created**: 2026-12-23
+
+**Status**: Draft, chờ owner duyệt
+
+**Input**: Issue #66. Đây là mảnh cuối của luồng lõi: thay hai động cơ giả bằng mô hình thật để video ra có giọng tiếng Anh.
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Chép lời và đọc tiếng Anh thật trong chuỗi job (Priority: P1)
+
+Là giảng viên, tôi tải bài giảng tiếng Việt lên và nghe được bản tiếng Anh.
+
+**Why this priority**: Đây là lúc sản phẩm có giá trị thật lần đầu.
+
+**Independent Test**: Chạy video mẫu 30 giây với mô hình thật và bộ dịch giả hoặc thật.
+
+**Acceptance Scenarios**:
+
+1. **Given** video mẫu 30 giây, có mô hình và khóa dịch, **When** chạy chuỗi job, **Then** video ra có giọng tiếng Anh, phụ đề Việt và Anh đúng nội dung.
+2. **Given** máy xử lý chưa tải mô hình, **When** khởi động, **Then** không khai khả năng đó và báo thiếu tệp nào.
+
+### Edge Cases
+
+- Đoạn không có tiếng nói nào.
+- Mốc câu tính theo đoạn phải cộng thêm mốc đầu đoạn.
+- Chạy nhiều việc liên tiếp: không nạp lại mô hình mỗi lần.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+- **FR-001**: Mốc câu MUST tính theo cả video, không theo đoạn.
+- **FR-002**: Máy xử lý MUST chỉ nhận việc mà nó có mô hình.
+- **FR-003**: Số từ không đọc được MUST được ghi vào log mà không kèm nội dung.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: Video mẫu 5 phút xong trong 10 phút với một máy xử lý.
+- **SC-002**: Bộ nhớ của máy xử lý không quá 1,5 GB sau 20 việc.
+
+## Assumptions
+
+- Ngoài phạm vi: không thêm giọng hay ngôn ngữ mới.
+- Ngoài phạm vi: không làm bộ nhớ đệm.
+- Cần xong trước: #56 (Chép lời một tệp âm thanh tiếng Việt thành các câu có mốc thời gian).
+- Cần xong trước: #57 (Đọc một câu tiếng Anh thành âm thanh).
+- Cần xong trước: #42 (Đọc đủ số, chữ viết tắt và thuật ngữ, không bỏ sót từ).
+- Cần xong trước: #25 (Cho máy xử lý gửi kết quả về máy điều phối qua LDTP).
+- Cần xong trước: #61 (Cho máy xử lý xin việc và báo kết quả qua gRPC).
+- Cần xong trước: #59 (Chạy một job từ đầu tới cuối bằng động cơ giả).
