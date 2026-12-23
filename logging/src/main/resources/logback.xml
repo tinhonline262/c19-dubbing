@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dùng chung cho coordinator và worker. LOG_FORMAT=text|json, LOG_LEVEL=ERROR|WARN|INFO|DEBUG|TRACE -->
+<configuration>
+  <appender name="stdout" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder class="vn.c19.logging.MaskingEncoder">
+      <format>${LOG_FORMAT:-text}</format>
+    </encoder>
+  </appender>
+
+  <root level="${LOG_LEVEL:-INFO}">
+    <appender-ref ref="stdout"/>
+  </root>
+</configuration>
