@@ -544,7 +544,7 @@ Mỗi giai đoạn code là một feature của Spec Kit, có cổng kiểm tra 
 3. `/speckit.tasks`, rồi `/speckit.analyze` để tìm chỗ lệch giữa ba tệp.
 4. `/speckit.implement` từng phần nhỏ, chạy test sau mỗi phần.
 5. `/speckit.converge` tới khi báo Converged, rồi mở pull request.
-6. Ghi nhật ký AI ngay trong ngày: prompt, phần đã dùng, lỗi đã tìm ra và cách sửa. Mục 8 của báo cáo lấy từ đây.
+6. Ghi nhật ký AI ngay sau mỗi task bằng `ai_log.py`, kể cả lỗi đã tìm ra và cách sửa. Mục 8 của báo cáo lấy từ bảng Excel mà CI dựng lại sau mỗi lần merge; cách ghi ở [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Rủi ro và cách lùi phạm vi
 

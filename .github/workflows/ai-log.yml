@@ -1,0 +1,26 @@
+name: ai-log
+# Dựng lại bảng Excel nhật ký AI sau mỗi lần merge, để trên nhánh ai-log vì main chỉ nhận PR.
+on:
+  push:
+    branches: [main]
+    paths: ['specs/**', '.specify/scripts/ai_log.py', '.github/workflows/ai-log.yml']
+  workflow_dispatch:
+permissions: {}
+concurrency: {group: ai-log}
+
+jobs:
+  export:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {contents: write}
+    steps:
+      # Lấy đầu nhánh main hiện tại, không phải commit gây ra lần chạy: hai lần merge sát nhau vẫn đủ dữ liệu
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {ref: main}
+      - name: Xuất Excel
+        run: |
+          python3 .specify/scripts/ai_log.py check
+          python3 .specify/scripts/ai_log.py export
+      - name: Cập nhật nhánh ai-log
+        run: .github/scripts/publish-ai-log.sh

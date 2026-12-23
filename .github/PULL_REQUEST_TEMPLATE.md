@@ -11,4 +11,4 @@ Spec: `specs/NNN-ten/spec.md`
 - [ ] Có ca thử cho phần mới
 - [ ] Không có khóa, mật khẩu, video hay dữ liệu cá nhân
 - [ ] Đổi giao thức LDTP hoặc `.proto` thì đã sửa spec trước
-- [ ] Phần do AI viết đã được đọc lại và ghi vào nhật ký AI
+- [ ] Phần do AI viết đã được đọc lại; mỗi task đã xong có một dòng trong `ai-log.jsonl`
