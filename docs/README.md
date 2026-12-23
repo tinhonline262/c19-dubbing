@@ -7,6 +7,7 @@
 | [architecture.md](architecture.md) | Viết hoặc duyệt mã |
 | [code-convention.md](code-convention.md) | Đặt tên, định dạng, viết ca thử |
 | [docker.md](docker.md) | Chạy trên 4 laptop |
+| [operations.md](operations.md) | Đưa vào vận hành: Nginx, Tailscale (P8) |
 | [extension.md](extension.md) | Làm web demo và tiện ích Chrome |
 | [speckit-commands.md](speckit-commands.md) | Dán lệnh vào omp |
 

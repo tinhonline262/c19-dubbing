@@ -122,6 +122,7 @@ curl http://localhost:8080/actuator/health
 - [ ] P5: đo kiểm
 - [ ] P6: báo cáo và nộp
 - [ ] P7: web demo và tiện ích Chrome (song song)
+- [ ] P8: vận hành với Nginx và Tailscale (sau khi nộp)
 
 Thời gian, PR và cổng của từng phase ở [docs/phases.md](docs/phases.md).
 
