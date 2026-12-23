@@ -75,6 +75,11 @@ không viết `healthTraVeUp`. Thuật ngữ dùng đúng từ trong [design.md]
 - Không `sleep` để chờ kết quả; dùng đồng hồ giả hoặc chờ có thời hạn.
 - Mỗi port có một lớp ca thử hợp đồng trừu tượng, mọi bản cài đặt đều chạy qua.
 
+## README của từng thành phần
+
+Mỗi module và `deploy/` có `README.md`: trạng thái, trách nhiệm, ràng buộc, cách chạy. PR đổi một
+trong các điều đó thì sửa README cùng lúc. Chi tiết thiết kế thì link sang `docs/`, không chép lại.
+
 ## Nhánh, commit, PR
 
 - Nhánh tính năng `NNN-ten`; việc khác `feat/...`, `fix/...`, `chore/...`, `docs/...`.
