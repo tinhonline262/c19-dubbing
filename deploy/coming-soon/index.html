@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C19: sắp ra mắt</title>
+  <meta name="description" content="C19 lồng tiếng Anh cho video bài giảng tiếng Việt. Sắp ra mắt.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233457d5'/%3E%3Cpath d='M7 13v6M12 9v14M17 12v8M22 8v16M27 14v4' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f6f7fb; --card: #fff; --text: #141a2e; --muted: #525b76; --line: #e1e4ef;
+      --accent: #3457d5; --accent-soft: #e8edfc; --bar: #b9c2dc;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1120; --card: #151b2e; --text: #eef0f8; --muted: #a4adc8; --line: #262e47;
+        --accent: #8ea6ff; --accent-soft: #1d2645; --bar: #3a4466;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+      background: var(--bg); color: var(--text);
+      font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    header, main, footer { width: min(100% - 40px, 880px); margin-inline: auto; }
+    header { padding: 28px 0; font-weight: 700; font-size: 1.15rem; letter-spacing: .02em; }
+    main { flex: 1; padding: 24px 0 48px; text-align: center; }
+    .badge {
+      display: inline-block; padding: 4px 14px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-size: .85rem; font-weight: 600;
+    }
+    h1 { margin: 20px 0 12px; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.2; text-wrap: balance; }
+    .lead { max-width: 34em; margin: 0 auto; color: var(--muted); font-size: 1.1rem; text-wrap: balance; }
+    .dub {
+      margin: 40px auto; padding: 20px 24px; max-width: 560px; text-align: left;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    }
+    .track { display: flex; align-items: center; gap: 16px; height: 48px; }
+    .track b { width: 2.5em; font-size: .85rem; color: var(--muted); }
+    .wave { display: flex; flex: 1; align-items: center; justify-content: space-between; height: 36px; }
+    .wave i { width: 4px; height: var(--h); border-radius: 2px; background: var(--bar); }
+    .en b, .en i { color: var(--accent); }
+    .en i { background: var(--accent); animation: speak 1.6s ease-in-out infinite; animation-delay: var(--d); }
+    @keyframes speak { 50% { transform: scaleY(.4); } }
+    @media (prefers-reduced-motion: reduce) { .en i { animation: none; } }
+    ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 0; list-style: none; text-align: left; }
+    li { padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    li strong { display: block; margin-bottom: 4px; }
+    li span { color: var(--muted); font-size: .95rem; }
+    a.button {
+      display: inline-block; margin-top: 24px; padding: 12px 24px; border-radius: 10px;
+      background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none;
+    }
+    a.button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>C19</header>
+  <main>
+    <span class="badge">Sắp ra mắt · Coming soon</span>
+    <h1>Bài giảng tiếng Việt, nghe bằng tiếng Anh</h1>
+    <p class="lead">Tải video bài giảng lên, nhận lại bản lồng tiếng Anh kèm phụ đề. Chúng tôi đang xây dựng.</p>
+
+    <div class="dub" role="img" aria-label="Minh họa: tiếng Việt được lồng thành tiếng Anh theo cùng nhịp">
+      <div class="track" aria-hidden="true">
+        <b>VI</b>
+        <span class="wave">
+          <i style="--h:12px"></i><i style="--h:24px"></i><i style="--h:32px"></i><i style="--h:18px"></i><i style="--h:6px"></i><i style="--h:22px"></i><i style="--h:36px"></i><i style="--h:28px"></i><i style="--h:14px"></i><i style="--h:6px"></i><i style="--h:20px"></i><i style="--h:30px"></i><i style="--h:16px"></i><i style="--h:34px"></i><i style="--h:22px"></i><i style="--h:10px"></i><i style="--h:26px"></i><i style="--h:14px"></i><i style="--h:30px"></i><i style="--h:8px"></i>
+        </span>
+      </div>
+      <div class="track en" aria-hidden="true">
+        <b>EN</b>
+        <span class="wave">
+          <i style="--h:14px;--d:0s"></i><i style="--h:26px;--d:-.1s"></i><i style="--h:30px;--d:-.2s"></i><i style="--h:16px;--d:-.3s"></i><i style="--h:6px;--d:-.4s"></i><i style="--h:24px;--d:-.5s"></i><i style="--h:34px;--d:-.6s"></i><i style="--h:26px;--d:-.7s"></i><i style="--h:16px;--d:-.8s"></i><i style="--h:6px;--d:-.9s"></i><i style="--h:22px;--d:-1s"></i><i style="--h:28px;--d:-1.1s"></i><i style="--h:18px;--d:-1.2s"></i><i style="--h:32px;--d:-1.3s"></i><i style="--h:20px;--d:-1.4s"></i><i style="--h:12px;--d:-1.5s"></i><i style="--h:24px;--d:-.2s"></i><i style="--h:16px;--d:-.6s"></i><i style="--h:28px;--d:-1s"></i><i style="--h:8px;--d:-1.4s"></i>
+        </span>
+      </div>
+    </div>
+
+    <ul>
+      <li><strong>Lời khớp với hình</strong><span>Giọng tiếng Anh tổng hợp bám theo mốc thời gian của bài giảng.</span></li>
+      <li><strong>Phụ đề hai thứ tiếng</strong><span>Tải về video, phụ đề tiếng Việt và phụ đề tiếng Anh.</span></li>
+      <li><strong>Đứt mạng, tải tiếp</strong><span>Tệp lớn được tải tiếp từ chỗ đang dở, không phải làm lại từ đầu.</span></li>
+    </ul>
+
+    <a class="button" href="https://github.com/tinhonline262/c19-dubbing">Theo dõi tiến độ trên GitHub</a>
+  </main>
+  <footer>Vietnamese lectures, dubbed into English.</footer>
+</body>
+</html>
