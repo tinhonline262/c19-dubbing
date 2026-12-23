@@ -1,6 +1,7 @@
 <a id="readme-top"></a>
 
 [![CI][ci-shield]][ci-url]
+[![License][license-shield]][license-url]
 [![Contributors][contributors-shield]][contributors-url]
 [![Issues][issues-shield]][issues-url]
 
@@ -139,7 +140,7 @@ Quy trình và người duyệt ở [CONTRIBUTING.md](CONTRIBUTING.md); hướng
 
 ## Giấy phép
 
-Repo chưa chọn giấy phép, nên mọi quyền được giữ lại. Mô hình AI không nằm trong repo và có giấy
+Mã nguồn theo giấy phép MIT, xem [LICENSE](LICENSE). Mô hình AI không nằm trong repo và có giấy
 phép riêng; mô hình chép lời dự kiến (Zipformer 30M) theo CC BY-NC-ND, chỉ dùng phi thương mại.
 
 <p align="right">(<a href="#readme-top">lên đầu</a>)</p>
@@ -160,6 +161,8 @@ phép riêng; mô hình chép lời dự kiến (Zipformer 30M) theo CC BY-NC-ND
 
 [ci-shield]: https://github.com/tinhonline262/c19-dubbing/actions/workflows/ci.yml/badge.svg?branch=main
 [ci-url]: https://github.com/tinhonline262/c19-dubbing/actions/workflows/ci.yml
+[license-shield]: https://img.shields.io/github/license/tinhonline262/c19-dubbing
+[license-url]: LICENSE
 [contributors-shield]: https://img.shields.io/github/contributors/tinhonline262/c19-dubbing
 [contributors-url]: https://github.com/tinhonline262/c19-dubbing/graphs/contributors
 [issues-shield]: https://img.shields.io/github/issues/tinhonline262/c19-dubbing
