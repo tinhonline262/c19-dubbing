@@ -64,6 +64,28 @@ cd web && npm ci && npm test && npm run typecheck && npm run build    # Node 22.
 5. Thêm thư viện: ghi lý do trong `plan.md`; với `web/` thì ghi trong `web/README.md`.
 6. PR dưới khoảng 400 dòng, không tính `specs/`; tiêu đề `loại(phạm-vi): mô tả`, ví dụ `feat(ldtp): ...`.
 
+## Nhật ký AI
+
+Mọi việc làm trong một spec phải để lại dấu vết ở `specs/<spec>/ai-log.jsonl`. Thiếu log thì task chưa
+được coi là xong, và CI không đạt.
+
+- Xong, bị chặn hoặc thất bại ở mỗi task trong `tasks.md` thì chạy ngay (máy không có `python` thì dùng
+  `python3`):
+
+  ```bash
+  python .specify/scripts/ai_log.py append --spec <thư-mục-spec> --phase <pha> --task <ID> \
+    --action "<việc đã làm>" --status done|blocked|failed --files <tệp đã sửa> \
+    --model <tên mô hình> --prompt-ref <đường dẫn hoặc tóm tắt prompt>
+  ```
+
+- Một task là một dòng. Không gộp task, không ghi task chưa bắt đầu.
+- `--action` viết cụ thể, thì hiện tại, có kết quả. Không viết "cập nhật code".
+- `--files` là danh sách tệp thật đã sửa; bỏ trống nếu không sửa tệp nào.
+- `--review` luôn là `pending`: người duyệt đổi, không phải bạn.
+- Log nằm trong repo công khai: không ghi khóa, lời giảng hay toàn văn prompt.
+- Kết thúc phiên `/speckit.implement`: chạy `python .specify/scripts/ai_log.py export`.
+- Không mở, không sửa `logs/*.xlsx`. Chỉ ghi JSONL rồi export.
+
 ## Quy ước mã
 
 Theo `docs/code-convention.md`. Định danh (lớp, phương thức, kể cả phương thức ca thử, biến,

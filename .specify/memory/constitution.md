@@ -115,6 +115,9 @@ Lý do: các máy không nâng cấp cùng lúc và deploy có thể quay lui.
   MUST được owner duyệt trước khi viết mã. Nhánh trùng tên thư mục spec.
 - `plan.md`, `tasks.md` và mọi sửa đổi của `spec.md` MUST được commit và push trong cùng PR với mã. PR
   MUST ghi `Closes #` kèm số issue.
+- Mỗi task trong `tasks.md` đã xong, bị chặn hoặc thất bại MUST có một dòng riêng trong
+  `specs/NNN-ten/ai-log.jsonl`, ghi bằng `.specify/scripts/ai_log.py`. Thiếu log thì task chưa được coi là
+  xong. Trạng thái duyệt MUST do người duyệt đổi, không phải người hay AI làm task.
 - Trình tự: `/speckit.specify` → `/speckit.clarify` → `/speckit.plan` → `/speckit.tasks` →
   `/speckit.analyze` → `/speckit.implement`.
 - PR dưới khoảng 400 dòng, không tính `specs/`; tiêu đề dạng `feat(ldtp): ...`.
@@ -131,4 +134,4 @@ Lý do: các máy không nâng cấp cùng lúc và deploy có thể quay lui.
   MUST ghi trong Complexity Tracking kèm phương án đơn giản hơn đã bị loại.
 - Hướng dẫn làm việc hằng ngày nằm ở `AGENTS.md` và `CONTRIBUTING.md`.
 
-**Version**: 1.4.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23
+**Version**: 1.5.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23

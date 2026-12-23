@@ -24,9 +24,30 @@ người nhận viết cách làm.
    dùng omp thì chạy `.specify/scripts/bash/setup-plan.sh` rồi điền, và tạo `tasks.md` theo
    `.specify/templates/tasks-template.md`.
 4. Mở PR nháp để được góp ý, rồi mới viết mã (`/speckit.implement`).
-5. `spec.md`, `plan.md`, `tasks.md` và mã nằm trong cùng một PR; mô tả ghi `Closes #` kèm số issue.
+5. Xong, bị chặn hay thất bại ở task nào thì ghi nhật ký AI ngay task đó, theo mục dưới.
+6. `spec.md`, `plan.md`, `tasks.md`, `ai-log.jsonl` và mã nằm trong cùng một PR; mô tả ghi `Closes #` kèm số
+   issue.
 
 Việc mới chưa có issue: tạo issue trước, rồi viết spec bằng `/speckit.specify` với đúng số đó.
+
+## Nhật ký AI
+
+Báo cáo của đề tài lấy từ nhật ký này, nên mỗi task có đúng một dòng log lúc làm xong:
+
+```bash
+python .specify/scripts/ai_log.py append --spec specs/035-utterance-timing --phase us1 --task T003 \
+  --action "Viết SlotPolicy, 3 ca thử chuyển từ TypeScript đạt" --status done \
+  --files core/src/main/java/vn/c19/core/SlotPolicy.java --model <tên mô hình>
+python .specify/scripts/ai_log.py check     # CI chạy đúng lệnh này
+python .specify/scripts/ai_log.py export    # xem thử Excel ở logs/, git bỏ qua thư mục này
+```
+
+- Tự làm không dùng AI thì vẫn ghi, để trống `--model`.
+- **Người duyệt PR:** dùng **Suggest changes** trên `ai-log.jsonl` để đổi `"review": "pending"` thành
+  `"approved"` hoặc `"changes_requested"`. Tác giả bấm **Commit suggestion**, rồi người duyệt mới bấm Approve;
+  tự push thì lượt duyệt của mình không được tính.
+- Sau mỗi lần merge, CI dựng lại bảng Excel:
+  [ai-activity-log.xlsx](https://github.com/tinhonline262/c19-dubbing/raw/ai-log/logs/ai-activity-log.xlsx).
 
 ## Bảng việc
 
@@ -37,6 +58,7 @@ Việc mới chưa có issue: tạo issue trước, rồi viết spec bằng `/s
 3. PR merge thì issue tự đóng và thẻ tự sang **Xong**.
 
 Issue của mỗi phase tạo khi tới phase đó, theo [docs/phases.md](docs/phases.md), và gắn milestone của phase.
+Issue `owner-only` được gán sẵn cho owner; issue khác chỉ bắt đầu làm khi đã được gán cho mình.
 
 ## Đồ thị mã (graphify)
 

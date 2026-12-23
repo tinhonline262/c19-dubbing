@@ -15,3 +15,5 @@ data/
 .vscode/
 *.iml
 graphify-out/
+logs/
+__pycache__/

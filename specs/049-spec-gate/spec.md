@@ -50,3 +50,4 @@ Là người duyệt, tôi mở PR nào cũng thấy spec và issue tương ứn
 
 - Ngoài phạm vi: không kiểm PR của Dependabot và PR loại `docs`, `chore`, `ci`, `build`, `test`, `revert`.
 - Ngoài phạm vi: không chấm nội dung spec.
+- Ngoài phạm vi: không kiểm nhật ký AI: việc đó thuộc #72.
