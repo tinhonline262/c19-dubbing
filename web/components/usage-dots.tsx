@@ -25,7 +25,7 @@ export function UsageDots() {
             <span key={index} className="grid aspect-square place-items-center">
               <span
                 className={cn(
-                  "size-[42%] rounded-full transition-[background-color,scale] duration-300 ease-dot",
+                  "size-[42%] rounded-full transition-[background-color,scale] duration-300 ease-out",
                   index < videos ? "bg-accent-hover" : "scale-60 bg-white/15",
                 )}
               />
