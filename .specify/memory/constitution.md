@@ -70,6 +70,31 @@ máy xử lý (worker) MUST NOT truy cập kho trực tiếp.
 Hệ thống MUST chạy được bằng Docker Compose. Mô hình AI MUST được gắn từ ngoài vào container
 và MUST NOT nằm trong ảnh.
 
+### XII. Lõi độc lập với bên ngoài
+
+Mã MUST theo `docs/architecture.md`. Module `core` MUST NOT khai báo thư viện nào ngoài thư
+viện thử nghiệm (scope `test`). Thứ bên ngoài (mạng, ổ đĩa, mô hình, đồng hồ) MUST đi qua
+interface trong `core/port`.
+
+### XIII. Ngôn ngữ và giọng là dữ liệu cấu hình
+
+Mã MUST NOT so sánh mã ngôn ngữ hay tên động cơ để rẽ nhánh. Ngôn ngữ và giọng MUST được
+khai báo trong `languages.yml`.
+
+Lý do: thêm ngôn ngữ mà động cơ sẵn có đã hỗ trợ chỉ cần sửa cấu hình và tải mô hình.
+
+### XIV. Interface có lý do và có ca thử hợp đồng
+
+Interface MUST chỉ được tạo khi nó che một thứ bên ngoài hoặc đã có hai bản cài đặt. Mỗi port
+MUST có một bộ ca thử hợp đồng chung mà mọi bản cài đặt, kể cả bản giả, đều chạy qua.
+
+### XV. Nâng cấp không làm vỡ bản đang chạy
+
+Hợp đồng MUST chỉ được thêm; MUST NOT đổi nghĩa trường cũ. Thay đổi cơ sở dữ liệu MUST chạy
+được với bản mã liền trước.
+
+Lý do: các máy không nâng cấp cùng lúc và deploy có thể quay lui.
+
 ## Ràng buộc bổ sung
 
 - FFmpeg MUST được gọi bằng `ProcessBuilder` với danh sách tham số, không qua shell.
@@ -95,4 +120,4 @@ và MUST NOT nằm trong ảnh.
   MUST ghi trong Complexity Tracking kèm phương án đơn giản hơn đã bị loại.
 - Hướng dẫn làm việc hằng ngày nằm ở `AGENTS.md` và `CONTRIBUTING.md`.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-22
+**Version**: 1.1.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23
