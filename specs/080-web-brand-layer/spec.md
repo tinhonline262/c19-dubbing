@@ -38,8 +38,9 @@ Là người mới mở trang, tôi thấy ngay sản phẩm làm gì và nút n
 - **FR-001**: Màu MUST lấy từ token trong `globals.css`; shader MUST dùng cùng thang màu.
 - **FR-002**: Phông không có dấu tiếng Việt MUST chỉ dùng cho câu tiếng Anh.
 - **FR-003**: Nút MUST giữ kiểu cũ: góc vuông, chữ mono, nút chính có vân ngang và dấu `>`.
-- **FR-004**: Mỗi trang MUST có nhiều nhất một `GlassPanel`.
-- **FR-005**: Dữ liệu mẫu MUST ghi rõ là bài mẫu; trang MUST NOT nêu khách hàng chưa có thật.
+- **FR-004**: Dashboard MUST giữ cỡ chữ, phông, viền và dáng cũ; chỉ dùng chung thang màu.
+- **FR-005**: Mỗi trang MUST có nhiều nhất một `GlassPanel`.
+- **FR-006**: Dữ liệu mẫu MUST ghi rõ là bài mẫu; trang MUST NOT nêu khách hàng chưa có thật.
 
 ## Success Criteria *(mandatory)*
 

@@ -21,3 +21,4 @@
 ## Phase 4: Sửa theo góp ý của owner
 
 - [x] T008 [US1] Bỏ `DotButton`, trả nút và nhãn về kiểu cũ, chỉ giữ màu mới
+- [x] T009 [US1] Trả dashboard về kiểu cũ, kiểu mới chỉ bật trên trang giới thiệu

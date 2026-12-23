@@ -12,7 +12,7 @@ export function Table({ className, ...props }: ComponentProps<"table">) {
 
 export function Th({ className, scope = "col", ...props }: ComponentProps<"th">) {
   return (
-    <th scope={scope} className={cn("border-b px-4 py-3 font-medium whitespace-nowrap text-muted", className)} {...props} />
+    <th scope={scope} className={cn("border-b px-4 py-3 font-medium whitespace-nowrap text-faint site:text-muted", className)} {...props} />
   );
 }
 

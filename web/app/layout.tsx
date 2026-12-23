@@ -1,18 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Be_Vietnam_Pro, Geist_Mono, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// Tự chứa hai phông Inter vì bản Google Fonts phát đã bỏ ss01 và cv11. Cách tạo: web/README.md
+// Trang giới thiệu. Tự chứa hai phông Inter vì bản Google Fonts phát đã bỏ ss01 và cv11. Cách tạo: web/README.md
 const sans = localFont({ src: "./fonts/inter.woff2", weight: "400 600", variable: "--font-inter" });
 const display = localFont({ src: "./fonts/inter-tight.woff2", weight: "600 700", variable: "--font-inter-tight" });
 const mono = Geist_Mono({ subsets: ["latin", "vietnamese"], variable: "--font-geist-mono" });
 // Không có dấu tiếng Việt, nên chỉ dùng cho câu tiếng Anh.
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-instrument" });
 
-const FONTS = [sans, display, mono, serif].map((font) => font.variable).join(" ");
+// Dashboard. Không tải trước, để khách chỉ xem trang giới thiệu khỏi tải.
+const dashboardSans = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600"],
+  variable: "--font-be-vietnam",
+  preload: false,
+});
+const dashboardMono = JetBrains_Mono({ subsets: ["latin", "vietnamese"], variable: "--font-jetbrains", preload: false });
+
+const FONTS = [sans, display, mono, serif, dashboardSans, dashboardMono].map((font) => font.variable).join(" ");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

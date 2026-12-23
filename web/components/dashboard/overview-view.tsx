@@ -53,7 +53,7 @@ export function OverviewView() {
         {stats.map((stat) => (
           <div key={stat.label} className="grid gap-1.5 bg-surface p-5">
             <dt className="text-sm text-muted">{stat.label}</dt>
-            <dd className="font-display text-2xl font-semibold tabular-nums">{stat.value}</dd>
+            <dd className="text-2xl font-medium tracking-tight">{stat.value}</dd>
           </div>
         ))}
       </dl>

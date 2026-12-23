@@ -62,6 +62,12 @@ Một chu kỳ sóng vuông cắt làm đôi: nửa dưới là tiếng gốc, n
 
 ## Chữ
 
+Có hai bề mặt. **Dashboard là mặc định**: Be Vietnam Pro và JetBrains Mono, cỡ chữ và viền giữ nguyên. **Trang giới
+thiệu** có phông và thang chữ riêng, bật bằng `data-surface="site"` ở `<main>`. Thành phần dùng chung cần khác đi trên
+trang giới thiệu thì thêm lớp với tiền tố `site:`, không sửa lớp gốc.
+
+Thang của trang giới thiệu:
+
 | Lớp | Cỡ, tracking, độ đậm | Phông | Dùng cho |
 | --- | --- | --- | --- |
 | `text-display` | 30–38 px, −0,045em, 700 | Inter Tight | Tiêu đề đầu trang, câu tuyên bố |
@@ -72,6 +78,8 @@ Một chu kỳ sóng vuông cắt làm đôi: nửa dưới là tiếng gốc, n
 | `eyebrow` | 10 px, 0,16em, in hoa | Geist Mono | Nhãn trên mỗi khối |
 | `text-lead`, `text-base`, `text-sm`, `text-xs` | 15, 13, 12, 11 px | Inter | Câu dẫn, nội dung, nhãn, nhật ký |
 
+- Dashboard: `text-heading` 20 px, `text-base` 16 px, `text-sm` 14 px, `text-xs` 12 px. Không dùng `eyebrow`, chữ nhấn hay
+  `serif-accent`.
 - Phần tử không phải `h1`–`h3` thì thêm `font-display` cùng `text-display`, `text-figure`, `text-title`.
 - Instrument Serif không có dấu tiếng Việt. Dùng cho tiếng Việt thì chữ có dấu rơi sang phông khác.
 - Inter và Inter Tight nằm trong `web/app/fonts/`, vì bản Google Fonts phát đã bỏ `ss01`, `cv11`.
@@ -100,7 +108,7 @@ Dấu `>` do CSS thêm và không được đọc lên, nên đừng gõ vào nh
 
 - Khoảng cách theo thang 4 px của Tailwind. Phần landing cách nhau 64–96 px, thẻ có lề trong 16–24 px.
 - Nút, ô nhập, nhãn góc vuông. Thẻ và hộp thoại dùng `rounded-lg` (4 px). `rounded-full` cho chấm trạng thái,
-  công tắc, thanh đo và `Segmented`.
+  công tắc, thanh đo, và `Segmented` trên trang giới thiệu.
 - `frame` là khung rộng tối đa 1344 px có hai viền dọc; `frame-pad` là lề trong của khung.
 - Phản hồi thao tác 150–300 ms, hiện khi cuộn 800 ms, đường cong `ease-out`.
 - Phần tử cần hiện dần khi cuộn thì thêm `data-reveal`, không tự viết ScrollTrigger.

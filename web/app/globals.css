@@ -44,15 +44,52 @@
   --shadow-glow: 0 0 18px rgb(44 76 253 / 0.45);
   --shadow-glow-strong: 0 0 28px rgb(44 76 253 / 0.8);
 
-  /* Dấu tiếng Việt cần dòng cao hơn chữ Latin thường; cỡ tối đa theo thang trong tài liệu */
-  --text-display: clamp(1.875rem, 1.1rem + 3.3vw, 2.375rem);
-  --text-display--line-height: 1.18;
-  --text-display--letter-spacing: -0.045em;
-  --text-display--font-weight: 700;
+  /* Dấu tiếng Việt cần dòng cao hơn chữ Latin thường */
+  --text-display: clamp(2.5rem, 6vw, 5rem);
+  --text-display--line-height: 1.14;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 500;
+  --text-title: clamp(1.875rem, 3.6vw, 3.125rem);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.03em;
+  --text-title--font-weight: 500;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.4;
+  --text-heading--letter-spacing: -0.015em;
+  --text-heading--font-weight: 500;
   --text-figure: 2.75rem;
   --text-figure--line-height: 1.1;
   --text-figure--letter-spacing: -0.045em;
   --text-figure--font-weight: 700;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme inline {
+  --font-sans: var(--sans);
+  --font-display: var(--display);
+  --font-mono: var(--mono);
+  --font-serif: var(--font-instrument), Georgia, serif;
+}
+
+/* Dashboard là mặc định. Trang giới thiệu có phông và thang chữ riêng, bật bằng data-surface="site". Đặt ở :root để
+   hộp thoại và menu, vốn nằm ngoài <main>, cũng nhận đúng. */
+:root {
+  --sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --display: var(--sans);
+  --mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+:root:has([data-surface="site"]) {
+  --sans: var(--font-inter), system-ui, sans-serif;
+  --display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+  --mono: var(--font-geist-mono), ui-monospace, monospace;
+  --text-display: clamp(1.875rem, 1.1rem + 3.3vw, 2.375rem);
+  --text-display--line-height: 1.18;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 700;
   --text-title: 1.25rem;
   --text-title--line-height: 1.35;
   --text-title--letter-spacing: -0.02em;
@@ -69,16 +106,9 @@
   --text-sm--line-height: 1.55;
   --text-xs: 0.6875rem;
   --text-xs--line-height: 1.5;
-
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@theme inline {
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-serif: var(--font-instrument), Georgia, serif;
-}
+@custom-variant site (:root:has([data-surface="site"]) &);
 
 @layer base {
   *,
@@ -94,18 +124,22 @@
   body {
     background: var(--color-canvas);
     color: var(--color-ink);
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    line-height: var(--text-base--line-height);
-    font-feature-settings: "ss01", "cv11";
+    font-family: var(--sans);
     -webkit-font-smoothing: antialiased;
   }
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
-    word-spacing: 0.08em;
     text-wrap: balance;
+  }
+  :root:has([data-surface="site"]) body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-feature-settings: "ss01", "cv11";
+  }
+  :root:has([data-surface="site"]) :is(h1, h2, h3) {
+    font-family: var(--display);
+    word-spacing: 0.08em;
   }
   p {
     text-wrap: pretty;
@@ -172,13 +206,13 @@
 
 /* Tracking âm kéo cả khoảng trắng lại, nên phải trả bớt để từ tiếng Việt không dính nhau */
 @utility font-display {
-  font-family: var(--font-display);
+  font-family: var(--display);
   word-spacing: 0.08em;
 }
 
 /* Chữ nghiêng có chân luôn là tiếng Anh: phông này không có dấu tiếng Việt */
 @utility serif-accent {
-  font-family: var(--font-serif);
+  font-family: var(--font-instrument), Georgia, serif;
   font-size: 1.3125rem;
   font-style: italic;
   font-weight: 400;
@@ -188,7 +222,7 @@
 }
 
 @utility eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--mono);
   font-size: 0.625rem;
   font-weight: 500;
   line-height: 1.6;
