@@ -49,7 +49,7 @@ Chi tiết: [thiết kế](docs/design.md), [kiến trúc mã](docs/architecture
 | :---: | :---: | :---: | :---: |
 | Java 21 | Spring Boot 4 | Docker | GitHub Actions |
 
-Cùng Maven nhiều module và JUnit 6.
+Cùng Maven nhiều module, JUnit 6, và Next.js cho trang web.
 
 Theo thiết kế, chưa có trong mã:
 
@@ -73,6 +73,7 @@ Mỗi thư mục có README riêng.
 | [`worker/`](worker/README.md) | máy xử lý |
 | [`client-cli/`](client-cli/README.md) | tải lên, tải xuống |
 | [`loadtest/`](loadtest/README.md) | client mô phỏng |
+| [`web/`](web/README.md) | landing page, web demo, hệ thiết kế; Next.js |
 | [`deploy/`](deploy/README.md) | Dockerfile và Compose |
 | [`docs/`](docs/README.md) | thiết kế và quy ước |
 
