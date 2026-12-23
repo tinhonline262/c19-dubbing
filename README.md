@@ -61,17 +61,19 @@ Cùng Netty, gRPC, H2, SeaweedFS, FFmpeg và sherpa-onnx.
 
 ### Cấu trúc
 
-```text
-core/          model, use case, port; Java thuần
-protocol/      khung TCP LDTP
-dispatch-api/  gRPC giữa máy điều phối và máy xử lý
-coordinator/   Spring Boot, máy điều phối
-worker/        máy xử lý
-client-cli/    tải lên, tải xuống
-loadtest/      client mô phỏng
-deploy/        Dockerfile và Compose
-docs/          thiết kế và quy ước
-```
+Mỗi thư mục có README riêng.
+
+| Thư mục | Nội dung |
+| --- | --- |
+| [`core/`](core/README.md) | model, use case, port; Java thuần |
+| [`protocol/`](protocol/README.md) | khung TCP LDTP |
+| [`dispatch-api/`](dispatch-api/README.md) | gRPC giữa máy điều phối và máy xử lý |
+| [`coordinator/`](coordinator/README.md) | Spring Boot, máy điều phối |
+| [`worker/`](worker/README.md) | máy xử lý |
+| [`client-cli/`](client-cli/README.md) | tải lên, tải xuống |
+| [`loadtest/`](loadtest/README.md) | client mô phỏng |
+| [`deploy/`](deploy/README.md) | Dockerfile và Compose |
+| [`docs/`](docs/README.md) | thiết kế và quy ước |
 
 <p align="right">(<a href="#readme-top">lên đầu</a>)</p>
 
