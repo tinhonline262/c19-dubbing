@@ -39,7 +39,8 @@ Là giảng viên đã đăng nhập, tôi thấy đúng video của mình và t
 
 - **FR-001**: Dashboard MUST NOT trộn dữ liệu mẫu với dữ liệu thật.
 - **FR-002**: Bản xem mẫu MUST ghi rõ là dữ liệu mẫu.
-- **FR-003**: Trang MUST vẫn xuất được thành tệp tĩnh.
+- **FR-003**: Khi dùng dữ liệu thật, dashboard MUST NOT hiện mục hay nút nào chưa hoạt động.
+- **FR-004**: Trang MUST vẫn xuất được thành tệp tĩnh.
 
 ## Success Criteria *(mandatory)*
 
@@ -52,4 +53,5 @@ Là giảng viên đã đăng nhập, tôi thấy đúng video của mình và t
 
 - Ngoài phạm vi: không sửa `UploadDialog`: việc đó thuộc #45.
 - Ngoài phạm vi: không viết phần máy chủ.
+- Ngoài phạm vi: không làm các mục đang ẩn: việc đó thuộc #93, #97, #98 và #95.
 - Ngoài phạm vi: không giữ token trong `localStorage`: phiên nằm trong cookie.

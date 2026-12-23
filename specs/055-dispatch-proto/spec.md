@@ -23,7 +23,7 @@ Là người viết máy xử lý, tôi gọi được các hàm phân việc t�
 **Acceptance Scenarios**:
 
 1. **Given** repo vừa clone, **When** build, **Then** mã Java được sinh ra, không cần cài `protoc`.
-2. **Given** máy chủ thử trong bộ nhớ, **When** gọi `Register`, **Then** nhận lại `worker_id".
+2. **Given** máy chủ thử trong bộ nhớ, **When** gọi `Register`, **Then** nhận lại `worker_id`.
 
 ### Edge Cases
 

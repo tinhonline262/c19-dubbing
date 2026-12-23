@@ -8,7 +8,7 @@
 
 **Status**: Draft, chờ owner duyệt
 
-**Input**: Issue #47. Owner vừa chốt kế hoạch mới: tải video trên web, đăng nhập Google, và chia dự án thành 5 phase theo luồng người dùng. `docs/` vẫn mô tả thiết kế cũ, nên người mới đọc sẽ làm sai.
+**Input**: Issue #47. Owner đã chốt kế hoạch mới: tải video trên web, đăng nhập Google, có khu quản trị và credit, chia dự án thành 5 phase theo luồng người dùng. `docs/phases.md` và `docs/architecture.md` đã viết lại theo kế hoạch này, nhưng các tài liệu còn lại vẫn mô tả thiết kế cũ, nên người mới đọc sẽ làm sai.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -22,12 +22,12 @@ Là người nhận issue, tôi đọc docs/ và thấy đúng những gì nhóm
 
 **Acceptance Scenarios**:
 
-1. **Given** người mới đọc `docs/phases.md`, **When** tìm phase đang làm, **Then** thấy Phase 1 với cổng nghiệm thu đo được.
+1. **Given** khách mở trang lộ trình, **When** tìm phase đang làm, **Then** thấy Phase 1 với đúng tên và cổng trong `docs/phases.md`.
 2. **Given** người mới đọc phần đăng nhập trong `docs/design.md`, **When** tìm cách đăng nhập, **Then** thấy Google và cookie phiên, không thấy BCrypt hay JWT.
 
 ### Edge Cases
 
-- Trang lộ trình trên web lấy nội dung từ `phases.md`: phải đổi cùng lúc.
+- Bảng công cụ và mốc của đồ án trong `docs/phases.md` không đưa lên trang lộ trình.
 - Số liệu cũ của giọng lessac: ghi rõ là số đo cũ, không áp cho giọng mới.
 
 ## Requirements *(mandatory)*
@@ -35,8 +35,8 @@ Là người nhận issue, tôi đọc docs/ và thấy đúng những gì nhóm
 ### Functional Requirements
 
 - **FR-001**: Tài liệu MUST mô tả đúng sáu quyết định đã chốt của Phase 1.
-- **FR-002**: `phases.md` MUST ghi mục tiêu, việc không làm và cổng nghiệm thu của từng phase.
-- **FR-003**: Trang lộ trình MUST khớp với `phases.md`.
+- **FR-002**: Tài liệu MUST NOT còn cách gọi P0 đến P8 của kế hoạch cũ.
+- **FR-003**: Trang lộ trình MUST khớp với `docs/phases.md`.
 
 ## Success Criteria *(mandatory)*
 
@@ -49,4 +49,4 @@ Là người nhận issue, tôi đọc docs/ và thấy đúng những gì nhóm
 
 - Ngoài phạm vi: không viết mã backend.
 - Ngoài phạm vi: không thiết kế chi tiết Phase 2 trở đi.
-- Ngoài phạm vi: không đổi hợp đồng trong `contracts/` của spec này; muốn đổi thì bình luận để owner quyết.
+- Ngoài phạm vi: không đổi hợp đồng trong `contracts/`; muốn đổi thì bình luận để owner quyết.

@@ -24,7 +24,7 @@ Là máy xử lý, tôi nhận đủ và đúng từng thông điệp dù mạng
 
 1. **Given** một khung được gửi thành từng byte, **When** giải mã, **Then** đúng một khung, chỉ xuất hiện sau byte cuối.
 2. **Given** ba khung dính liền trong một lần đọc, **When** giải mã, **Then** đủ ba khung theo đúng thứ tự.
-3. **Given** một byte nội dung bị đổi, **When** giải mã, **Then** báo lỗi `BAD_CRC".
+3. **Given** một byte nội dung bị đổi, **When** giải mã, **Then** báo lỗi `BAD_CRC`.
 
 ### Edge Cases
 

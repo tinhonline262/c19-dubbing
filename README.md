@@ -141,20 +141,14 @@ curl http://localhost:8080/actuator/health
 
 ## Lộ trình
 
-- [ ] P0: nền tảng
-  - [x] Tài liệu, hiến pháp, khung mã
-  - [ ] Staging
-  - [ ] Bản thử AI: đo WER và RTF
-- [ ] P1: kênh tệp TCP
-- [ ] P2: phân việc và chép lời
-- [ ] P3: dịch, đọc, ghép
-- [ ] P4: bảo mật và web
-- [ ] P5: đo kiểm
-- [ ] P6: báo cáo và nộp
-- [ ] P7: web demo và tiện ích Chrome (song song)
-- [ ] P8: vận hành với Nginx và Tailscale (sau khi nộp)
+- [ ] Phase 1: End-to-End Dubbing MVP. Tải video trên web, nhận bản tiếng Anh; quản trị, credit, mua thử qua Stripe
+- [ ] Phase 2: nhiều máy, khớp hình
+- [ ] Phase 3: sửa lời và chia sẻ
+- [ ] Phase 4: CLI và khóa API (song song)
+- [ ] Phase 5: go-live, thu tiền thật (sau khi nộp đồ án)
 
-Thời gian, PR và cổng của từng phase ở [docs/phases.md](docs/phases.md).
+Cổng của từng phase ở [docs/phases.md](docs/phases.md), việc đang mở ở
+[milestone](https://github.com/tinhonline262/c19-dubbing/milestones).
 
 <p align="right">(<a href="#readme-top">lên đầu</a>)</p>
 

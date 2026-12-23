@@ -27,7 +27,7 @@ không viết `healthTraVeUp`. Thuật ngữ dùng đúng từ trong [design.md]
 | Phương thức | `lowerCamelCase`, bắt đầu bằng động từ | `renewLease`, `computeSlot` |
 | Trả `boolean` | `is`, `has`, `can` | `isExpired` |
 | Hằng | `UPPER_SNAKE_CASE` | `HEADER_LENGTH` |
-| Số có đơn vị | Ghi đơn vị trong tên, hoặc dùng `Duration` | `slotMs`, `sizeBytes` |
+| Số có đơn vị | Ghi đơn vị trong tên, hoặc dùng `Duration` | `slotMs`, `sizeBytes`, `amountCents` |
 | Từ viết tắt | Viết như một từ | `LdtpServer`, `jobId` |
 | Lớp ca thử | `<Lớp hoặc hành vi>Test` | `FrameDecoderTest` |
 | Phương thức ca thử | Câu khẳng định hành vi, không tiền tố `test` | `rejectsFrameWithBadCrc` |
@@ -60,6 +60,16 @@ không viết `healthTraVeUp`. Thuật ngữ dùng đúng từ trong [design.md]
 - Không nuốt ngoại lệ. Bắt `InterruptedException` thì ném tiếp hoặc đặt lại cờ ngắt.
 - Tài nguyên đóng được thì mở bằng `try-with-resources`.
 - Giới hạn và thời hạn đọc từ cấu hình. Gọi FFmpeg bằng `ProcessBuilder`, không qua shell.
+
+## Migration
+
+- Tên tệp: `V<số issue ba chữ số>__<việc_làm>.sql`, ví dụ `V054__jobs.sql`. Tệp thứ hai của cùng issue: `V054_1__...`. Nhờ
+  vậy hai PR làm song song không bao giờ trùng số.
+- Bật `spring.flyway.out-of-order: true`, vì issue số nhỏ có thể merge sau issue số lớn. Không bật thì Flyway từ chối khởi
+  động (đã thử với Flyway 12.11.0).
+- Bảng mà migration cần phải được tạo ở issue số nhỏ hơn: database mới chạy theo số, không theo thứ tự merge.
+- Không sửa tệp đã merge. Thêm cột trước, đổi mã sau, bỏ cột ở lần deploy kế tiếp.
+- Chỉ dùng cú pháp chạy được trên cả H2 và PostgreSQL.
 
 ## Log
 

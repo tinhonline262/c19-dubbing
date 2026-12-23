@@ -8,7 +8,7 @@
 
 **Status**: Draft, chờ owner duyệt
 
-**Input**: Issue #22. Cả sản phẩm dựa vào việc chép lời đủ đúng và máy đủ nhanh, nhưng mới thử với giọng máy. Issue này đo trên giọng người thật để biết có phải đổi mô hình hay không, trước khi làm tiếp.
+**Input**: Issue #22. Cả sản phẩm dựa vào việc chép lời đủ đúng và máy đủ nhanh, nhưng mới thử với giọng máy. Issue này đo trên giọng người thật để biết có phải đổi mô hình hay không, trước khi làm tiếp. Theo [bài đo của VietNote ASR](https://github.com/kaisye/vietnote-asr), mô hình đang chọn chỉ nhận đúng khoảng 29% từ tiếng Anh nằm trong câu tiếng Việt, mà bài giảng kỹ thuật thì đầy những từ như vậy.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -24,6 +24,7 @@ Là owner, tôi có số thật để quyết định giữ hay đổi mô hình
 
 1. **Given** có âm thanh và bản chép tay, **When** chạy công cụ đo, **Then** có một dòng CSV đủ cột.
 2. **Given** chạy lại cùng tệp, cùng commit, **When** so hai lần, **Then** WER giống hệt nhau.
+3. **Given** bản chuẩn đã đánh dấu thuật ngữ tiếng Anh, **When** chạy công cụ đo, **Then** có số thuật ngữ nhận đúng, tách khỏi WER chung.
 
 ### Edge Cases
 
@@ -36,7 +37,8 @@ Là owner, tôi có số thật để quyết định giữ hay đổi mô hình
 
 - **FR-001**: Mỗi dòng số liệu MUST có mã commit và cấu hình máy.
 - **FR-002**: Báo cáo MUST kết luận: đủ dùng, cần sửa, hay phải đổi mô hình.
-- **FR-003**: Âm thanh của người thật MUST NOT vào repo.
+- **FR-003**: Báo cáo MUST có tỷ lệ nhận đúng thuật ngữ tiếng Anh.
+- **FR-004**: Âm thanh của người thật MUST NOT vào repo.
 
 ## Success Criteria *(mandatory)*
 

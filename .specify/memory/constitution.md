@@ -20,14 +20,15 @@ Lý do: giao thức phải dùng và kiểm thử được mà không cần kh�
 
 ### III. Viết ca thử trước cho phần lõi
 
-Với ba phần sau, ca thử MUST được viết trước và MUST thất bại trước khi viết mã cài đặt:
+Với bốn phần sau, ca thử MUST được viết trước và MUST thất bại trước khi viết mã cài đặt:
 
 - tách khung (framing);
 - hết hạn mượn việc (lease);
-- tính chỗ trống của câu.
+- tính chỗ trống của câu;
+- trừ và hoàn credit.
 
-Lý do: lỗi ở các phần này nằm tại biên (khung bị cắt, thời điểm hết hạn, khoảng lặng) và
-khó phát hiện khi chạy thử bằng tay.
+Lý do: lỗi ở các phần này nằm tại biên (khung bị cắt, thời điểm hết hạn, khoảng lặng, hai
+việc cùng trừ một số dư) và khó phát hiện khi chạy thử bằng tay.
 
 ### IV. Giới hạn và thời hạn nằm trong cấu hình
 
@@ -102,6 +103,19 @@ Hợp đồng MUST chỉ được thêm; MUST NOT đổi nghĩa trường cũ. T
 
 Lý do: các máy không nâng cấp cùng lúc và deploy có thể quay lui.
 
+### XVI. Credit và tiền là sổ chỉ thêm
+
+Số dư MUST là tổng các bút toán. Bút toán MUST NOT bị sửa hay xóa; sai thì ghi bút toán ngược lại. Mỗi bút toán MUST có khóa
+chống lặp duy nhất. Tiền MUST là số nguyên theo đơn vị nhỏ nhất, kèm loại tiền. Ứng dụng MUST NOT nhận dữ liệu thẻ.
+
+Lý do: việc trừ và cộng tới từ nhiều nơi, có thể tới hai lần hoặc cùng lúc; sổ sai thì không dựng lại được.
+
+### XVII. Quyền kiểm ở máy chủ, thao tác quản trị có dấu vết
+
+Mọi API MUST kiểm chủ sở hữu hoặc vai trò ở máy chủ; ẩn nút trên giao diện không phải là chặn quyền. Vai trò quản trị MUST
+chỉ đặt được trên server. Mọi thao tác ghi của quản trị viên MUST có nhật ký trong cùng giao dịch. Quản trị viên MUST NOT xem
+được nội dung bài giảng của người dùng.
+
 ## Ràng buộc bổ sung
 
 - FFmpeg MUST được gọi bằng `ProcessBuilder` với danh sách tham số, không qua shell.
@@ -134,4 +148,4 @@ Lý do: các máy không nâng cấp cùng lúc và deploy có thể quay lui.
   MUST ghi trong Complexity Tracking kèm phương án đơn giản hơn đã bị loại.
 - Hướng dẫn làm việc hằng ngày nằm ở `AGENTS.md` và `CONTRIBUTING.md`.
 
-**Version**: 1.5.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23
+**Version**: 1.6.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-24

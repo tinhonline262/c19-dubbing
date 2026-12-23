@@ -24,7 +24,8 @@ Là giảng viên, tôi yên tâm không ai khác xem được bài giảng củ
 
 1. **Given** người A có một job và một lần tải dở, **When** người B gọi mọi API bằng mã của A, **Then** luôn nhận 404, dữ liệu của A không đổi.
 2. **Given** thêm một API mới mà quên khai, **When** chạy CI, **Then** ca thử thất bại và nêu tên API đó.
-3. **Given** chưa đăng nhập, **When** gọi mọi API, **Then** luôn nhận 401.
+3. **Given** chưa đăng nhập, **When** gọi mọi API không thuộc nhóm công khai, **Then** luôn nhận 401.
+4. **Given** người dùng thường, **When** gọi API thuộc nhóm quản trị, **Then** nhận 404, giống hệt đường dẫn không tồn tại.
 
 ### Edge Cases
 
@@ -35,7 +36,7 @@ Là giảng viên, tôi yên tâm không ai khác xem được bài giảng củ
 
 ### Functional Requirements
 
-- **FR-001**: Mọi API có mã định danh MUST nằm trong bộ ca thử.
+- **FR-001**: Mọi API MUST nằm trong đúng một nhóm của bảng kiểm.
 - **FR-002**: Phản hồi MUST NOT cho biết dữ liệu của người khác có tồn tại hay không.
 
 ## Success Criteria *(mandatory)*
@@ -47,7 +48,7 @@ Là giảng viên, tôi yên tâm không ai khác xem được bài giảng củ
 
 ## Assumptions
 
-- Ngoài phạm vi: không thêm vai trò quản trị.
+- Ngoài phạm vi: không viết API quản trị: các issue quản trị tự khai đường dẫn của mình vào bảng này.
 - Ngoài phạm vi: nếu tìm thấy lỗ hổng: báo riêng theo `SECURITY.md`, không ghi vào issue hay PR công khai.
 - Cần xong trước: #62 (Nhận video tải lên từng phần, đứt mạng thì gửi tiếp).
 - Cần xong trước: #60 (Xem danh sách job và tiến độ theo thời gian thực qua API).
