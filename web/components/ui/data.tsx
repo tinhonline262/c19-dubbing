@@ -30,3 +30,36 @@ export function PriorityMeter({ label, display, value, className }: PriorityMete
     </div>
   );
 }
+
+interface ConnectorGaugeProps {
+  label: string;
+  display: string;
+  /** Từ 0 tới 1. */
+  value: number;
+}
+
+const GAUGE_TICKS = 24;
+
+/** Dãy vạch mảnh cho thứ đang vơi dần, ví dụ thời hạn mượn việc của một máy. */
+export function ConnectorGauge({ label, display, value }: ConnectorGaugeProps) {
+  const filled = Math.round(Math.min(Math.max(value, 0), 1) * GAUGE_TICKS);
+  return (
+    <div data-slot="connector-gauge" className="grid gap-2">
+      <p className="flex items-baseline justify-between gap-2">
+        <span className="text-sm text-muted">{label}</span>
+        <span className="font-mono text-sm tabular-nums">{display}</span>
+      </p>
+      <div aria-hidden="true" className="flex h-2.5 justify-between">
+        {Array.from({ length: GAUGE_TICKS }, (_, index) => (
+          <span
+            key={index}
+            className={cn(
+              "w-0.5 rounded-full transition-colors duration-300",
+              index < filled ? "bg-accent-hover" : "bg-white/15",
+            )}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

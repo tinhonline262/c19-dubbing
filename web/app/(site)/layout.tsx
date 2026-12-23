@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ScrollProgress } from "@/components/effects/scroll-progress";
 import { SmoothScroll } from "@/components/effects/smooth-scroll";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
@@ -16,6 +17,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <main id="main" data-surface="site">{children}</main>
       <Footer />
       <SmoothScroll />
+      <ScrollProgress />
     </>
   );
 }

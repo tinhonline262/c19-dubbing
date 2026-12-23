@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { TextReveal } from "@/components/effects/text-reveal";
+import { WordReveal } from "@/components/effects/word-reveal";
 import { TextScramble } from "@/components/effects/text-scramble";
 import { cn } from "@/lib/cn";
 
@@ -53,7 +53,7 @@ export function SectionHeading({ eyebrow, title, highlight, children, className 
     <div className={cn("frame-pad grid content-start gap-3.5 py-14 md:py-20", className)}>
       <Eyebrow text={eyebrow} />
       <h2 className="max-w-[34ch] text-title">
-        <TextReveal text={title} highlight={highlight} />
+        <WordReveal text={title} highlight={highlight} />
       </h2>
       {children && (
         <div data-reveal className="max-w-[62ch] text-lead text-white/75">
@@ -71,7 +71,7 @@ export function PageHero({ eyebrow, title, highlight, children }: HeadingProps) 
         <div className="frame-pad grid gap-4 pt-20 pb-14 md:pt-28 md:pb-16">
           <Eyebrow text={eyebrow} />
           <h1 className="max-w-[24ch] text-display">
-            <TextReveal text={title} highlight={highlight} />
+            <WordReveal text={title} highlight={highlight} />
           </h1>
           <div className="max-w-[62ch] text-lead text-white/80">{children}</div>
         </div>

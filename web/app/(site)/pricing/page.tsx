@@ -4,6 +4,7 @@ import { ClosingCta } from "@/components/site/closing-cta";
 import { PageHero, Section, SectionHeading } from "@/components/site/section";
 import { Accordion } from "@/components/ui/accordion";
 import { Table, Td, Th } from "@/components/ui/table";
+import { UsageDots } from "@/components/usage-dots";
 import { FAQ_GROUPS } from "@/lib/faq";
 
 export const metadata: Metadata = {
@@ -35,6 +36,20 @@ export default function PricingPage() {
         <p className="frame-pad border-t py-5 text-sm text-faint">
           Hai gói thuê bao chưa mở bán. Giá và nội dung gói có thể đổi trước ngày mở bán.
         </p>
+      </Section>
+      <Section tone="glowRight">
+        <SectionHeading eyebrow="Theo phút" title="Bạn cần bao nhiêu phút mỗi tháng?" highlight="bao nhiêu phút" className="pb-0 md:pb-0">
+          <p>
+            Khi mở bán, lượng dùng dự kiến tính theo phút video. Số phút của từng gói chưa chốt; kéo thử để biết bạn cần
+            khoảng bao nhiêu.
+          </p>
+        </SectionHeading>
+        <div data-reveal className="frame-pad py-12 md:pb-20">
+          <UsageDots />
+          <p className="mt-8 text-sm text-white/70">
+            Mỗi chấm là một video 5 phút. Thời gian máy chạy tính cho giọng Piper trên ba máy, chưa kể thời gian tải tệp.
+          </p>
+        </div>
       </Section>
       <Section tone="glowLeft">
         <SectionHeading eyebrow="Ba gói" title="So sánh chi tiết" />

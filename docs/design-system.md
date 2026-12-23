@@ -83,7 +83,7 @@ Thang của trang giới thiệu:
 - Phần tử không phải `h1`–`h3` thì thêm `font-display` cùng `text-display`, `text-figure`, `text-title`.
 - Instrument Serif không có dấu tiếng Việt. Dùng cho tiếng Việt thì chữ có dấu rơi sang phông khác.
 - Inter và Inter Tight nằm trong `web/app/fonts/`, vì bản Google Fonts phát đã bỏ `ss01`, `cv11`.
-- Dòng nội dung không quá 62 ký tự.
+- Dòng nội dung không quá 62 ký tự. Số đứng cạnh nhãn hoặc đổi liên tục thì thêm `tabular-nums`.
 
 | Chữ nhấn | Dùng cho | Không dùng cho |
 | --- | --- | --- |
@@ -120,11 +120,14 @@ Dấu `>` do CSS thêm và không được đọc lên, nên đừng gõ vào nh
 | `DotTerrain`, `DotMorph`, `DotGlobe` | Đầu trang chủ, câu tuyên bố, cuối trang | Mỗi màn hình một cái |
 | `GlassPanel` | Thẻ trên lưới chấm ở đầu trang chủ | Một tấm mỗi trang: bộ lọc GPU chạy ở mọi khung hình |
 | `TextScramble` | Nhãn `eyebrow` | |
-| `TextReveal` | Tiêu đề; `scrub` cho một câu tuyên bố | Một câu `scrub` mỗi trang |
+| `WordReveal` | Tiêu đề và câu tuyên bố: từng từ sáng dần theo cuộn | Không dùng cho đoạn văn |
+| `ScrollProgress` | Thanh 3 px trên đỉnh trang giới thiệu | Đã có trong khung, không đặt thêm |
+| `HandoffStack` | Ba tới bốn chặng có thứ tự, tấm sau đè tấm trước | Một lần mỗi trang; màn hẹp hoặc thấp thì cuộn thường |
 | `PointerMotion` | `tilt` cho thẻ minh họa, `magnetic` cho nút chính lớn | Không bọc biểu mẫu |
 | `BorderBeam` | Gói nổi bật, bảng đang chạy | Một vệt mỗi màn hình |
 | `HorizontalScroll` | Chuỗi bước có thứ tự | Một lần mỗi trang |
 | `Marquee` | Danh sách ngắn, chỉ để lướt | Không chứa liên kết |
+| `UsageDots` | Lượng dùng theo phút ở trang bảng giá | Không ghi giá hay số phút của gói khi chưa chốt |
 | `Spotlight`, `CountUp` | Ô tính năng; số liệu có nguồn | |
 
 ## Thành phần
@@ -133,6 +136,9 @@ Dấu `>` do CSS thêm và không được đọc lên, nên đừng gõ vào nh
 | --- | --- | --- | --- |
 | `Button`, `ButtonLink` | `button.tsx` | Hành động; `ButtonLink` khi chuyển trang | Hai nút `primary` trong một vùng |
 | `PriorityMeter` | `data.tsx` | Một tỷ lệ có nhãn và số | Tiến độ của job: dùng `Progress` |
+| `ConnectorGauge` | `data.tsx` | Thứ đang vơi dần, như thời hạn mượn việc | So sánh nhiều giá trị |
+| `Scrubber` | `scrubber.tsx` | Chọn một mức hoặc vị trí trên dải liên tục | Cần nhập số chính xác |
+| `CodeBlock` | `code-block.tsx` | Trích cấu hình YAML, có tên tệp và nút chép | Lệnh một dòng |
 | `Badge`, `StatusDot` | `badge.tsx` | Trạng thái ngắn, luôn kèm chữ | Trang trí |
 | `Card` | `card.tsx` | Gom một đối tượng | Lồng thẻ trong thẻ |
 | `Segmented` | `segmented.tsx` | 2–4 lựa chọn ngắn, đổi ngay | Nhiều hơn 4: dùng `Select` |

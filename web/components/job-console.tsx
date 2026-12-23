@@ -6,6 +6,7 @@ import { BorderBeam } from "@/components/effects/border-beam";
 import { Badge, StatusDot } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { ConnectorGauge } from "@/components/ui/data";
 import { cn } from "@/lib/cn";
 import { formatClock } from "@/lib/format";
 import {
@@ -122,20 +123,20 @@ export function JobConsole() {
         <div className="grid content-start gap-6 p-4 md:p-6">
           <div className="grid gap-3 sm:grid-cols-3">
             {state.workers.map((worker, index) => {
-              const leaseLeft = worker.segment === null ? null : state.segments[worker.segment]?.leaseLeft;
+              const leaseLeft = worker.segment === null ? 0 : (state.segments[worker.segment]?.leaseLeft ?? 0);
               return (
                 <div key={worker.name} className="grid gap-3 border bg-canvas p-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-sm">{worker.name}</span>
                     <StatusDot active={worker.online} />
                   </div>
-                  <p className="text-sm text-muted">
-                    {!worker.online
-                      ? "Mất kết nối"
-                      : worker.segment === null
-                        ? "Đang rảnh"
-                        : `Đoạn ${worker.segment + 1}, hạn ${leaseLeft ?? LEASE_SECONDS} giây`}
-                  </p>
+                  <ConnectorGauge
+                    label={
+                      !worker.online ? "Mất kết nối" : worker.segment === null ? "Đang rảnh" : `Đoạn ${worker.segment + 1}`
+                    }
+                    display={worker.segment === null ? "–" : `hạn ${leaseLeft} giây`}
+                    value={leaseLeft / LEASE_SECONDS}
+                  />
                   <Button
                     size="sm"
                     variant={worker.online ? "secondary" : "primary"}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { CodeBlock } from "@/components/ui/code-block";
 import { cn } from "@/lib/cn";
 
 // Trích từ cấu hình mặc định trong docs/design.md
@@ -19,7 +19,7 @@ const CONFIG = `c19:
   llm:
     api-key: \${LLM_API_KEY}
     timeout: 60s
-    retries: 2`.split("\n");
+    retries: 2`;
 
 const RULES = [
   {
@@ -74,31 +74,7 @@ export function ConfigViewer() {
         ))}
       </ul>
       <div data-reveal className="frame-pad grid grid-cols-1 items-center py-12">
-        <Card>
-          <CardHeader>
-            <CardTitle className="font-mono text-sm">application.yml</CardTitle>
-          </CardHeader>
-          <pre className="overflow-x-auto py-4 font-mono text-sm leading-7">
-            {CONFIG.map((line, index) => {
-              const number = index + 1;
-              const isHighlighted = number >= rule.from && number <= rule.to;
-              return (
-                <code
-                  key={number}
-                  className={cn(
-                    "block min-w-fit px-4 transition-colors duration-200",
-                    isHighlighted ? "bg-accent-soft text-ink" : "text-muted",
-                  )}
-                >
-                  <span aria-hidden="true" className="mr-5 inline-block w-5 text-right text-faint select-none">
-                    {number}
-                  </span>
-                  {line}
-                </code>
-              );
-            })}
-          </pre>
-        </Card>
+        <CodeBlock fileName="application.yml" code={CONFIG} highlight={rule} />
       </div>
     </div>
   );
