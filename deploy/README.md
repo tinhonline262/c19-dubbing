@@ -10,6 +10,20 @@ Dockerfile và Compose cho staging và production trên server.
 
 Compose cho 4 laptop chưa có trong thư mục này; bản nháp ở [docker.md](../docs/docker.md).
 
+## Trang chờ
+
+`coming-soon/` là trang tĩnh production hiện khi sản phẩm chưa ra mắt. Nó không đi theo workflow
+`deploy`, phải cài tay trên server:
+
+```bash
+install -D -m 0644 deploy/coming-soon/index.html /var/www/c19/coming-soon.html
+install -m 0644 deploy/coming-soon/nginx.inc /etc/nginx/c19-coming-soon.inc
+nginx -t && systemctl reload nginx
+```
+
+Server production trong `c19.conf` cần dòng `include /etc/nginx/c19-coming-soon*.inc;` đặt trước
+`c19-common.inc`. Khi trang web thật ra mắt ở P4, xóa `/etc/nginx/c19-coming-soon.inc` rồi reload.
+
 ## Luồng deploy
 
 1. Merge vào `main`: workflow `deploy` build hai ảnh, gắn thẻ `sha-<commit>`, đưa lên staging.
