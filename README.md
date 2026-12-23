@@ -153,10 +153,8 @@ phép riêng; mô hình chép lời dự kiến (Zipformer 30M) theo CC BY-NC-ND
 
 ## Ghi nhận
 
-- [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
 - [Spec Kit](https://github.com/github/spec-kit)
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)
-- [Tech Stack Icons](https://www.tech-stack-icons.com/) (MIT); biểu trưng thuộc chủ sở hữu tương ứng
 
 <p align="right">(<a href="#readme-top">lên đầu</a>)</p>
 
