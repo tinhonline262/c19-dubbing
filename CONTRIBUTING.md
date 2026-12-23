@@ -51,6 +51,7 @@ python .specify/scripts/ai_log.py export    # xem thử Excel ở logs/, git b�
   tự push thì lượt duyệt của mình không được tính.
 - Sau mỗi lần merge, CI dựng lại bảng Excel:
   [ai-activity-log.xlsx](https://github.com/tinhonline262/c19-dubbing/raw/ai-log/logs/ai-activity-log.xlsx).
+  Trang "Theo người" cho biết mỗi người đã làm task nào ở spec nào; lọc tên ở trang "Nhật ký" để xem từng việc.
 
 ## Bảng việc
 
