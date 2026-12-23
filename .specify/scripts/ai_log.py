@@ -13,9 +13,11 @@ import sys
 import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from xml.sax.saxutils import escape
+from typing import NamedTuple
+from xml.sax.saxutils import escape, quoteattr
 
 ROOT = Path(__file__).resolve().parents[2]
+REPO_URL = "https://github.com/tinhonline262/c19-dubbing"
 OUTPUT = "logs/ai-activity-log.xlsx"
 STATUSES = ("done", "blocked", "failed")
 REVIEWS = ("pending", "approved", "changes_requested")
@@ -29,6 +31,11 @@ VAGUE_ACTION = re.compile(r"^(cập nhật|sửa|chỉnh|thêm|làm|hoàn thành
 
 class LogError(Exception):
     pass
+
+
+class Link(NamedTuple):
+    text: str
+    url: str
 
 
 def read_tasks(spec_dir):
@@ -150,8 +157,8 @@ def check(_, root):
 
 def export(options, root):
     details = [["Thời điểm (giờ Việt Nam)", "Issue", "Spec", "Pha", "Task", "Việc đã làm", "Trạng thái", "Tệp đã sửa",
-                "Mô hình", "Nguồn prompt", "Duyệt", "Người chạy"]]
-    summary = [["Issue", "Spec", "Tên", "Số task", "Xong", "Bị chặn", "Thất bại", "Đã duyệt", "Mô hình"]]
+                "Nguồn prompt", "Duyệt", "Người chạy"]]
+    summary = [["Issue", "Spec", "Tên", "Số task", "Xong", "Bị chặn", "Thất bại", "Đã duyệt"]]
     all_entries, problems = [], []
     for spec_dir in spec_dirs(root):
         entries, errors = read_log(spec_dir)
@@ -162,15 +169,20 @@ def export(options, root):
     if problems:
         raise LogError("\n".join(problems))
     for entry in sorted(all_entries, key=lambda entry: datetime.fromisoformat(entry["ts"])):
-        details.append([datetime.fromisoformat(entry["ts"]), entry["issue"], entry["spec"], entry["phase"], entry["task"],
-                        entry["action"], entry["status"], "\n".join(entry["files"]), entry["model"], entry["prompt_ref"],
+        details.append([datetime.fromisoformat(entry["ts"]), entry["issue"], link_spec(entry["spec"]), entry["phase"],
+                        entry["task"], entry["action"], entry["status"], "\n".join(entry["files"]), entry["prompt_ref"],
                         entry["review"], entry["author"]])
     output = root / options.output
     output.parent.mkdir(parents=True, exist_ok=True)
-    write_workbook(output, [("Nhật ký", details, (22, 8, 30, 12, 8, 70, 12, 44, 20, 40, 12, 22)),
-                            ("Tổng hợp", summary, (8, 32, 70, 10, 8, 10, 10, 10, 30))])
+    write_workbook(output, [("Nhật ký", details, (22, 8, 44, 12, 8, 70, 12, 44, 40, 12, 22)),
+                            ("Tổng hợp", summary, (8, 44, 70, 10, 8, 10, 10, 10))])
     print(f"Đã xuất {len(all_entries)} dòng vào {options.output}")
     return 0
+
+
+def link_spec(spec):
+    path = f"specs/{spec}/spec.md"
+    return Link(path, f"{REPO_URL}/blob/main/{path}")
 
 
 def summarize(spec_dir, entries):
@@ -179,9 +191,8 @@ def summarize(spec_dir, entries):
     title = spec.read_text(encoding="utf-8").partition("\n")[0] if spec.is_file() else ""
     count = [sum(entry["status"] == status for entry in latest) for status in STATUSES]
     approved = sum(entry["review"] == "approved" for entry in latest)
-    models = ", ".join(sorted({entry["model"] for entry in entries if entry["model"]}))
-    return [entries[0]["issue"], spec_dir.name, title.partition(": ")[2] or title, len(read_tasks(spec_dir)),
-            *count, approved, models]
+    return [entries[0]["issue"], link_spec(spec_dir.name), title.partition(": ")[2] or title, len(read_tasks(spec_dir)),
+            *count, approved]
 
 
 # Phần dưới ghi định dạng xlsx tối thiểu: một tệp zip chứa XML. Không dùng thư viện để lệnh chạy được ngay.
@@ -190,20 +201,22 @@ RELATIONS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships
 PACKAGE = "http://schemas.openxmlformats.org/package/2006"
 XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
 NOT_IN_XML = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
-BODY_STYLE, HEADER_STYLE, DATE_STYLE = 0, 1, 2
+BODY_STYLE, HEADER_STYLE, DATE_STYLE, LINK_STYLE = 0, 1, 2, 3
 
 STYLES = f"""{XML}<styleSheet xmlns="{NAMESPACE}">
 <numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy\\ hh:mm"/></numFmts>
-<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font>
-<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts>
+<fonts count="3"><font><sz val="11"/><name val="Calibri"/></font>
+<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+<font><u/><sz val="11"/><color rgb="FF15309F"/><name val="Calibri"/></font></fonts>
 <fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>
 <fill><patternFill patternType="solid"><fgColor rgb="FF15309F"/></patternFill></fill></fills>
 <borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>
 <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-<cellXfs count="3">
+<cellXfs count="4">
 <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
 <xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
 <xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
 </cellXfs>
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>"""
 
@@ -217,20 +230,34 @@ def cell_xml(reference, value, style):
         return f'<c r="{reference}" s="{DATE_STYLE}"><v>{days:.8f}</v></c>'
     if isinstance(value, int):
         return f'<c r="{reference}" s="{style}"><v>{value}</v></c>'
+    if isinstance(value, Link):
+        value, style = value.text, LINK_STYLE
     text = escape(NOT_IN_XML.sub("", str(value)))
     return f'<c r="{reference}" s="{style}" t="inlineStr"><is><t xml:space="preserve">{text}</t></is></c>'
 
 
-def sheet_xml(rows, widths):
+def sheet_parts(number, rows, widths):
+    """Trang tính và tệp quan hệ chứa địa chỉ của các liên kết."""
     last = f"{chr(64 + len(widths))}{len(rows)}"  # mọi trang đều dưới 26 cột
     columns = "".join(f'<col min="{i}" max="{i}" width="{width}" customWidth="1"/>' for i, width in enumerate(widths, 1))
     body = "".join(
         f'<row r="{r}">' + "".join(cell_xml(f"{chr(64 + c)}{r}", value, HEADER_STYLE if r == 1 else BODY_STYLE)
                                    for c, value in enumerate(row, 1)) + "</row>"
         for r, row in enumerate(rows, 1))
-    return (f'{XML}<worksheet xmlns="{NAMESPACE}"><sheetViews><sheetView workbookViewId="0">'
-            '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
-            f'<cols>{columns}</cols><sheetData>{body}</sheetData><autoFilter ref="A1:{last}"/></worksheet>')
+    links = [(f"{chr(64 + c)}{r}", value.url) for r, row in enumerate(rows, 1) for c, value in enumerate(row, 1)
+             if isinstance(value, Link)]
+    references = "".join(f'<hyperlink ref="{cell}" r:id="rId{i}"/>' for i, (cell, _) in enumerate(links, 1))
+    targets = "".join(f'<Relationship Id="rId{i}" Type="{RELATIONS}/hyperlink" Target={quoteattr(url)} '
+                      'TargetMode="External"/>' for i, (_, url) in enumerate(links, 1))
+    return {
+        f"xl/worksheets/sheet{number}.xml":
+        f'{XML}<worksheet xmlns="{NAMESPACE}" xmlns:r="{RELATIONS}"><sheetViews><sheetView workbookViewId="0">'
+        '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+        f'<cols>{columns}</cols><sheetData>{body}</sheetData><autoFilter ref="A1:{last}"/>'
+        + (f"<hyperlinks>{references}</hyperlinks>" if links else "") + "</worksheet>",
+        f"xl/worksheets/_rels/sheet{number}.xml.rels":
+        f'{XML}<Relationships xmlns="{PACKAGE}/relationships">{targets}</Relationships>',
+    }
 
 
 def write_workbook(path, sheets):
@@ -254,8 +281,9 @@ def write_workbook(path, sheets):
                   for n in numbers)
         + f'<Relationship Id="rId{len(sheets) + 1}" Type="{RELATIONS}/styles" Target="styles.xml"/></Relationships>',
         "xl/styles.xml": STYLES,
-        **{f"xl/worksheets/sheet{n}.xml": sheet_xml(*sheets[n - 1][1:]) for n in numbers},
     }
+    for n in numbers:
+        parts.update(sheet_parts(n, *sheets[n - 1][1:]))
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as book:
         for name, content in parts.items():
             # Thời gian cố định: cùng dữ liệu thì ra cùng một tệp

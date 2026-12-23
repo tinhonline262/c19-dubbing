@@ -156,6 +156,26 @@ class AiLogTest(unittest.TestCase):
         self.assertEqual(("Bản thử", 2, 1, 0, 1), (summary["Tên"], summary["Số task"], summary["Xong"],
                                                   summary["Bị chặn"], summary["Thất bại"]))
 
+    def test_export_links_every_row_to_its_spec(self):
+        self.append()
+        self.append("T002")
+        self.run_tool("export")
+
+        url = f"{ai_log.REPO_URL}/blob/main/{SPEC}/spec.md"
+        self.assertEqual({"C2": url, "C3": url}, self.sheet_links(1))
+        self.assertEqual({"B2": url}, self.sheet_links(2))
+        self.assertEqual(f"{SPEC}/spec.md", self.sheet_rows(1)[1][2])
+
+    def test_export_leaves_out_the_model(self):
+        self.append("T001", "done", ACTION, "--model", "secret-model-name")
+        self.run_tool("export")
+
+        with zipfile.ZipFile(self.root / ai_log.OUTPUT) as book:
+            content = "".join(book.read(name).decode("utf-8") for name in book.namelist())
+        self.assertNotIn("secret-model-name", content)
+        self.assertNotIn("Mô hình", content)
+        self.assertEqual("secret-model-name", self.entries()[0]["model"])
+
     def test_export_is_reproducible(self):
         self.append()
         self.run_tool("export")
@@ -163,6 +183,15 @@ class AiLogTest(unittest.TestCase):
         self.run_tool("export")
 
         self.assertEqual(first, (self.root / ai_log.OUTPUT).read_bytes())
+
+    def sheet_links(self, number):
+        """Ô → địa chỉ."""
+        with zipfile.ZipFile(self.root / ai_log.OUTPUT) as book:
+            relations = ElementTree.fromstring(book.read(f"xl/worksheets/_rels/sheet{number}.xml.rels"))
+            sheet = ElementTree.fromstring(book.read(f"xl/worksheets/sheet{number}.xml"))
+        targets = {relation.get("Id"): relation.get("Target") for relation in relations}
+        return {link.get("ref"): targets[link.get(f"{{{ai_log.RELATIONS}}}id")]
+                for link in sheet.iter(f"{SHEET}hyperlink")}
 
     def sheet_rows(self, number):
         with zipfile.ZipFile(self.root / ai_log.OUTPUT) as book:
