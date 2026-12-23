@@ -5,6 +5,7 @@ import { useReducer, useRef } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Scrubber } from "@/components/ui/scrubber";
 import { Segmented } from "@/components/ui/segmented";
 import { cn } from "@/lib/cn";
 import { formatClock } from "@/lib/format";
@@ -98,16 +99,14 @@ export function DemoPlayer() {
 
         <div className="grid gap-4 border-t p-4 md:p-6">
           <DubTimeline positionMs={positionMs} readyMs={readyMs} />
-          <input
-            type="range"
-            aria-label="Vị trí phát"
-            aria-valuetext={`${formatClock(positionMs / 1000)} trên ${formatClock(LECTURE_MS / 1000)}`}
+          <Scrubber
+            label="Vị trí phát"
+            value={positionMs}
             min={0}
             max={LECTURE_MS}
             step={500}
-            value={positionMs}
-            onChange={(event) => dispatch({ type: "seek", positionMs: Number(event.target.value) })}
-            className="w-full accent-accent"
+            onValueChange={(position) => dispatch({ type: "seek", positionMs: position })}
+            valueText={`${formatClock(positionMs / 1000)} trên ${formatClock(LECTURE_MS / 1000)}`}
           />
           <div className="flex flex-wrap items-center gap-3">
             <Button size="icon" aria-label={state.isPlaying ? "Tạm dừng" : "Phát"} onClick={() => dispatch({ type: "togglePlay" })}>

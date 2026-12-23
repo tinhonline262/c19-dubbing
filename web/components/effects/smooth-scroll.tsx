@@ -5,23 +5,17 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { gsap, MOTION_OK, ScrollTrigger } from "@/lib/gsap";
 
-/** Cuộn mượt bằng Lenis, thanh tiến độ đọc, và hiện dần mọi phần tử có data-reveal khi cuộn tới. */
+/** Cuộn mượt bằng Lenis và hiện dần mọi phần tử có data-reveal khi cuộn tới. */
 export function SmoothScroll() {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const media = gsap.matchMedia();
     media.add(MOTION_OK, () => {
       const lenis = new Lenis({ anchors: { offset: -80 } });
       lenisRef.current = lenis;
-      lenis.on("scroll", ({ progress }) => {
-        ScrollTrigger.update();
-        if (progressRef.current) {
-          progressRef.current.style.transform = `scaleX(${progress})`;
-        }
-      });
+      lenis.on("scroll", ScrollTrigger.update);
       const advance = (seconds: number) => lenis.raf(seconds * 1000);
       gsap.ticker.add(advance);
       gsap.ticker.lagSmoothing(0);
@@ -58,11 +52,5 @@ export function SmoothScroll() {
     return () => media.revert();
   }, [pathname]);
 
-  return (
-    <div
-      ref={progressRef}
-      aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-40 h-0.5 origin-left scale-x-0 bg-accent shadow-glow"
-    />
-  );
+  return null;
 }

@@ -158,6 +158,13 @@
   }
 }
 
+/* Đủ chỗ và được phép chuyển động thì các tấm mới ghim chồng; trùng với STACKED trong handoff-stack.tsx */
+@custom-variant stacked {
+  @media (width >= 64rem) and (height >= 40rem) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
 /* Khung nội dung có hai đường viền dọc chạy suốt trang */
 @utility frame {
   width: 100%;
@@ -228,6 +235,48 @@
   line-height: 1.6;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+/* Thanh kéo: rãnh 2 px, núm 11 px; --scrub là phần đã qua. Vùng chạm cao 24 px. */
+@utility scrubber {
+  --track: linear-gradient(to right, var(--color-accent-hover) var(--scrub, 0%), var(--color-line-strong) var(--scrub, 0%));
+  width: 100%;
+  height: 1.5rem;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  &::-webkit-slider-runnable-track {
+    height: 2px;
+    border-radius: 2px;
+    background: var(--track);
+  }
+  &::-webkit-slider-thumb {
+    width: 11px;
+    height: 11px;
+    margin-top: -4.5px;
+    appearance: none;
+    border-radius: 50%;
+    background: var(--color-accent-fg);
+    box-shadow: 0 0 0 5px rgb(44 76 253 / 0.22);
+    transition: box-shadow 0.2s;
+  }
+  &::-moz-range-track {
+    height: 2px;
+    border-radius: 2px;
+    background: var(--track);
+  }
+  &::-moz-range-thumb {
+    width: 11px;
+    height: 11px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-accent-fg);
+    box-shadow: 0 0 0 5px rgb(44 76 253 / 0.22);
+  }
+  &:hover::-webkit-slider-thumb,
+  &:active::-webkit-slider-thumb {
+    box-shadow: 0 0 0 8px rgb(44 76 253 / 0.3);
+  }
 }
 
 @utility no-scrollbar {

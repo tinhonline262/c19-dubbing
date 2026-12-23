@@ -7,9 +7,12 @@ import { Accordion } from "@/components/ui/accordion";
 import { Badge, StatusDot } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CodeBlock } from "@/components/ui/code-block";
 import { Dialog } from "@/components/ui/dialog";
 import { Alert, EmptyState, Progress, Skeleton } from "@/components/ui/feedback";
+import { ConnectorGauge, PriorityMeter } from "@/components/ui/data";
 import { Field, Input, Select, Switch } from "@/components/ui/field";
+import { Scrubber } from "@/components/ui/scrubber";
 import { Segmented } from "@/components/ui/segmented";
 import { Table, Td, Th } from "@/components/ui/table";
 import { Tabs } from "@/components/ui/tabs";
@@ -34,6 +37,7 @@ function Specimen({ title, usage, children }: { title: string; usage: string; ch
 export function ComponentGallery() {
   const [voice, setVoice] = useState<(typeof VOICES)[number]["value"]>("piper");
   const [isNotified, setIsNotified] = useState(true);
+  const [level, setLevel] = useState(60);
 
   return (
     <Section>
@@ -65,6 +69,18 @@ export function ComponentGallery() {
         </Specimen>
         <Specimen title="Chọn một" usage="Hai tới bốn lựa chọn ngắn, thấy kết quả ngay. Nhiều hơn thì dùng ô chọn.">
           <Segmented label="Giọng đọc" options={VOICES} value={voice} onValueChange={setVoice} />
+        </Specimen>
+        <Specimen title="Số liệu" usage="Thanh cho tỷ lệ, vạch cho thứ đang vơi dần, thanh kéo để chọn. Số luôn có đơn vị.">
+          <div className="grid max-w-md gap-7">
+            <PriorityMeter label="Chỗ trống đã dùng" display={`${level}%`} value={level / 100} />
+            <ConnectorGauge label="Đoạn 3" display={`hạn ${Math.round(level * 0.3)} giây`} value={level / 100} />
+            <Scrubber label="Mức" value={level} min={0} max={100} step={1} onValueChange={setLevel} valueText={`${level}%`} />
+          </div>
+        </Specimen>
+        <Specimen title="Khối mã" usage="Trích cấu hình, luôn kèm tên tệp. Làm nổi đúng dòng đang nói tới.">
+          <div className="max-w-md">
+            <CodeBlock fileName="application.yml" code={"c19:\n  dispatch:\n    lease: 30s"} highlight={{ from: 3, to: 3 }} />
+          </div>
         </Specimen>
         <Specimen title="Biểu mẫu" usage="Nhãn nằm trên ô. Lỗi thay chỗ gợi ý và nói cách sửa.">
           <div className="grid max-w-md gap-6">

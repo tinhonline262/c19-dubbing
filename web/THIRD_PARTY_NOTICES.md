@@ -32,7 +32,7 @@ SOFTWARE.
 
 ## motion-primitives-website
 
-Các hiệu ứng `text-scramble`, `text-reveal`, `spotlight`, `pointer-motion`, `border-beam`, `marquee`,
+Các hiệu ứng `text-scramble`, `word-reveal`, `spotlight`, `pointer-motion`, `border-beam`, `marquee`,
 `horizontal-scroll`, `dot-morph` và vệt sáng trong `architecture-diagram` phỏng theo
 [itsjwill/motion-primitives-website](https://github.com/itsjwill/motion-primitives-website). Repo đó ghi giấy
 phép MIT trong README và `package.json` nhưng không kèm tệp LICENSE.

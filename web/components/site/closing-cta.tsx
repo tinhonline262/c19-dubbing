@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { DotGlobe } from "@/components/effects/dot-globe";
 import { PointerMotion } from "@/components/effects/pointer-motion";
-import { TextReveal } from "@/components/effects/text-reveal";
+import { WordReveal } from "@/components/effects/word-reveal";
 import { Eyebrow } from "@/components/site/section";
 import { ButtonLink } from "@/components/ui/button";
 import { REPO_URL } from "@/lib/site";
@@ -15,7 +15,7 @@ export function ClosingCta() {
         <div className="frame-pad flex min-h-[54rem] flex-col items-center gap-4 pt-28 text-center md:min-h-[60rem] md:pt-36">
           <Eyebrow text="Bản demo" />
           <h2 className="max-w-[20ch] text-display">
-            <TextReveal text="Xem thử một bài giảng đã lồng tiếng" highlight="đã lồng tiếng" />
+            <WordReveal text="Xem thử một bài giảng đã lồng tiếng" highlight="đã lồng tiếng" />
           </h2>
           <p className="max-w-[48ch] text-lead text-white/80">
             Bản demo cho thấy trình xem chạy ra sao, kể cả khi bài chưa xử lý xong hoặc máy chủ mất kết nối.

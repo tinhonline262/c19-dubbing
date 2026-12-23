@@ -40,7 +40,7 @@ npm run build      # tệp tĩnh nằm ở out/
 | --- | --- |
 | `app/(site)/` | Các trang công khai |
 | `components/ui/` | Thành phần của hệ thiết kế |
-| `components/effects/` | Lưới chấm WebGL, nhiễu chữ, cuộn mượt, số đếm |
+| `components/effects/` | Lưới chấm WebGL, tấm kính, chữ hiện theo cuộn, tấm ghim chồng, số đếm |
 | `app/app/`, `components/dashboard/` | Dashboard |
 | `components/site/` | Đầu trang, chân trang, khung phần |
 | `lib/` | Công thức thời gian, khớp câu, giả lập job, dữ liệu mẫu, nội dung |

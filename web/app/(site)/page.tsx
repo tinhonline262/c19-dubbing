@@ -5,10 +5,12 @@ import { DubTimeline } from "@/components/dub-timeline";
 import { CountUp } from "@/components/effects/count-up";
 import { DotMorph } from "@/components/effects/dot-morph";
 import { DotTerrain } from "@/components/effects/dot-terrain";
+import { HandoffStack } from "@/components/effects/handoff-stack";
 import { Marquee } from "@/components/effects/marquee";
 import { PointerMotion } from "@/components/effects/pointer-motion";
 import { Spotlight } from "@/components/effects/spotlight";
-import { TextReveal } from "@/components/effects/text-reveal";
+import { WordReveal } from "@/components/effects/word-reveal";
+import { SynthesisSample, TranscriptSample } from "@/components/handoff-samples";
 import { HeroSample } from "@/components/hero-sample";
 import { JobConsole } from "@/components/job-console";
 import { PlanCards } from "@/components/plan-cards";
@@ -36,10 +38,22 @@ const TECHNOLOGIES = [
   "Docker Compose",
 ] as const;
 
-const STEPS = [
-  { title: "Tải lên", description: "Gửi video gốc một lần. Đứt mạng thì gửi tiếp từ chỗ dừng." },
-  { title: "Lồng tiếng", description: "Các máy cùng chép lời và đọc. Bước dịch thấy được cả bài nên thuật ngữ nhất quán." },
-  { title: "Xem", description: "Nghe được ngay khi đoạn đầu xong, không phải chờ hết bài." },
+const HANDOFF = [
+  {
+    title: "Tải lên",
+    description: "Gửi video gốc một lần. Máy chủ chỉ xác nhận phần đã ghi xuống đĩa, nên đứt mạng thì gửi tiếp từ chỗ dừng.",
+    visual: <UploadTerminal />,
+  },
+  {
+    title: "Nhận dạng",
+    description: "Video được cắt ở chỗ im lặng, mỗi đoạn khoảng 30 giây. Máy nào rảnh thì lấy đoạn kế tiếp, tìm từng câu và chép ra tiếng Việt.",
+    visual: <TranscriptSample />,
+  },
+  {
+    title: "Tổng hợp",
+    description: "Bước dịch thấy cả bài nên thuật ngữ nhất quán. Từng câu được đọc bằng tiếng Anh cho vừa chỗ trống, rồi ghép lại với hình.",
+    visual: <SynthesisSample />,
+  },
 ] as const;
 
 const FEATURES = [
@@ -121,8 +135,7 @@ export default function HomePage() {
 
       <Section tone="fall" className="grid grid-cols-1 items-center lg:grid-cols-[1fr_34rem]">
         <p className="frame-pad pt-20 font-display text-display lg:py-32">
-          <TextReveal
-            mode="scrub"
+          <WordReveal
             highlight="đúng lúc"
             text="Người giảng nói tiếng Việt. Người xem nghe tiếng Anh, đúng lúc hình đang nói tới. Ở giữa là nhiều máy tính bình thường chia nhau làm việc."
           />
@@ -130,28 +143,12 @@ export default function HomePage() {
         <DotMorph className="h-96 w-full lg:h-[36rem]" />
       </Section>
 
-      <Section tone="glowRight" className="grid grid-cols-1 lg:grid-cols-[1fr_1.05fr]">
-        <div className="lg:border-r">
-          <SectionHeading eyebrow="Phân việc" title="Một bài giảng dài, nhiều máy cùng làm" highlight="nhiều máy">
-            <p>
-              Video được cắt thành các đoạn khoảng 30 giây ở chỗ im lặng. Máy nào rảnh thì lấy đoạn kế tiếp, nên máy
-              nhanh làm nhiều hơn máy chậm.
-            </p>
-          </SectionHeading>
-          <ol className="grid border-t sm:grid-cols-3 sm:divide-x">
-            {STEPS.map((step, index) => (
-              <li key={step.title} data-reveal className="grid content-start gap-2 border-b p-5 last:border-b-0 sm:border-b-0 md:p-6">
-                <span className="font-mono text-sm text-accent-fg">{index + 1}</span>
-                <h3 className="text-heading">{step.title}</h3>
-                <p className="text-muted">{step.description}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div data-reveal className="frame-pad grid grid-cols-1 items-center border-t py-12 lg:border-t-0">
-          <PointerMotion effect="tilt">
-            <UploadTerminal />
-          </PointerMotion>
+      <Section tone="glowRight">
+        <SectionHeading eyebrow="Ba chặng" title="Một bài giảng dài, nhiều máy cùng làm" highlight="nhiều máy">
+          <p>Chặng này xong thì giao cho chặng sau. Máy nhanh làm nhiều hơn máy chậm.</p>
+        </SectionHeading>
+        <div className="frame-pad pb-16 md:pb-24">
+          <HandoffStack panels={HANDOFF} />
         </div>
       </Section>
 
