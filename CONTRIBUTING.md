@@ -13,6 +13,16 @@ gh pr checks --watch
 gh pr merge --squash --auto      # tự merge khi đủ kiểm tra và lượt duyệt
 ```
 
+## Bảng việc
+
+[C19 Kanban](https://github.com/users/tinhonline262/projects/5) là bảng riêng tư, owner mời thì mới xem được.
+
+1. Nhận một thẻ ở cột **Sẵn sàng**: gán mình vào issue, kéo sang **Đang làm**.
+2. Mở PR, ghi `Closes #số-issue` trong mô tả, kéo thẻ sang **Đang duyệt**.
+3. PR merge thì issue tự đóng và thẻ tự sang **Xong**.
+
+Issue của mỗi phase tạo khi tới phase đó, theo [docs/phases.md](docs/phases.md), và gắn milestone của phase.
+
 ## Đồ thị mã (graphify)
 
 Mỗi máy cài một lần, sau đó hook trong `.githooks/` tự cập nhật đồ thị khi commit, merge, đổi nhánh.
