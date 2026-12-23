@@ -18,7 +18,7 @@ export interface FittedUtterance extends Utterance {
 
 const SLOT_MARGIN_MS = 100;
 const GAP_MS = 50;
-const MAX_SPEED = 1.25;
+export const MAX_SPEED = 1.25;
 
 export function fitUtterances(
   utterances: readonly Utterance[],

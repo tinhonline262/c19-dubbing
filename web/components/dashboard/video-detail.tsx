@@ -63,7 +63,7 @@ function Stages({ job }: { job: Job }) {
             )}
           >
             {isDone ? (
-              <Check aria-hidden="true" className="size-3.5 text-accent-ink" />
+              <Check aria-hidden="true" className="size-3.5 text-accent-fg" />
             ) : (
               <StatusDot active={isCurrent && !hasProblem} />
             )}

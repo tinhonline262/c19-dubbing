@@ -60,5 +60,8 @@ Nối máy chủ thật: thay `sampleJobs`, `sampleWorkers` và `tickJobs` trong
 | class-variance-authority, clsx, tailwind-merge | Biến thể của thành phần, theo cách của shadcn/ui |
 | lucide-react | Biểu tượng |
 
+Inter và Inter Tight nằm trong `app/fonts/`, vì bản Google Fonts phát không có `ss01`, `cv11`. Thêm ký tự ngoài tiếng
+Việt và Latin thì sửa dải mã trong `app/fonts/build.sh` rồi chạy lại.
+
 Lưới chấm viết thẳng bằng WebGL, không dùng Three.js, để bớt mã phải tải. Nguồn mã phỏng theo ở
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

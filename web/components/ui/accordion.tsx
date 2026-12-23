@@ -14,7 +14,7 @@ export function Accordion({ items }: AccordionProps) {
       {items.map((item) => (
         <AccordionPrimitive.Item key={item.id} value={item.id} className="border-b">
           <AccordionPrimitive.Header>
-            <AccordionPrimitive.Trigger className="group flex w-full items-center justify-between gap-6 py-5 text-left text-lg transition-colors hover:text-accent-ink">
+            <AccordionPrimitive.Trigger className="group flex w-full items-center justify-between gap-6 py-4 text-left text-lead font-medium transition-colors hover:text-accent-fg">
               {item.title}
               <Plus
                 aria-hidden="true"

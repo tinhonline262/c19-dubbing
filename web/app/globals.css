@@ -10,8 +10,6 @@
   --color-canvas: #050812;
   --color-surface: #0a1022;
   --color-raised: #161e38;
-  /* Xanh đậm, chỉ làm nền chuyển sắc giữa các phần */
-  --color-flood: #15309f;
 
   /* Viền */
   --color-line: rgb(255 255 255 / 0.1);
@@ -24,9 +22,14 @@
 
   /* Tiếng gốc là xám, tiếng Anh là màu nhấn */
   --color-source: #5a6580;
-  --color-accent: #4468f5;
-  --color-accent-ink: #9db0ff;
-  --color-accent-soft: rgb(68 104 245 / 0.16);
+  --color-accent: #2c4cfd;
+  --color-accent-deep: #0b43a2;
+  --color-accent-glow: #8197fe;
+  --color-accent-fg: #9fc7ff;
+  --color-accent-hover: #6f8bff;
+  --color-accent-soft: rgb(44 76 253 / 0.2);
+  --color-selected: #1a2452;
+  --color-selected-fg: #cfe0ff;
 
   /* Chỉ dùng khi có lỗi */
   --color-danger: #ff7f78;
@@ -34,32 +37,48 @@
 
   --radius-*: initial;
   --radius-lg: 4px;
+  --radius-glass: 18px;
   --radius-full: 999px;
 
   --shadow-*: initial;
-  --shadow-glow: 0 0 18px rgb(68 104 245 / 0.4);
-  --shadow-glow-strong: 0 0 28px rgb(68 104 245 / 0.75);
+  --shadow-glow: 0 0 18px rgb(44 76 253 / 0.45);
+  --shadow-dot: 0 0 12px rgb(159 199 255 / 0.8);
 
-  /* Dấu tiếng Việt cần dòng cao hơn chữ Latin thường */
-  --text-display: clamp(2.5rem, 6vw, 5rem);
-  --text-display--line-height: 1.14;
-  --text-display--letter-spacing: -0.035em;
-  --text-display--font-weight: 500;
-  --text-title: clamp(1.875rem, 3.6vw, 3.125rem);
-  --text-title--line-height: 1.2;
-  --text-title--letter-spacing: -0.03em;
-  --text-title--font-weight: 500;
-  --text-heading: 1.25rem;
-  --text-heading--line-height: 1.4;
-  --text-heading--letter-spacing: -0.015em;
-  --text-heading--font-weight: 500;
+  /* Dấu tiếng Việt cần dòng cao hơn chữ Latin thường; cỡ tối đa theo thang trong tài liệu */
+  --text-display: clamp(1.875rem, 1.1rem + 3.3vw, 2.375rem);
+  --text-display--line-height: 1.18;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 700;
+  --text-figure: 2.75rem;
+  --text-figure--line-height: 1.1;
+  --text-figure--letter-spacing: -0.045em;
+  --text-figure--font-weight: 700;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.35;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 600;
+  --text-heading: 0.9375rem;
+  --text-heading--line-height: 1.45;
+  --text-heading--letter-spacing: -0.01em;
+  --text-heading--font-weight: 600;
+  --text-lead: 0.9375rem;
+  --text-lead--line-height: 1.6;
+  --text-base: 0.8125rem;
+  --text-base--line-height: 1.6;
+  --text-sm: 0.75rem;
+  --text-sm--line-height: 1.55;
+  --text-xs: 0.6875rem;
+  --text-xs--line-height: 1.5;
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-dot: cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 
 @theme inline {
-  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument), Georgia, serif;
 }
 
 @layer base {
@@ -77,11 +96,16 @@
     background: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
   }
   h1,
   h2,
   h3 {
+    font-family: var(--font-display);
+    word-spacing: 0.08em;
     text-wrap: balance;
   }
   p {
@@ -96,7 +120,7 @@
     color: var(--color-white);
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent-ink);
+    outline: 2px solid var(--color-accent-glow);
     outline-offset: 2px;
   }
 }
@@ -119,8 +143,54 @@
   }
 }
 
-@utility bg-scanlines {
-  background-image: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.2) 2px 3px);
+/* Chữ nhấn: một tới hai từ khóa mỗi khối. Bảng dùng ở đâu: docs/design-system.md */
+@utility text-glow {
+  color: var(--color-accent-fg);
+  text-shadow:
+    0 0 26px rgb(44 76 253 / 0.75),
+    0 0 60px rgb(44 76 253 / 0.35);
+}
+
+@utility text-gradient {
+  background: linear-gradient(
+    96deg,
+    var(--color-accent-fg),
+    var(--color-accent) 62%,
+    var(--color-accent-glow)
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-accent-hover);
+}
+
+/* Tracking âm kéo cả khoảng trắng lại, nên phải trả bớt để từ tiếng Việt không dính nhau */
+@utility font-display {
+  font-family: var(--font-display);
+  word-spacing: 0.08em;
+}
+
+/* Chữ nghiêng có chân luôn là tiếng Anh: phông này không có dấu tiếng Việt */
+@utility serif-accent {
+  font-family: var(--font-serif);
+  font-size: 1.3125rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 @utility no-scrollbar {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero, Section, SectionHeading } from "@/components/site/section";
 import { Badge, StatusDot } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button";
+import { DotButton } from "@/components/ui/dot-button";
 import { cn } from "@/lib/cn";
 import { REPO_URL } from "@/lib/site";
 
@@ -26,7 +26,7 @@ const PHASES = [
 export default function RoadmapPage() {
   return (
     <>
-      <PageHero title="Xong giai đoạn này mới sang giai đoạn sau">
+      <PageHero eyebrow="Lộ trình" title="Xong giai đoạn này mới sang giai đoạn sau" highlight="mới sang">
         <p>Mỗi giai đoạn có một điều kiện đo được. Chưa đạt thì cắt bớt phạm vi, không bỏ qua điều kiện.</p>
       </PageHero>
       <Section>
@@ -41,7 +41,7 @@ export default function RoadmapPage() {
                 phase.isCurrent && "border-l-accent bg-surface",
               )}
             >
-              <span className="font-mono text-accent-ink">{phase.id}</span>
+              <span className="font-mono text-accent-fg">{phase.id}</span>
               <div className="grid content-start gap-2">
                 <h2 className="text-heading">{phase.title}</h2>
                 <p className="text-sm text-faint">{phase.dates}</p>
@@ -52,11 +52,11 @@ export default function RoadmapPage() {
                 )}
               </div>
               <div>
-                <p className="text-sm text-faint">Kết quả</p>
+                <p className="eyebrow text-faint">Kết quả</p>
                 <p>{phase.result}</p>
               </div>
               <div>
-                <p className="text-sm text-faint">Điều kiện qua cổng</p>
+                <p className="eyebrow text-faint">Điều kiện qua cổng</p>
                 <p className="text-muted">{phase.gate}</p>
               </div>
             </li>
@@ -64,11 +64,11 @@ export default function RoadmapPage() {
         </ol>
       </Section>
       <Section tone="rise">
-        <SectionHeading title="Theo dõi từng thay đổi">
+        <SectionHeading eyebrow="Mã nguồn mở" title="Theo dõi từng thay đổi">
           <p className="mb-6">Mọi thay đổi đi qua pull request công khai, kèm kết quả kiểm tra tự động.</p>
-          <ButtonLink href={`${REPO_URL}/pulls?q=is%3Apr`} variant="secondary">
+          <DotButton href={`${REPO_URL}/pulls?q=is%3Apr`}>
             Xem pull request
-          </ButtonLink>
+          </DotButton>
         </SectionHeading>
       </Section>
     </>

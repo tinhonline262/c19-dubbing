@@ -54,7 +54,7 @@ function PhaseSteps({ phase }: { phase: Phase }) {
               isCurrent && "border-accent text-ink",
             )}
           >
-            {isDone ? <Check aria-hidden="true" className="size-3.5 text-accent-ink" /> : <StatusDot active={isCurrent} />}
+            {isDone ? <Check aria-hidden="true" className="size-3.5 text-accent-fg" /> : <StatusDot active={isCurrent} />}
             {item.label}
           </li>
         );
@@ -176,7 +176,7 @@ export function JobConsole() {
             {state.log.slice(-14).map((line) => (
               <li key={line.id} className="flex gap-3">
                 <span className="shrink-0 text-faint">{formatClock(line.clock)}</span>
-                <span className={{ info: "text-muted", ok: "text-accent-ink", warn: "text-danger" }[line.tone]}>
+                <span className={{ info: "text-muted", ok: "text-accent-fg", warn: "text-danger" }[line.tone]}>
                   {line.text}
                 </span>
               </li>

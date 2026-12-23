@@ -53,7 +53,7 @@ export function OverviewView() {
         {stats.map((stat) => (
           <div key={stat.label} className="grid gap-1.5 bg-surface p-5">
             <dt className="text-sm text-muted">{stat.label}</dt>
-            <dd className="text-2xl font-medium tracking-tight">{stat.value}</dd>
+            <dd className="font-display text-2xl font-semibold tabular-nums">{stat.value}</dd>
           </div>
         ))}
       </dl>
@@ -61,7 +61,7 @@ export function OverviewView() {
       <Card>
         <CardHeader>
           <CardTitle>Đang làm</CardTitle>
-          <Link href="/app/videos/" className="text-sm text-accent-ink underline-offset-4 hover:underline">
+          <Link href="/app/videos/" className="text-sm text-accent-fg underline-offset-4 hover:underline">
             Tất cả video
           </Link>
         </CardHeader>

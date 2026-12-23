@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { BorderBeam } from "@/components/effects/border-beam";
 import { Badge } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button";
+import { DotButton } from "@/components/ui/dot-button";
 import { cn } from "@/lib/cn";
 import { formatPrice, PLANS } from "@/lib/plans";
 
@@ -32,26 +32,24 @@ export function PlanCards() {
             {plan.isHighlighted && <BorderBeam />}
             <div className="grid gap-2">
               <div className="flex items-center justify-between gap-3">
-                <h3 className="text-2xl font-medium tracking-tight">{plan.name}</h3>
+                <h3 className="text-title">{plan.name}</h3>
                 {plan.isHighlighted && <Badge tone="accent">Dự kiến mở đầu tiên</Badge>}
               </div>
               <p className="min-h-12 text-muted">{plan.audience}</p>
             </div>
             <div className="grid gap-1">
-              <p className="text-4xl font-medium tracking-tight">{formatPrice(plan.monthlyPriceUsd)}</p>
+              <p className={cn("w-fit font-display text-figure tabular-nums", plan.isHighlighted && "text-gradient")}>
+                {formatPrice(plan.monthlyPriceUsd)}
+              </p>
               <p className="text-sm text-faint">{plan.priceNote}</p>
             </div>
-            <ButtonLink
-              href={plan.action.href}
-              variant={plan.isHighlighted ? "primary" : "secondary"}
-              className="w-full"
-            >
+            <DotButton href={plan.action.href} tone={plan.isHighlighted ? "primary" : "ghost"} className="w-full justify-center">
               {plan.action.label}
-            </ButtonLink>
+            </DotButton>
             <ul className="grid gap-3 text-muted">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex gap-3">
-                  <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-accent-ink" />
+                  <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-accent-fg" />
                   {feature}
                 </li>
               ))}

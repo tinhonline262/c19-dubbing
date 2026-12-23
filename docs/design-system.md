@@ -6,11 +6,12 @@ này và trang đó trong cùng PR.
 
 ## Nguyên tắc
 
-1. **Một màu nhấn, có nghĩa.** Xám là tiếng gốc hoặc phần chưa làm. Màu nhấn là tiếng Anh, phần đã xong
+1. **Một thang xanh, có nghĩa.** Xám là tiếng gốc hoặc phần chưa làm. Màu nhấn là tiếng Anh, phần đã xong
    và hành động chính. Biểu đồ, trục thời gian và tiến độ đều theo quy ước này.
 2. **Phân lớp bằng viền, không bằng bóng.** Viền 1 px `line`, nền sáng dần `canvas` → `surface` → `raised`.
-   Quầng sáng chỉ dành cho nút chính.
-3. **Chữ rõ dấu.** Tiếng Việt cần dòng cao hơn chữ Latin; không đặt `line-height` tiêu đề dưới 1,14.
+   Quầng sáng chỉ hiện khi rê chuột hoặc ở từ khóa.
+3. **Chữ rõ dấu.** Tiếng Việt cần dòng cao hơn chữ Latin; không đặt `line-height` tiêu đề dưới 1,18. Tracking âm phải
+   kèm `word-spacing` 0,08em, nếu không các từ dính vào nhau.
 4. **Chuyển động có lý do.** Chỉ dùng để cho thấy trạng thái đổi hoặc dẫn mắt theo nội dung khi cuộn.
 5. **Nói đúng hiện trạng.** Dữ liệu mẫu và phần giả lập phải ghi rõ ngay trên màn hình.
 
@@ -28,7 +29,7 @@ Một chu kỳ sóng vuông cắt làm đôi: nửa dưới là tiếng gốc, n
 | Slide, in ấn | đen hoặc trắng | `web/public/brand/*.svg` |
 
 - Mark chỉ một màu, theo `currentColor`. Không gradient, bóng, viền hay bo góc.
-- Chữ `c19` luôn viết thường, Be Vietnam Pro 600, tracking -0,02em.
+- Chữ `c19` luôn viết thường và là nét vẽ (gốc là Be Vietnam Pro 600), không gõ bằng phông của trang.
 - Khoảng trống quanh mark ít nhất bằng một ô, tức 8/38 cạnh của nó.
 - Favicon vẽ riêng theo pixel (16 px: ô 2, khe 2; 32 px: ô 5, khe 2). Đừng thu nhỏ từ SVG, hai nửa sẽ dính nhau.
 
@@ -39,52 +40,64 @@ Một chu kỳ sóng vuông cắt làm đôi: nửa dưới là tiếng gốc, n
 | `canvas` | `#050812` | Nền trang |
 | `surface` | `#0a1022` | Thẻ, hộp thoại |
 | `raised` | `#161e38` | Nhãn, nền thanh tiến độ, mục đang chọn |
-| `flood` | `#15309f` | Nền chuyển sắc của trang giới thiệu |
 | `line`, `line-strong` | trắng 10%, 20% | Viền; viền của ô nhập |
 | `ink`, `muted`, `faint` | `#f4f5f6`, `#a7afc3`, `#828ba3` | Chữ chính, chữ phụ, nhãn |
 | `source` | `#5a6580` | Tiếng gốc, phần chưa làm; không dùng cho chữ |
-| `accent` | `#4468f5` | Nền nút chính, phần đã xong |
-| `accent-ink` | `#9db0ff` | Chữ, biểu tượng và viền nút phụ trên nền tối |
-| `accent-soft` | màu nhấn 16% | Nền vùng được chọn |
+| `accent-deep` | `#0b43a2` | Nền chìm, đầu của dải màu |
+| `accent` | `#2c4cfd` | Nền nút chính, chấm, phần đã xong |
+| `accent-hover` | `#6f8bff` | Viền khi rê chuột, nét của `text-outline` |
+| `accent-glow` | `#8197fe` | Viền sáng, vòng focus |
+| `accent-fg` | `#9fc7ff` | Chữ và biểu tượng màu nhấn |
+| `accent-soft`, `accent/10` | màu nhấn 20%, 10% | Nền vùng được nhấn; nền nút kính |
+| `selected`, `selected-fg` | `#1a2452`, `#cfe0ff` | Mục đang chọn |
 | `danger`, `danger-soft` | `#ff7f78`, 12% | Chỉ khi có lỗi hoặc thao tác không hoàn lại được |
 
 - Bảng màu mặc định của Tailwind đã bị xóa, nên lớp như `text-blue-500` không có tác dụng.
-- Không dùng `accent` làm màu chữ: tương phản trên nền tối không đủ. Dùng `accent-ink`.
+- Không dùng `accent` làm màu chữ hay `accent-hover` làm nền chữ trắng: tương phản không đủ. Chữ thì dùng `accent-fg`.
+- Shader dùng cùng thang này ở `web/components/effects/signal-colors.ts`; đổi token thì sửa cả hai.
 - Chỉ có giao diện tối.
-- Nền trang giới thiệu chuyển sắc qua `tone` của `Section`: `rise` → `flood` → `fall` đi liền nhau để màu
-  xanh dâng lên rồi rút xuống; `glowLeft`, `glowRight` cho các phần ở giữa. Trên nền `flood` dùng chữ
-  `white/80`, không dùng `muted` hay `faint`. Dashboard không dùng `flood`.
+- Nền trang giới thiệu chuyển sắc qua `tone` của `Section`: `rise` → `flood` → `fall` đi liền nhau để
+  `accent-deep` dâng lên rồi rút xuống; `glowLeft`, `glowRight` cho các phần ở giữa. Trên nền `accent-deep` dùng
+  chữ từ `white/70`, không dùng `muted` hay `faint`. Dashboard không dùng `accent-deep`.
 
 ## Chữ
 
-| Lớp | Cỡ | Dùng cho |
-| --- | --- | --- |
-| `text-display` | 40–80 px | Một lần mỗi trang, tiêu đề đầu trang |
-| `text-title` | 30–50 px | Tiêu đề phần của landing |
-| `text-heading` | 20 px | Tiêu đề nhỏ, tiêu đề trang dashboard |
-| `text-lg`, `text-base`, `text-sm`, `text-xs` | 18, 16, 14, 12 px | Dẫn nhập, nội dung, nhãn, nhật ký |
+| Lớp | Cỡ, tracking, độ đậm | Phông | Dùng cho |
+| --- | --- | --- | --- |
+| `text-display` | 30–38 px, −0,045em, 700 | Inter Tight | Tiêu đề đầu trang, câu tuyên bố |
+| `text-figure` | 44 px, −0,045em, 700 | Inter Tight | Số liệu lớn, giá |
+| `text-title` | 20 px, −0,02em, 600 | Inter Tight | Tiêu đề phần |
+| `text-heading` | 15 px, −0,01em, 600 | Inter Tight | Tiêu đề nhỏ |
+| `serif-accent` | 21 px nghiêng | Instrument Serif | **Chỉ câu tiếng Anh**, kèm `lang="en"` |
+| `eyebrow` | 10 px, 0,16em, in hoa | Geist Mono | Nhãn trên mỗi khối |
+| `text-lead`, `text-base`, `text-sm`, `text-xs` | 15, 13, 12, 11 px | Inter | Câu dẫn, nội dung, nhãn, nhật ký |
 
-Be Vietnam Pro (400, 500, 600) cho giao diện; JetBrains Mono cho nút, mã, mốc thời gian, tên máy và mã job.
-Dòng nội dung không quá 62 ký tự.
+- Phần tử không phải `h1`–`h3` thì thêm `font-display` cùng `text-display`, `text-figure`, `text-title`.
+- Instrument Serif không có dấu tiếng Việt. Dùng cho tiếng Việt thì chữ có dấu rơi sang phông khác.
+- Inter và Inter Tight nằm trong `web/app/fonts/`, vì bản Google Fonts phát đã bỏ `ss01`, `cv11`.
+- Dòng nội dung không quá 62 ký tự.
+
+| Chữ nhấn | Dùng cho | Không dùng cho |
+| --- | --- | --- |
+| `text-glow` | Một tới hai từ khóa trong tiêu đề, qua `highlight` | Cả câu |
+| `text-gradient` | Một con số hoặc một cụm trên nền `canvas`, `surface` | Trên `accent-deep`: khúc giữa chìm vào nền |
+| `text-outline` | Số liệu lớn | Câu, chữ dưới 24 px |
 
 ## Nút
 
-Kiểu nút theo mẫu nightshift: góc vuông, chữ mono đậm, viền 1 px, bấm thì lún 1 px.
+Trang giới thiệu dùng `DotButton`, trong ứng dụng dùng `Button`. Cả hai cùng dáng viên.
 
-| Kiểu | Hình | Dùng cho |
+| Thành phần | Kiểu | Dùng cho |
 | --- | --- | --- |
-| `primary` | Nền màu nhấn, vân ngang, quầng sáng, dấu `>` đứng trước | Hành động chính, một nút mỗi vùng |
-| `secondary` | Chỉ có viền và chữ màu nhấn | Hành động phụ |
-| `ghost` | Chỉ có chữ | Hủy, đóng, thanh công cụ |
-| `danger` | Viền và chữ màu lỗi | Xóa |
-
-Dấu `>` do CSS thêm và không được đọc lên, nên đừng gõ vào nhãn. Nút chính không kèm biểu tượng nào khác.
+| `DotButton` | `primary`, `ghost` | Kêu gọi trên trang giới thiệu, đi theo cặp; chấm phình ra khi rê chuột hoặc focus |
+| `Button` | `primary` | Hành động chính trong ứng dụng, một nút mỗi vùng |
+| `Button` | `secondary`, `ghost` | Hành động phụ; hủy, đóng, thanh công cụ |
+| `Button` | `danger` | Xóa |
 
 ## Khoảng cách, góc, chuyển động
 
 - Khoảng cách theo thang 4 px của Tailwind. Phần landing cách nhau 64–96 px, thẻ có lề trong 16–24 px.
-- Nút, ô nhập, nhãn góc vuông. Thẻ và hộp thoại dùng `rounded-lg` (4 px). `rounded-full` chỉ cho chấm trạng
-  thái, công tắc và thanh tiến độ.
+- Nút, nhãn, thanh đo dùng `rounded-full`. Thẻ và hộp thoại dùng `rounded-lg` (4 px). Ô nhập góc vuông.
 - `frame` là khung rộng tối đa 1344 px có hai viền dọc; `frame-pad` là lề trong của khung.
 - Phản hồi thao tác 150–300 ms, hiện khi cuộn 800 ms, đường cong `ease-out`.
 - Phần tử cần hiện dần khi cuộn thì thêm `data-reveal`, không tự viết ScrollTrigger.
@@ -94,8 +107,9 @@ Dấu `>` do CSS thêm và không được đọc lên, nên đừng gõ vào nh
 | Hiệu ứng | Dùng cho | Giới hạn |
 | --- | --- | --- |
 | `DotTerrain`, `DotMorph`, `DotGlobe` | Đầu trang chủ, câu tuyên bố, cuối trang | Mỗi màn hình một cái |
-| `TextScramble` | Tiêu đề đầu trang | |
-| `TextReveal` | Tiêu đề phần; `scrub` cho một câu tuyên bố | Một câu `scrub` mỗi trang |
+| `GlassPanel` | Thẻ trên lưới chấm ở đầu trang chủ | Một tấm mỗi trang: bộ lọc GPU chạy ở mọi khung hình |
+| `TextScramble` | Nhãn `eyebrow` | |
+| `TextReveal` | Tiêu đề; `scrub` cho một câu tuyên bố | Một câu `scrub` mỗi trang |
 | `PointerMotion` | `tilt` cho thẻ minh họa, `magnetic` cho nút chính lớn | Không bọc biểu mẫu |
 | `BorderBeam` | Gói nổi bật, bảng đang chạy | Một vệt mỗi màn hình |
 | `HorizontalScroll` | Chuỗi bước có thứ tự | Một lần mỗi trang |
@@ -107,6 +121,8 @@ Dấu `>` do CSS thêm và không được đọc lên, nên đừng gõ vào nh
 | Thành phần | Tệp | Dùng khi | Không dùng khi |
 | --- | --- | --- | --- |
 | `Button`, `ButtonLink` | `button.tsx` | Hành động; `ButtonLink` khi chuyển trang | Hai nút `primary` trong một vùng |
+| `DotButton` | `dot-button.tsx` | Kêu gọi trên trang giới thiệu | Trong dashboard, biểu mẫu |
+| `PriorityMeter` | `data.tsx` | Một tỷ lệ có nhãn và số | Tiến độ của job: dùng `Progress` |
 | `Badge`, `StatusDot` | `badge.tsx` | Trạng thái ngắn, luôn kèm chữ | Trang trí |
 | `Card` | `card.tsx` | Gom một đối tượng | Lồng thẻ trong thẻ |
 | `Segmented` | `segmented.tsx` | 2–4 lựa chọn ngắn, đổi ngay | Nhiều hơn 4: dùng `Select` |

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ConfigViewer } from "@/components/config-viewer";
 import { ClosingCta } from "@/components/site/closing-cta";
 import { PageHero, Section, SectionHeading } from "@/components/site/section";
-import { ButtonLink } from "@/components/ui/button";
+import { DotButton } from "@/components/ui/dot-button";
 import { Table, Td, Th } from "@/components/ui/table";
 import { REPO_URL } from "@/lib/site";
 
@@ -30,7 +30,7 @@ const INJECTION_CASES = [
 export default function SecurityPage() {
   return (
     <>
-      <PageHero title="Lời trong video là dữ liệu, không phải mệnh lệnh">
+      <PageHero eyebrow="Bảo mật" title="Lời trong video là dữ liệu, không phải mệnh lệnh" highlight="dữ liệu,">
         <p>
           Người nói có thể đọc một câu lệnh để lái bản dịch. C19 coi mọi lời nói và mọi phản hồi của LLM là không tin
           cậy, và kiểm tra trước khi dùng.
@@ -38,7 +38,7 @@ export default function SecurityPage() {
       </PageHero>
 
       <Section>
-        <SectionHeading title="Bốn ca tấn công phải chặn được">
+        <SectionHeading eyebrow="Prompt injection" title="Bốn ca tấn công phải chặn được" highlight="phải chặn được">
           <p>Bốn ca này là điều kiện để mở bản chính thức, nằm ở giai đoạn P4 của lộ trình.</p>
         </SectionHeading>
         <div data-reveal className="border-t">
@@ -62,7 +62,7 @@ export default function SecurityPage() {
       </Section>
 
       <Section tone="glowLeft" className="grid grid-cols-1 lg:grid-cols-[0.8fr_1fr]">
-        <SectionHeading title="Từng lớp được bảo vệ ra sao" className="content-start lg:border-r">
+        <SectionHeading eyebrow="Từng lớp" title="Từng lớp được bảo vệ ra sao" className="content-start lg:border-r">
           <p>Đây là thiết kế. Phần TLS và đăng nhập được làm ở giai đoạn P4, trước khi mở cho người dùng.</p>
         </SectionHeading>
         <dl className="border-t lg:border-t-0">
@@ -76,18 +76,18 @@ export default function SecurityPage() {
       </Section>
 
       <Section>
-        <SectionHeading title="Giới hạn đọc được, sửa được" />
+        <SectionHeading eyebrow="Cấu hình" title="Giới hạn đọc được, sửa được" highlight="sửa được" />
         <div className="border-t">
           <ConfigViewer />
         </div>
       </Section>
 
       <Section>
-        <SectionHeading title="Tìm thấy lỗ hổng?">
+        <SectionHeading eyebrow="Báo lỗi" title="Tìm thấy lỗ hổng?">
           <p className="mb-6">Báo riêng cho nhóm theo hướng dẫn trong SECURITY.md, đừng mở issue công khai.</p>
-          <ButtonLink href={`${REPO_URL}/blob/main/SECURITY.md`} variant="secondary">
+          <DotButton href={`${REPO_URL}/blob/main/SECURITY.md`}>
             Cách báo lỗ hổng
-          </ButtonLink>
+          </DotButton>
         </SectionHeading>
       </Section>
 

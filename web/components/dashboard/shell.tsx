@@ -33,7 +33,7 @@ function Navigation({ label, onNavigate }: { label: string; onNavigate?: () => v
             onClick={onNavigate}
             aria-current={isCurrent ? "page" : undefined}
             className={cn(
-              "flex h-10 items-center gap-3 border-l-2 px-3 text-sm transition-colors",
+              "flex h-10 items-center gap-3 border-l-2 px-3 transition-colors",
               isCurrent
                 ? "border-accent bg-accent-soft text-ink"
                 : "border-transparent text-muted hover:bg-white/5 hover:text-ink",
@@ -121,7 +121,7 @@ export function PageHeader({ title, description, action }: PageHeaderProps) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="grid gap-1.5">
-        <h1 className="text-2xl font-medium tracking-tight">{title}</h1>
+        <h1 className="text-title">{title}</h1>
         {description && <div className="max-w-[62ch] text-muted">{description}</div>}
       </div>
       {action}

@@ -4,7 +4,6 @@
 
 - [murmur](https://github.com/ln-dev7/landing-pages/tree/master/landing-pages/murmur): cấu hình dự án và các
   thành phần `button`, `accordion`, `sheet`, `tabs`.
-- [nightshift](https://github.com/ln-dev7/landing-pages/tree/master/landing-pages/nightshift): kiểu nút.
 
 ```text
 MIT License
@@ -36,3 +35,9 @@ Các hiệu ứng `text-scramble`, `text-reveal`, `spotlight`, `pointer-motion`,
 `horizontal-scroll`, `dot-morph` và vệt sáng trong `architecture-diagram` phỏng theo
 [itsjwill/motion-primitives-website](https://github.com/itsjwill/motion-primitives-website). Repo đó ghi giấy
 phép MIT trong README và `package.json` nhưng không kèm tệp LICENSE.
+
+## Phông chữ
+
+Inter và Inter Tight, © The Inter Project Authors, giấy phép SIL Open Font License 1.1. Bản trong `app/fonts/` đã cắt bớt
+ký tự; nguyên văn giấy phép ở `app/fonts/OFL-inter.txt` và `app/fonts/OFL-inter-tight.txt`. Geist Mono và Instrument Serif
+cũng theo giấy phép này, tải từ Google Fonts lúc build.

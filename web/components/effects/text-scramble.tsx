@@ -64,7 +64,7 @@ export function TextScramble({ text, durationMs = 900 }: TextScrambleProps) {
           <span className="relative inline-block">
             <span className={scrambled ? "opacity-0" : undefined}>{word}</span>
             {scrambled && (
-              <span aria-hidden="true" className="absolute inset-0 text-accent-ink">
+              <span aria-hidden="true" className="absolute inset-0 text-accent-fg">
                 {scrambled[index]}
               </span>
             )}

@@ -44,7 +44,7 @@ export function JobTable({ jobs, label }: { jobs: readonly Job[]; label: string 
             <Td className="min-w-64">
               <Link
                 href={`/app/video/?id=${job.id}`}
-                className="font-medium underline-offset-4 hover:text-accent-ink hover:underline"
+                className="font-medium underline-offset-4 hover:text-accent-fg hover:underline"
               >
                 {job.title}
               </Link>

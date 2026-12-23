@@ -2,11 +2,12 @@
 
 import { cn } from "@/lib/cn";
 import { BEAD_FRAGMENT_SHADER } from "./bead-shader";
+import { SIGNAL_COLORS } from "./signal-colors";
 import { usePointCanvas, type PointScene } from "./use-point-canvas";
 
 const POINT_COUNT = 16_000;
 
-const VERTEX_SHADER = `
+const VERTEX_SHADER = `${SIGNAL_COLORS}
 attribute vec4 a_point; // xyz trên mặt cầu đơn vị, w ngẫu nhiên 0..1
 uniform float u_time;
 uniform float u_aspect;
@@ -51,8 +52,8 @@ void main() {
   float glow = clamp(voice + near * 1.2, 0.0, 1.0);
   gl_PointSize = u_dot * (0.55 + 0.6 * a_point.w + glow * 0.9) / depth;
   float rim = pow(1.0 - clamp(facing, 0.0, 1.0), 2.0);
-  vec3 base = mix(vec3(0.05, 0.11, 0.42), vec3(0.20, 0.36, 1.0), rim * 0.9 + a_point.w * 0.12);
-  v_color = mix(base, vec3(0.55, 0.74, 1.0), glow);
+  vec3 base = mix(ACCENT_DEEP * 0.6, ACCENT, rim * 0.9 + a_point.w * 0.12);
+  v_color = mix(base, ACCENT_FG, glow);
   v_shine = glow;
 }`;
 

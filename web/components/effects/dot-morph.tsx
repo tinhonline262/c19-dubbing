@@ -2,12 +2,13 @@
 
 import { cn } from "@/lib/cn";
 import { BEAD_FRAGMENT_SHADER } from "./bead-shader";
+import { SIGNAL_COLORS } from "./signal-colors";
 import { usePointCanvas, type PointScene } from "./use-point-canvas";
 
 // Phỏng theo Swarm Intelligence và ParticleMorph của motion-primitives-website (MIT).
 const POINT_COUNT = 7000;
 
-const VERTEX_SHADER = `
+const VERTEX_SHADER = `${SIGNAL_COLORS}
 attribute vec3 a_voice;
 attribute vec3 a_workers;
 attribute vec3 a_video;
@@ -21,8 +22,6 @@ varying vec3 v_color;
 varying float v_shine;
 
 const vec3 VOICE_COLOR = vec3(0.62, 0.68, 0.80);
-const vec3 WORKERS_COLOR = vec3(0.27, 0.41, 1.0);
-const vec3 VIDEO_COLOR = vec3(0.62, 0.72, 1.0);
 
 void main() {
   // Mỗi hình đứng yên rồi các hạt lần lượt bay sang hình kế tiếp
@@ -30,8 +29,8 @@ void main() {
   float move = smoothstep(0.0, 1.0, clamp((fract(cycle) - 0.6 - a_seed * 0.15) / 0.25, 0.0, 1.0));
   vec3 from = cycle < 1.0 ? a_voice : (cycle < 2.0 ? a_workers : a_video);
   vec3 to = cycle < 1.0 ? a_workers : (cycle < 2.0 ? a_video : a_voice);
-  vec3 fromColor = cycle < 1.0 ? VOICE_COLOR : (cycle < 2.0 ? WORKERS_COLOR : VIDEO_COLOR);
-  vec3 toColor = cycle < 1.0 ? WORKERS_COLOR : (cycle < 2.0 ? VIDEO_COLOR : VOICE_COLOR);
+  vec3 fromColor = cycle < 1.0 ? VOICE_COLOR : (cycle < 2.0 ? ACCENT : ACCENT_FG);
+  vec3 toColor = cycle < 1.0 ? ACCENT : (cycle < 2.0 ? ACCENT_FG : VOICE_COLOR);
   float flight = sin(move * 3.14159);
   vec3 p = mix(from, to, move);
   p += flight * 0.3 * vec3(sin(a_seed * 61.0), cos(a_seed * 47.0), sin(a_seed * 83.0));
