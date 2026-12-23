@@ -1,3 +1,170 @@
+<a id="readme-top"></a>
+
+[![CI][ci-shield]][ci-url]
+[![Contributors][contributors-shield]][contributors-url]
+[![Issues][issues-shield]][issues-url]
+
 # C19: lồng tiếng Anh cho video bài giảng
 
-Xem `docs/design.md` và `CONTRIBUTING.md`.
+Hệ thống nhận video bài giảng tiếng Việt, chia đoạn cho nhiều máy xử lý song song và trả về video
+lồng tiếng Anh kèm phụ đề.
+
+[Tài liệu](docs/README.md) · [Báo lỗi][bug-url] · [Đề xuất tính năng][feature-url]
+
+> **Trạng thái:** mới có khung mã. Chưa tải lên hay lồng tiếng được.
+
+<details>
+  <summary>Mục lục</summary>
+  <ol>
+    <li><a href="#về-dự-án">Về dự án</a></li>
+    <li><a href="#bắt-đầu">Bắt đầu</a></li>
+    <li><a href="#sử-dụng">Sử dụng</a></li>
+    <li><a href="#lộ-trình">Lộ trình</a></li>
+    <li><a href="#đóng-góp">Đóng góp</a></li>
+    <li><a href="#giấy-phép">Giấy phép</a></li>
+    <li><a href="#liên-hệ">Liên hệ</a></li>
+    <li><a href="#ghi-nhận">Ghi nhận</a></li>
+  </ol>
+</details>
+
+## Về dự án
+
+![Kiến trúc: máy điều phối, máy xử lý, client và kho tệp](docs/images/architecture-overview.png)
+
+Thiết kế mục tiêu:
+
+- Tải video tới 500 MB qua giao thức TCP tự thiết kế (LDTP/1), đứt mạng thì tiếp tục.
+- Máy rảnh tự xin việc qua gRPC; một máy tắt giữa chừng thì việc được giao lại.
+- Chép lời tiếng Việt và đọc tiếng Anh chạy trên máy của nhóm bằng sherpa-onnx; LLM dịch.
+- Dịch vụ AI lỗi thì vẫn tải lên, chia đoạn và tải bản gốc được.
+
+Chi tiết: [thiết kế](docs/design.md), [kiến trúc mã](docs/architecture.md).
+
+### Công nghệ
+
+Đang dùng:
+
+| <img src="docs/images/icons/java.svg" height="48" alt="Java"> | <img src="docs/images/icons/spring.svg" height="48" alt="Spring"> | <img src="docs/images/icons/docker.svg" height="48" alt="Docker"> | <img src="docs/images/icons/github-actions.svg" height="48" alt="GitHub Actions"> |
+| :---: | :---: | :---: | :---: |
+| Java 21 | Spring Boot 4 | Docker | GitHub Actions |
+
+Cùng Maven nhiều module và JUnit 6.
+
+Theo thiết kế, chưa có trong mã:
+
+| <img src="docs/images/icons/typescript.svg" height="48" alt="TypeScript"> | <img src="docs/images/icons/chrome.svg" height="48" alt="Chrome"> |
+| :---: | :---: |
+| TypeScript | Tiện ích Chrome |
+
+Cùng Netty, gRPC, H2, SeaweedFS, FFmpeg và sherpa-onnx.
+
+### Cấu trúc
+
+```text
+core/          model, use case, port; Java thuần
+protocol/      khung TCP LDTP
+dispatch-api/  gRPC giữa máy điều phối và máy xử lý
+coordinator/   Spring Boot, máy điều phối
+worker/        máy xử lý
+client-cli/    tải lên, tải xuống
+loadtest/      client mô phỏng
+deploy/        Dockerfile và Compose
+docs/          thiết kế và quy ước
+```
+
+<p align="right">(<a href="#readme-top">lên đầu</a>)</p>
+
+## Bắt đầu
+
+### Cần có
+
+- JDK 21
+- Maven 3.6.3 trở lên
+- Docker, nếu muốn build ảnh
+
+### Cài đặt
+
+```bash
+git clone https://github.com/tinhonline262/c19-dubbing.git
+cd c19-dubbing
+git config core.hooksPath .githooks
+mvn verify
+```
+
+Công cụ tra cứu mã `graphify` là tùy chọn, cách cài ở [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<p align="right">(<a href="#readme-top">lên đầu</a>)</p>
+
+## Sử dụng
+
+Hiện chỉ máy điều phối có đầu ra dùng được: kiểm tra sức khỏe.
+
+```bash
+mvn -pl coordinator -am package -DskipTests
+java -jar coordinator/target/coordinator.jar
+# ở cửa sổ khác
+curl http://localhost:8080/actuator/health
+```
+
+<p align="right">(<a href="#readme-top">lên đầu</a>)</p>
+
+## Lộ trình
+
+- [ ] P0: nền tảng
+  - [x] Tài liệu, hiến pháp, khung mã
+  - [ ] Staging
+  - [ ] Bản thử AI: đo WER và RTF
+- [ ] P1: kênh tệp TCP
+- [ ] P2: phân việc và chép lời
+- [ ] P3: dịch, đọc, ghép
+- [ ] P4: bảo mật và web
+- [ ] P5: đo kiểm
+- [ ] P6: báo cáo và nộp
+- [ ] P7: web demo và tiện ích Chrome (song song)
+
+Thời gian, PR và cổng của từng phase ở [docs/phases.md](docs/phases.md).
+
+<p align="right">(<a href="#readme-top">lên đầu</a>)</p>
+
+## Đóng góp
+
+1. Tạo nhánh: `git switch -c feat/ten-viec`.
+2. Viết mã kèm ca thử, theo [quy ước mã](docs/code-convention.md).
+3. `mvn verify` đạt thì mở PR với tiêu đề dạng `feat(ldtp): mô tả`.
+
+Quy trình và người duyệt ở [CONTRIBUTING.md](CONTRIBUTING.md); hướng dẫn cho agent ở
+[AGENTS.md](AGENTS.md). Lỗ hổng bảo mật báo theo [SECURITY.md](SECURITY.md), không mở issue.
+
+<p align="right">(<a href="#readme-top">lên đầu</a>)</p>
+
+## Giấy phép
+
+Repo chưa chọn giấy phép, nên mọi quyền được giữ lại. Mô hình AI không nằm trong repo và có giấy
+phép riêng; mô hình chép lời dự kiến (Zipformer 30M) theo CC BY-NC-ND, chỉ dùng phi thương mại.
+
+<p align="right">(<a href="#readme-top">lên đầu</a>)</p>
+
+## Liên hệ
+
+[@tinhonline262](https://github.com/tinhonline262) ·
+<https://github.com/tinhonline262/c19-dubbing>
+
+<p align="right">(<a href="#readme-top">lên đầu</a>)</p>
+
+## Ghi nhận
+
+- [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
+- [Spec Kit](https://github.com/github/spec-kit)
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)
+- [Tech Stack Icons](https://www.tech-stack-icons.com/) (MIT); biểu trưng thuộc chủ sở hữu tương ứng
+
+<p align="right">(<a href="#readme-top">lên đầu</a>)</p>
+
+[ci-shield]: https://github.com/tinhonline262/c19-dubbing/actions/workflows/ci.yml/badge.svg?branch=main
+[ci-url]: https://github.com/tinhonline262/c19-dubbing/actions/workflows/ci.yml
+[contributors-shield]: https://img.shields.io/github/contributors/tinhonline262/c19-dubbing
+[contributors-url]: https://github.com/tinhonline262/c19-dubbing/graphs/contributors
+[issues-shield]: https://img.shields.io/github/issues/tinhonline262/c19-dubbing
+[issues-url]: https://github.com/tinhonline262/c19-dubbing/issues
+[bug-url]: https://github.com/tinhonline262/c19-dubbing/issues/new?template=bug.yml
+[feature-url]: https://github.com/tinhonline262/c19-dubbing/issues/new?template=feature.yml
