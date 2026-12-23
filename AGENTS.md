@@ -19,7 +19,7 @@ Hiện mới có khung mã, chưa có tính năng. Đừng giả định lớp h
 | Đặt tên, định dạng, ca thử | `docs/code-convention.md` |
 | Logo, màu, chữ, thành phần giao diện | `docs/design-system.md` |
 | Phase hiện tại và cổng phải qua | `docs/phases.md` |
-| Spec, plan, tasks của từng tính năng | `specs/NNN-ten/` |
+| Spec, plan, tasks của từng issue (`NNN` là số issue) | `specs/NNN-ten/` |
 
 ## Cấu trúc
 
@@ -53,14 +53,16 @@ cd web && npm ci && npm test && npm run typecheck && npm run build    # Node 22.
 
 ## Quy trình
 
-1. Mỗi tính năng một nhánh `NNN-ten` và một thư mục `specs/NNN-ten`. Việc khác dùng `feat/`,
-   `fix/`, `chore/`, `docs/`.
-2. `/speckit.specify` → `/speckit.clarify` → `/speckit.plan` → `/speckit.tasks` →
-   `/speckit.analyze` → `/speckit.implement`.
+1. Mọi việc viết mã bắt đầu từ một issue và spec đã duyệt ở `specs/NNN-ten/spec.md`; `NNN` là số issue,
+   nhánh trùng tên thư mục. Đặt `SPECIFY_FEATURE_DIRECTORY=specs/NNN-ten` trước khi chạy Spec Kit, nếu
+   không nó tự đánh số khác.
+2. `/speckit.specify` (khi chưa có spec) → `/speckit.clarify` → `/speckit.plan` → `/speckit.tasks` →
+   `/speckit.analyze` → `/speckit.implement`. `plan.md`, `tasks.md` commit và push cùng PR với mã; PR ghi
+   `Closes #` kèm số issue.
 3. Đổi LDTP hoặc `.proto`: sửa spec và ca thử trước, mã sau. Chỉ thêm, không đổi nghĩa trường cũ.
 4. Tách khung, hết hạn mượn việc, tính chỗ trống: viết ca thử trước và thấy nó thất bại.
 5. Thêm thư viện: ghi lý do trong `plan.md`; với `web/` thì ghi trong `web/README.md`.
-6. PR dưới khoảng 400 dòng, tiêu đề `loại(phạm-vi): mô tả`, ví dụ `feat(ldtp): ...`.
+6. PR dưới khoảng 400 dòng, không tính `specs/`; tiêu đề `loại(phạm-vi): mô tả`, ví dụ `feat(ldtp): ...`.
 
 ## Quy ước mã
 

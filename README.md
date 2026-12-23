@@ -160,8 +160,8 @@ Thời gian, PR và cổng của từng phase ở [docs/phases.md](docs/phases.m
 
 ## Đóng góp
 
-1. Tạo nhánh: `git switch -c feat/ten-viec`.
-2. Viết mã kèm ca thử, theo [quy ước mã](docs/code-convention.md).
+1. Nhận một issue, đọc spec của nó trong `specs/`, rồi tạo nhánh cùng tên thư mục spec.
+2. Viết `plan.md`, `tasks.md`, rồi viết mã kèm ca thử, theo [quy ước mã](docs/code-convention.md).
 3. `mvn verify` đạt thì mở PR với tiêu đề dạng `feat(ldtp): mô tả`.
 
 Quy trình và người duyệt ở [CONTRIBUTING.md](CONTRIBUTING.md); hướng dẫn cho agent ở
