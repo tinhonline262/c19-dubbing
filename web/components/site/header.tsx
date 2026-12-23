@@ -40,6 +40,9 @@ export function Header() {
           {links("")}
         </nav>
         <div className="flex items-center gap-2">
+          <ButtonLink href="/app/" size="sm" variant="ghost" className="max-sm:hidden">
+            Dashboard
+          </ButtonLink>
           <ButtonLink href="/demo" size="sm">
             Xem demo
           </ButtonLink>
@@ -55,6 +58,9 @@ export function Header() {
           >
             <nav aria-label="Menu" className="grid text-lg">
               {links("border-b py-3.5")}
+              <Link href="/app/" className="border-b py-3.5 text-muted transition-colors hover:text-ink">
+                Dashboard
+              </Link>
             </nav>
           </Sheet>
         </div>

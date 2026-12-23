@@ -32,7 +32,7 @@ Hiện mới có khung mã, chưa có tính năng. Đừng giả định lớp h
 | `coordinator` | Spring Boot: REST, SSE, LDTP, gRPC, H2, FFmpeg, LLM | Cổng 8080, `/actuator/health` |
 | `worker` | xin việc, VAD, chép lời, đọc | Không dùng Spring |
 | `client-cli`, `loadtest` | công cụ dòng lệnh | Chỉ dùng `protocol` |
-| `web` | Next.js: landing, web demo, hệ thiết kế | Xuất tệp tĩnh; số liệu và tính năng lấy từ `docs/`, phần giả lập phải ghi rõ |
+| `web` | Next.js: landing, web demo, dashboard, hệ thiết kế | Xuất tệp tĩnh; số liệu và tính năng lấy từ `docs/`, phần giả lập phải ghi rõ |
 | `deploy/` | Dockerfile và Compose trên server | |
 
 Phụ thuộc: `coordinator`, `worker` → `core`, `protocol`, `dispatch-api`, `logging`. Mã bên ngoài biết lõi,

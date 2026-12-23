@@ -17,6 +17,7 @@ export const FOOTER_GROUPS = [
       { href: "/platform", label: "Tính năng" },
       { href: "/how-it-works", label: "Cách hoạt động" },
       { href: "/demo", label: "Bản demo" },
+      { href: "/app/", label: "Dashboard" },
       { href: "/pricing", label: "Bảng giá" },
     ],
   },
