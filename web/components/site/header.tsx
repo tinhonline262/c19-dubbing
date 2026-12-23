@@ -4,8 +4,7 @@ import { Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { DotButton } from "@/components/ui/dot-button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import { cn } from "@/lib/cn";
 import { NAV_LINKS } from "@/lib/site";
@@ -41,12 +40,12 @@ export function Header() {
           {links("")}
         </nav>
         <div className="flex items-center gap-2">
-          <DotButton href="/app/" size="sm" tone="ghost" className="max-sm:hidden">
+          <ButtonLink href="/app/" size="sm" variant="ghost" className="max-sm:hidden">
             Dashboard
-          </DotButton>
-          <DotButton href="/demo" size="sm">
+          </ButtonLink>
+          <ButtonLink href="/demo" size="sm">
             Xem demo
-          </DotButton>
+          </ButtonLink>
           <Sheet
             title="Menu"
             open={isMenuOpen}

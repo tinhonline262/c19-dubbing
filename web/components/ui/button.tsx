@@ -3,20 +3,24 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
+// Kiểu nút theo mẫu nightshift của ln-dev7/landing-pages (MIT).
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full border font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-150 active:translate-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 border font-mono font-bold whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-150 active:translate-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "border-accent bg-accent text-white hover:border-accent-hover hover:shadow-glow",
-        secondary: "border-accent-glow/40 text-accent-fg hover:border-accent-glow hover:bg-accent/10 hover:text-ink",
+        // Dấu > chỉ để nhìn: phần sau dấu gạch chéo là chữ thay thế rỗng cho trình đọc màn hình.
+        primary:
+          "border-accent bg-accent bg-scanlines text-white shadow-glow before:content-['>'/''] hover:shadow-glow-strong",
+        secondary: "border-accent-fg/60 text-accent-fg hover:border-accent-fg hover:bg-accent-soft hover:text-ink",
         ghost: "border-transparent text-muted hover:text-accent-fg",
         danger: "border-danger/60 text-danger hover:border-danger hover:bg-danger-soft",
       },
       size: {
-        sm: "h-8 px-3.5 text-sm",
-        md: "h-10 px-5",
-        icon: "size-10",
+        sm: "h-8 px-3 text-[0.8125rem]",
+        md: "h-10 px-4 text-sm",
+        lg: "h-12 px-5.5 text-[0.9375rem]",
+        icon: "size-10 before:content-none",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },

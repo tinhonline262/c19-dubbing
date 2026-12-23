@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ConfigViewer } from "@/components/config-viewer";
 import { ClosingCta } from "@/components/site/closing-cta";
 import { PageHero, Section, SectionHeading } from "@/components/site/section";
-import { DotButton } from "@/components/ui/dot-button";
+import { ButtonLink } from "@/components/ui/button";
 import { Table, Td, Th } from "@/components/ui/table";
 import { REPO_URL } from "@/lib/site";
 
@@ -85,9 +85,9 @@ export default function SecurityPage() {
       <Section>
         <SectionHeading eyebrow="Báo lỗi" title="Tìm thấy lỗ hổng?">
           <p className="mb-6">Báo riêng cho nhóm theo hướng dẫn trong SECURITY.md, đừng mở issue công khai.</p>
-          <DotButton href={`${REPO_URL}/blob/main/SECURITY.md`}>
+          <ButtonLink href={`${REPO_URL}/blob/main/SECURITY.md`} variant="secondary">
             Cách báo lỗ hổng
-          </DotButton>
+          </ButtonLink>
         </SectionHeading>
       </Section>
 

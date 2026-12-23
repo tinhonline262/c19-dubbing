@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { BorderBeam } from "@/components/effects/border-beam";
 import { Badge } from "@/components/ui/badge";
-import { DotButton } from "@/components/ui/dot-button";
+import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { formatPrice, PLANS } from "@/lib/plans";
 
@@ -43,9 +43,9 @@ export function PlanCards() {
               </p>
               <p className="text-sm text-faint">{plan.priceNote}</p>
             </div>
-            <DotButton href={plan.action.href} tone={plan.isHighlighted ? "primary" : "ghost"} className="w-full justify-center">
+            <ButtonLink href={plan.action.href} variant={plan.isHighlighted ? "primary" : "secondary"} className="w-full">
               {plan.action.label}
-            </DotButton>
+            </ButtonLink>
             <ul className="grid gap-3 text-muted">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex gap-3">

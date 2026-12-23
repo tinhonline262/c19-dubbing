@@ -18,7 +18,7 @@ import { SpeedChart } from "@/components/speed-chart";
 import { Accordion } from "@/components/ui/accordion";
 import { StatusDot } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { DotButton } from "@/components/ui/dot-button";
+import { ButtonLink } from "@/components/ui/button";
 import { UploadTerminal } from "@/components/upload-terminal";
 import { FAQ_GROUPS } from "@/lib/faq";
 
@@ -83,7 +83,7 @@ export default function HomePage() {
             <div className="grid justify-items-start gap-5">
               <Link
                 href="/roadmap"
-                className="flex items-center gap-2.5 rounded-full border border-line-strong bg-canvas/80 px-3 py-1.5 text-sm text-muted transition-colors hover:text-ink"
+                className="flex items-center gap-2.5 border border-line-strong bg-canvas/80 px-3 py-1.5 text-sm text-muted transition-colors hover:text-ink"
               >
                 <StatusDot active /> Đang phát triển, xem lộ trình <ArrowRight aria-hidden="true" className="size-3.5" />
               </Link>
@@ -101,11 +101,11 @@ export default function HomePage() {
               </p>
               <div className="flex flex-wrap gap-3">
                 <PointerMotion effect="magnetic">
-                  <DotButton href="/demo">Xem demo</DotButton>
+                  <ButtonLink href="/demo" size="lg">Xem demo</ButtonLink>
                 </PointerMotion>
-                <DotButton href="/how-it-works" tone="ghost">
+                <ButtonLink href="/how-it-works" variant="secondary" size="lg">
                   Cách hoạt động
-                </DotButton>
+                </ButtonLink>
               </div>
             </div>
             <div className="lg:mb-24">

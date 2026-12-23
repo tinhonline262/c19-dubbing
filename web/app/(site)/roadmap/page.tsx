@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero, Section, SectionHeading } from "@/components/site/section";
 import { Badge, StatusDot } from "@/components/ui/badge";
-import { DotButton } from "@/components/ui/dot-button";
+import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { REPO_URL } from "@/lib/site";
 
@@ -66,9 +66,9 @@ export default function RoadmapPage() {
       <Section tone="rise">
         <SectionHeading eyebrow="Mã nguồn mở" title="Theo dõi từng thay đổi">
           <p className="mb-6">Mọi thay đổi đi qua pull request công khai, kèm kết quả kiểm tra tự động.</p>
-          <DotButton href={`${REPO_URL}/pulls?q=is%3Apr`}>
+          <ButtonLink href={`${REPO_URL}/pulls?q=is%3Apr`} variant="secondary">
             Xem pull request
-          </DotButton>
+          </ButtonLink>
         </SectionHeading>
       </Section>
     </>

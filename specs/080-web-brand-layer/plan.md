@@ -4,7 +4,7 @@
 
 ## Summary
 
-Đổi token trong `globals.css`, thêm `DotButton`, `GlassPanel`, `HeroSample`, `PriorityMeter`; các trang cũ dùng lại.
+Đổi token trong `globals.css`, thêm `GlassPanel`, `HeroSample`, `PriorityMeter`; các trang cũ dùng lại.
 
 ## Technical Context
 
@@ -20,6 +20,7 @@
 | Instrument Serif không có dấu tiếng Việt | Chỉ dùng cho câu tiếng Anh, thành quy ước | Phông có chân khác: lệch yêu cầu |
 | Tên token | `--color-accent-*` để Tailwind sinh lớp | `--dt-accent`: thêm một cách đặt tên thứ hai |
 | Nền đầu trang | Giữ `DotTerrain`, `DotGlobe` ở cuối trang | Đổi chỗ: hai phần đang có đều phải làm lại |
+| Kiểu nút | Giữ nút cũ, chỉ đổi sang màu mới | `DotButton` dạng viên có chấm: đã làm, owner xem rồi chọn lại nút cũ |
 | Mẫu Swarm | Viết theo số liệu owner mô tả | Chép mã: mẫu có bán, không có giấy phép mở |
 
 ## Constitution Check

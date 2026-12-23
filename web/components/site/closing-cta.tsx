@@ -3,7 +3,7 @@ import { DotGlobe } from "@/components/effects/dot-globe";
 import { PointerMotion } from "@/components/effects/pointer-motion";
 import { TextReveal } from "@/components/effects/text-reveal";
 import { Eyebrow } from "@/components/site/section";
-import { DotButton } from "@/components/ui/dot-button";
+import { ButtonLink } from "@/components/ui/button";
 import { REPO_URL } from "@/lib/site";
 
 export function ClosingCta() {
@@ -22,11 +22,11 @@ export function ClosingCta() {
           </p>
           <div className="pointer-events-auto mt-2 flex flex-wrap justify-center gap-3">
             <PointerMotion effect="magnetic">
-              <DotButton href="/demo">Xem demo</DotButton>
+              <ButtonLink href="/demo" size="lg">Xem demo</ButtonLink>
             </PointerMotion>
-            <DotButton href={REPO_URL} tone="ghost">
+            <ButtonLink href={REPO_URL} variant="secondary" size="lg">
               Mã nguồn <ArrowUpRight aria-hidden="true" />
-            </DotButton>
+            </ButtonLink>
           </div>
         </div>
       </div>

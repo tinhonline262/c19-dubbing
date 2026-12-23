@@ -8,7 +8,6 @@ import { Badge, StatusDot } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
-import { DotButton } from "@/components/ui/dot-button";
 import { Alert, EmptyState, Progress, Skeleton } from "@/components/ui/feedback";
 import { Field, Input, Select, Switch } from "@/components/ui/field";
 import { Segmented } from "@/components/ui/segmented";
@@ -50,14 +49,7 @@ export function ComponentGallery() {
             <Button variant="danger">Xóa video</Button>
             <Button disabled>Không bấm được</Button>
             <Button size="sm">Nhỏ</Button>
-          </div>
-        </Specimen>
-        <Specimen title="Nút kêu gọi" usage="Chỉ cho trang giới thiệu, đi theo cặp chính và phụ.">
-          <div className="flex flex-wrap items-center gap-3">
-            <DotButton href="/demo">Xem demo</DotButton>
-            <DotButton href="/how-it-works" tone="ghost">
-              Cách hoạt động
-            </DotButton>
+            <Button size="lg">Lớn</Button>
           </div>
         </Specimen>
         <Specimen title="Nhãn trạng thái" usage="Luôn có chữ. Màu chỉ giúp nhận ra nhanh hơn.">

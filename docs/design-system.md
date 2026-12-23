@@ -9,7 +9,7 @@ này và trang đó trong cùng PR.
 1. **Một thang xanh, có nghĩa.** Xám là tiếng gốc hoặc phần chưa làm. Màu nhấn là tiếng Anh, phần đã xong
    và hành động chính. Biểu đồ, trục thời gian và tiến độ đều theo quy ước này.
 2. **Phân lớp bằng viền, không bằng bóng.** Viền 1 px `line`, nền sáng dần `canvas` → `surface` → `raised`.
-   Quầng sáng chỉ hiện khi rê chuột hoặc ở từ khóa.
+   Quầng sáng chỉ dành cho nút chính và từ khóa.
 3. **Chữ rõ dấu.** Tiếng Việt cần dòng cao hơn chữ Latin; không đặt `line-height` tiêu đề dưới 1,18. Tracking âm phải
    kèm `word-spacing` 0,08em, nếu không các từ dính vào nhau.
 4. **Chuyển động có lý do.** Chỉ dùng để cho thấy trạng thái đổi hoặc dẫn mắt theo nội dung khi cuộn.
@@ -44,11 +44,11 @@ Một chu kỳ sóng vuông cắt làm đôi: nửa dưới là tiếng gốc, n
 | `ink`, `muted`, `faint` | `#f4f5f6`, `#a7afc3`, `#828ba3` | Chữ chính, chữ phụ, nhãn |
 | `source` | `#5a6580` | Tiếng gốc, phần chưa làm; không dùng cho chữ |
 | `accent-deep` | `#0b43a2` | Nền chìm, đầu của dải màu |
-| `accent` | `#2c4cfd` | Nền nút chính, chấm, phần đã xong |
-| `accent-hover` | `#6f8bff` | Viền khi rê chuột, nét của `text-outline` |
+| `accent` | `#2c4cfd` | Nền nút chính, phần đã xong |
+| `accent-hover` | `#6f8bff` | Mức giữa của thanh đo, nét của `text-outline` |
 | `accent-glow` | `#8197fe` | Viền sáng, vòng focus |
 | `accent-fg` | `#9fc7ff` | Chữ và biểu tượng màu nhấn |
-| `accent-soft`, `accent/10` | màu nhấn 20%, 10% | Nền vùng được nhấn; nền nút kính |
+| `accent-soft`, `accent/10` | màu nhấn 20%, 10% | Nền vùng được nhấn; nền nhạt hơn |
 | `selected`, `selected-fg` | `#1a2452`, `#cfe0ff` | Mục đang chọn |
 | `danger`, `danger-soft` | `#ff7f78`, 12% | Chỉ khi có lỗi hoặc thao tác không hoàn lại được |
 
@@ -85,19 +85,22 @@ Một chu kỳ sóng vuông cắt làm đôi: nửa dưới là tiếng gốc, n
 
 ## Nút
 
-Trang giới thiệu dùng `DotButton`, trong ứng dụng dùng `Button`. Cả hai cùng dáng viên.
+Kiểu nút theo mẫu nightshift: góc vuông, chữ mono đậm, viền 1 px, bấm thì lún 1 px.
 
-| Thành phần | Kiểu | Dùng cho |
+| Kiểu | Hình | Dùng cho |
 | --- | --- | --- |
-| `DotButton` | `primary`, `ghost` | Kêu gọi trên trang giới thiệu, đi theo cặp; chấm phình ra khi rê chuột hoặc focus |
-| `Button` | `primary` | Hành động chính trong ứng dụng, một nút mỗi vùng |
-| `Button` | `secondary`, `ghost` | Hành động phụ; hủy, đóng, thanh công cụ |
-| `Button` | `danger` | Xóa |
+| `primary` | Nền màu nhấn, vân ngang, quầng sáng, dấu `>` đứng trước | Hành động chính, một nút mỗi vùng |
+| `secondary` | Chỉ có viền và chữ màu nhấn | Hành động phụ |
+| `ghost` | Chỉ có chữ | Hủy, đóng, thanh công cụ |
+| `danger` | Viền và chữ màu lỗi | Xóa |
+
+Dấu `>` do CSS thêm và không được đọc lên, nên đừng gõ vào nhãn. Nút chính không kèm biểu tượng nào khác.
 
 ## Khoảng cách, góc, chuyển động
 
 - Khoảng cách theo thang 4 px của Tailwind. Phần landing cách nhau 64–96 px, thẻ có lề trong 16–24 px.
-- Nút, nhãn, thanh đo dùng `rounded-full`. Thẻ và hộp thoại dùng `rounded-lg` (4 px). Ô nhập góc vuông.
+- Nút, ô nhập, nhãn góc vuông. Thẻ và hộp thoại dùng `rounded-lg` (4 px). `rounded-full` cho chấm trạng thái,
+  công tắc, thanh đo và `Segmented`.
 - `frame` là khung rộng tối đa 1344 px có hai viền dọc; `frame-pad` là lề trong của khung.
 - Phản hồi thao tác 150–300 ms, hiện khi cuộn 800 ms, đường cong `ease-out`.
 - Phần tử cần hiện dần khi cuộn thì thêm `data-reveal`, không tự viết ScrollTrigger.
@@ -121,7 +124,6 @@ Trang giới thiệu dùng `DotButton`, trong ứng dụng dùng `Button`. Cả 
 | Thành phần | Tệp | Dùng khi | Không dùng khi |
 | --- | --- | --- | --- |
 | `Button`, `ButtonLink` | `button.tsx` | Hành động; `ButtonLink` khi chuyển trang | Hai nút `primary` trong một vùng |
-| `DotButton` | `dot-button.tsx` | Kêu gọi trên trang giới thiệu | Trong dashboard, biểu mẫu |
 | `PriorityMeter` | `data.tsx` | Một tỷ lệ có nhãn và số | Tiến độ của job: dùng `Progress` |
 | `Badge`, `StatusDot` | `badge.tsx` | Trạng thái ngắn, luôn kèm chữ | Trang trí |
 | `Card` | `card.tsx` | Gom một đối tượng | Lồng thẻ trong thẻ |

@@ -34,9 +34,9 @@ const TYPE_SCALE = [
 ] as const;
 
 const SURFACES = [
-  { name: "rounded-full", className: "rounded-full", use: "Nút, nhãn, thanh đo" },
+  { name: "góc vuông", className: "", use: "Nút, ô nhập, nhãn" },
   { name: "rounded-lg", className: "rounded-lg", use: "Thẻ, hộp thoại" },
-  { name: "shadow-glow", className: "rounded-full border-accent bg-accent/20 shadow-glow", use: "Nút khi rê chuột" },
+  { name: "bg-scanlines shadow-glow", className: "border-accent bg-accent bg-scanlines shadow-glow", use: "Chỉ cho nút chính" },
 ] as const;
 
 export function Foundations() {
@@ -73,7 +73,7 @@ export function Foundations() {
       </Section>
       <Section>
         <SectionHeading eyebrow="Nền tảng" title="Viền và góc">
-          <p>Phân lớp bằng viền 1 px và màu nền. Quầng sáng chỉ hiện khi rê chuột.</p>
+          <p>Phân lớp bằng viền 1 px và màu nền. Quầng sáng chỉ dành cho nút chính và từ khóa.</p>
         </SectionHeading>
         <ul className="frame-pad grid gap-6 border-t py-10 sm:grid-cols-3">
           {SURFACES.map((surface) => (

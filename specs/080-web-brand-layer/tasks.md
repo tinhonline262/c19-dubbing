@@ -17,3 +17,7 @@
 
 - [x] T006 Đo tương phản 11 trang, xem ở 1440 px và 375 px, có và không có WebGL
 - [x] T007 Cập nhật `docs/design-system.md`, trang `/design-system`, `web/README.md`, `web/THIRD_PARTY_NOTICES.md`
+
+## Phase 4: Sửa theo góp ý của owner
+
+- [x] T008 [US1] Bỏ `DotButton`, trả nút và nhãn về kiểu cũ, chỉ giữ màu mới

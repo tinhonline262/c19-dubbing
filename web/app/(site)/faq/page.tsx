@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero, Section, SectionHeading } from "@/components/site/section";
 import { Accordion } from "@/components/ui/accordion";
-import { DotButton } from "@/components/ui/dot-button";
+import { ButtonLink } from "@/components/ui/button";
 import { FAQ_GROUPS } from "@/lib/faq";
 import { REPO_URL } from "@/lib/site";
 
@@ -26,9 +26,9 @@ export default function FaqPage() {
       ))}
       <Section tone="rise">
         <SectionHeading eyebrow="GitHub" title="Hỏi thêm">
-          <DotButton href={`${REPO_URL}/issues`}>
+          <ButtonLink href={`${REPO_URL}/issues`} variant="secondary">
             Mở issue trên GitHub
-          </DotButton>
+          </ButtonLink>
         </SectionHeading>
       </Section>
     </>

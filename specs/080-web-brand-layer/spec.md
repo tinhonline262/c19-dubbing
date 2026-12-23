@@ -22,9 +22,8 @@ Là người mới mở trang, tôi thấy ngay sản phẩm làm gì và nút n
 
 **Acceptance Scenarios**:
 
-1. **Given** khách mở trang chủ, **When** trang hiện xong, **Then** tiêu đề có từ khóa phát sáng, câu tiếng Anh in nghiêng có chân, một cặp nút chấm và một tấm kính trên lưới chấm.
-2. **Given** khách rê chuột hoặc dùng phím Tab tới nút kêu gọi, **When** nút được chọn, **Then** chấm phình ra và đổi sang màu nhấn.
-3. **Given** khách dùng điện thoại rộng 375 px, **When** mở từng trang, **Then** không trang nào tràn ngang.
+1. **Given** khách mở trang chủ, **When** trang hiện xong, **Then** tiêu đề có từ khóa phát sáng, câu tiếng Anh in nghiêng có chân, một cặp nút và một tấm kính trên lưới chấm.
+2. **Given** khách dùng điện thoại rộng 375 px, **When** mở từng trang, **Then** không trang nào tràn ngang.
 
 ### Edge Cases
 
@@ -38,7 +37,7 @@ Là người mới mở trang, tôi thấy ngay sản phẩm làm gì và nút n
 
 - **FR-001**: Màu MUST lấy từ token trong `globals.css`; shader MUST dùng cùng thang màu.
 - **FR-002**: Phông không có dấu tiếng Việt MUST chỉ dùng cho câu tiếng Anh.
-- **FR-003**: Mọi nút kêu gọi trên trang giới thiệu MUST dùng `DotButton`.
+- **FR-003**: Nút MUST giữ kiểu cũ: góc vuông, chữ mono, nút chính có vân ngang và dấu `>`.
 - **FR-004**: Mỗi trang MUST có nhiều nhất một `GlassPanel`.
 - **FR-005**: Dữ liệu mẫu MUST ghi rõ là bài mẫu; trang MUST NOT nêu khách hàng chưa có thật.
 
