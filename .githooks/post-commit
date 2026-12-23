@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Dựng lại đồ thị graphify sau khi mã đổi. Máy chưa cài thì bỏ qua; lỗi không chặn git.
+set -euo pipefail
+command -v graphify >/dev/null || exit 0
+cd "$(git rev-parse --show-toplevel)"
+# --force: xóa mã làm đồ thị ít nút hơn, vẫn phải ghi đè
+graphify update . --force >/dev/null 2>&1 || true

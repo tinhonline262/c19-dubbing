@@ -14,3 +14,4 @@ data/
 .idea/
 .vscode/
 *.iml
+graphify-out/

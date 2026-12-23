@@ -1,0 +1,4 @@
+# Tệp của công cụ, không phải mã dự án
+.specify/
+.omp/
+.github/
