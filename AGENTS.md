@@ -59,7 +59,7 @@ cd web && npm ci && npm test && npm run typecheck && npm run build    # Node 22.
    `/speckit.analyze` → `/speckit.implement`.
 3. Đổi LDTP hoặc `.proto`: sửa spec và ca thử trước, mã sau. Chỉ thêm, không đổi nghĩa trường cũ.
 4. Tách khung, hết hạn mượn việc, tính chỗ trống: viết ca thử trước và thấy nó thất bại.
-5. Thêm thư viện: ghi lý do trong `plan.md`.
+5. Thêm thư viện: ghi lý do trong `plan.md`; với `web/` thì ghi trong `web/README.md`.
 6. PR dưới khoảng 400 dòng, tiêu đề `loại(phạm-vi): mô tả`, ví dụ `feat(ldtp): ...`.
 
 ## Quy ước mã
