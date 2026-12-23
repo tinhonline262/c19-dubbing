@@ -40,7 +40,7 @@ lõi không biết bên ngoài.
 Cần JDK 21 và Maven 3.6.3 trở lên. Server dùng 3.6.3, nên plugin mới phải chạy được trên bản đó.
 
 ```bash
-mvn verify                                     # phải đạt trước khi mở PR
+mvn verify                                     # phải đạt trước khi mở PR; độ phủ ở target/site/jacoco/
 mvn -pl coordinator -am test                   # một module và các module nó cần
 mvn -pl coordinator -am test -Dtest=CoordinatorHealthTest -Dsurefire.failIfNoSpecifiedTests=false
 mvn -pl coordinator -am package -DskipTests    # rồi: java -jar coordinator/target/coordinator.jar
