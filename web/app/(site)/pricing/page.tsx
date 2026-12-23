@@ -25,7 +25,7 @@ const PRICING_FAQ = FAQ_GROUPS.find((group) => group.title === "Dữ liệu và 
 export default function PricingPage() {
   return (
     <>
-      <PageHero title="Chọn nơi chạy, không chọn tính năng">
+      <PageHero eyebrow="Bảng giá" title="Chọn nơi chạy, không chọn tính năng" highlight="nơi chạy,">
         <p>
           Ba gói dùng cùng một phần mềm và cho cùng kết quả. Khác nhau ở chỗ máy của ai xử lý và ai vận hành.
         </p>
@@ -37,7 +37,7 @@ export default function PricingPage() {
         </p>
       </Section>
       <Section tone="glowLeft">
-        <SectionHeading title="So sánh chi tiết" />
+        <SectionHeading eyebrow="Ba gói" title="So sánh chi tiết" />
         <div data-reveal className="border-t">
           <Table aria-label="So sánh ba gói" className="text-base">
             <thead>
@@ -64,7 +64,7 @@ export default function PricingPage() {
         </div>
       </Section>
       <Section className="grid grid-cols-1 lg:grid-cols-[0.7fr_1fr]">
-        <SectionHeading title="Trước khi bạn chọn" className="content-start lg:border-r" />
+        <SectionHeading eyebrow="Hỏi đáp" title="Trước khi bạn chọn" className="content-start lg:border-r" />
         <div data-reveal className="frame-pad pb-16 lg:py-24">
           <Accordion items={PRICING_FAQ} />
         </div>

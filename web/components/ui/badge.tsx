@@ -8,7 +8,7 @@ const badgeVariants = cva(
     variants: {
       tone: {
         neutral: "bg-raised text-muted",
-        accent: "border-accent/40 bg-accent-soft text-accent-ink",
+        accent: "border-accent/40 bg-accent-soft text-accent-fg",
         danger: "border-danger/30 bg-danger-soft text-danger",
       },
     },
@@ -27,7 +27,7 @@ export function StatusDot({ active, className }: { active: boolean; className?: 
       aria-hidden="true"
       className={cn(
         "size-1.5 shrink-0 rounded-full",
-        active ? "animate-[pulse-dot_1.6s_ease-in-out_infinite] bg-accent-ink" : "bg-source",
+        active ? "animate-[pulse-dot_1.6s_ease-in-out_infinite] bg-accent-fg" : "bg-source",
         className,
       )}
     />

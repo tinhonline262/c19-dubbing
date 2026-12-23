@@ -72,7 +72,7 @@ export function ArchitectureDiagram() {
                   strokeLinecap="round"
                   className={cn(
                     "animate-[beam_2.6s_linear_infinite] drop-shadow-[0_0_6px_var(--color-accent)]",
-                    link?.channel === "file" ? "stroke-accent-ink" : "stroke-muted",
+                    link?.channel === "file" ? "stroke-accent-fg" : "stroke-muted",
                   )}
                   style={{ animationDelay: `${index * -0.7}s` }}
                 />
@@ -91,7 +91,7 @@ export function ArchitectureDiagram() {
                   column === 1 && "border-accent/60 bg-accent-soft md:py-10",
                 )}
               >
-                <span className={cn("text-sm font-medium md:text-base", column === 2 && "font-mono")}>{node.title}</span>
+                <span className={cn("font-medium", column === 2 && "font-mono")}>{node.title}</span>
                 <span className="text-xs text-muted md:text-sm">{node.detail}</span>
               </li>
             ))}
@@ -100,7 +100,7 @@ export function ArchitectureDiagram() {
       </div>
       <figcaption className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
         <span className="flex items-center gap-2">
-          <span aria-hidden="true" className="h-0.5 w-6 bg-accent-ink" /> Tệp, qua giao thức LDTP
+          <span aria-hidden="true" className="h-0.5 w-6 bg-accent-fg" /> Tệp, qua giao thức LDTP
         </span>
         <span className="flex items-center gap-2">
           <span aria-hidden="true" className="h-0.5 w-6 bg-muted" /> Lệnh và tiến độ, qua HTTPS và gRPC

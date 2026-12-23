@@ -29,7 +29,7 @@ const LINES: readonly { tone: Tone; text: string }[] = [
 const TONE_CLASS: Record<Tone, string> = {
   command: "text-ink",
   info: "text-muted",
-  ok: "text-accent-ink",
+  ok: "text-accent-fg",
   warn: "text-danger",
 };
 

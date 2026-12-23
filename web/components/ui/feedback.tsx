@@ -45,7 +45,7 @@ export function Alert({ tone = "info", title, children, action }: AlertProps) {
         tone === "danger" ? "border-danger/30 bg-danger-soft" : "bg-surface",
       )}
     >
-      <Icon aria-hidden="true" className={cn("size-5 shrink-0", tone === "danger" ? "text-danger" : "text-accent-ink")} />
+      <Icon aria-hidden="true" className={cn("size-5 shrink-0", tone === "danger" ? "text-danger" : "text-accent-fg")} />
       <div className="grid min-w-48 flex-1 gap-1">
         <p className="font-medium">{title}</p>
         {children && <div className="text-sm text-muted">{children}</div>}

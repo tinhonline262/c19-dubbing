@@ -23,7 +23,7 @@ const BEHAVIORS = [
 export default function DemoPage() {
   return (
     <>
-      <PageHero title="Xem một bài giảng đã lồng tiếng">
+      <PageHero eyebrow="Bản demo" title="Xem một bài giảng đã lồng tiếng" highlight="đã lồng tiếng">
         <p>
           Bấm phát, tua, rồi đổi trạng thái bài giảng để xem trình xem xử lý ra sao. Thời điểm và tốc độ của từng câu
           tính bằng đúng công thức trong thiết kế.
@@ -33,7 +33,7 @@ export default function DemoPage() {
         <DemoPlayer />
       </Section>
       <Section tone="rise">
-        <SectionHeading title="Bốn trạng thái, luôn có gì đó để xem" />
+        <SectionHeading eyebrow="Trạng thái" title="Bốn trạng thái, luôn có gì đó để xem" highlight="luôn có" />
         <dl className="grid border-t sm:grid-cols-2 lg:grid-cols-4 lg:divide-x">
           {BEHAVIORS.map((item) => (
             <div key={item.title} data-reveal className="grid content-start gap-2 border-b p-6 last:border-b-0 md:p-8 lg:border-b-0">

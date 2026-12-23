@@ -37,7 +37,7 @@ export function ComponentGallery() {
 
   return (
     <Section>
-      <SectionHeading title="Thành phần" />
+      <SectionHeading eyebrow="Thư viện" title="Thành phần" />
       <ul className="border-t">
         <Specimen title="Nút" usage="Mỗi vùng chỉ một nút chính. Nhãn là động từ nói rõ việc sẽ xảy ra.">
           <div className="flex flex-wrap items-center gap-3">

@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 export default function DesignSystemPage() {
   return (
     <>
-      <PageHero title="Hệ thiết kế">
+      <PageHero eyebrow="Token và thành phần" title="Hệ thiết kế của C19" highlight="Hệ thiết kế">
         <p>
-          Một màu nhấn, viền mảnh, chữ rõ dấu. Mọi trang của C19 dựng từ các token và thành phần dưới đây; quy tắc dùng
+          Một thang xanh, viền mảnh, chữ rõ dấu. Mọi trang của C19 dựng từ các token và thành phần dưới đây; quy tắc dùng
           nằm trong docs/design-system.md.
         </p>
       </PageHero>

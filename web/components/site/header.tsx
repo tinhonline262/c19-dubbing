@@ -36,7 +36,7 @@ export function Header() {
         <Link href="/" aria-label="C19, trang chủ" className="flex">
           <Logo />
         </Link>
-        <nav aria-label="Chính" className="hidden items-center gap-6 text-sm lg:flex">
+        <nav aria-label="Chính" className="hidden items-center gap-6 lg:flex">
           {links("")}
         </nav>
         <div className="flex items-center gap-2">
@@ -56,7 +56,7 @@ export function Header() {
               </Button>
             }
           >
-            <nav aria-label="Menu" className="grid text-lg">
+            <nav aria-label="Menu" className="grid text-lead">
               {links("border-b py-3.5")}
               <Link href="/app/" className="border-b py-3.5 text-muted transition-colors hover:text-ink">
                 Dashboard

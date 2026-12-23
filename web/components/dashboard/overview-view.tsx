@@ -61,7 +61,7 @@ export function OverviewView() {
       <Card>
         <CardHeader>
           <CardTitle>Đang làm</CardTitle>
-          <Link href="/app/videos/" className="text-sm text-accent-ink underline-offset-4 hover:underline">
+          <Link href="/app/videos/" className="text-sm text-accent-fg underline-offset-4 hover:underline">
             Tất cả video
           </Link>
         </CardHeader>

@@ -4,18 +4,18 @@ import { Logo } from "./logo";
 
 export function Footer() {
   return (
-    <footer className="bg-linear-to-b from-flood to-transparent">
+    <footer className="bg-linear-to-b from-accent-deep to-transparent">
       <div className="frame">
         <div className="frame-pad grid gap-10 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div className="grid content-start gap-4">
             <Logo size="footer" />
-            <p className="max-w-[34ch] text-sm text-white/80">
+            <p className="max-w-[38ch] text-white/80">
               Lồng tiếng Anh cho video bài giảng tiếng Việt. Sản phẩm đang phát triển, chưa mở cho người dùng.
             </p>
           </div>
           {FOOTER_GROUPS.map((group) => (
-            <nav key={group.title} aria-label={group.title} className="grid content-start gap-3 text-sm">
-              <p className="font-medium">{group.title}</p>
+            <nav key={group.title} aria-label={group.title} className="grid content-start gap-3">
+              <p className="eyebrow text-white/80">{group.title}</p>
               {group.links.map((link) => (
                 <Link key={link.label} href={link.href} className="w-fit text-white/75 transition-colors hover:text-ink">
                   {link.label}

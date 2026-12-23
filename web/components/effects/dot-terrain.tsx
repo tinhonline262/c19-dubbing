@@ -1,11 +1,12 @@
 "use client";
 
+import { SIGNAL_COLORS } from "./signal-colors";
 import { usePointCanvas, type PointScene } from "./use-point-canvas";
 
 const COLUMNS = 260;
 const ROWS = 110;
 
-const VERTEX_SHADER = `
+const VERTEX_SHADER = `${SIGNAL_COLORS}
 attribute vec2 a_cell;
 uniform float u_time;
 uniform float u_aspect;
@@ -15,7 +16,6 @@ varying vec3 v_color;
 varying float v_alpha;
 
 const vec3 SOURCE = vec3(0.50, 0.56, 0.68);
-const vec3 DUBBED = vec3(0.33, 0.48, 1.0);
 const vec3 HEAD = vec3(0.88, 0.92, 1.0);
 
 void main() {
@@ -42,7 +42,7 @@ void main() {
   float head = cycle - 6.5;
   float dubbed = smoothstep(0.15, -0.15, x - head) * (1.0 - smoothstep(16.0, 18.0, cycle));
   float glow = exp(-pow((x - head) * 5.0, 2.0));
-  v_color = mix(mix(SOURCE, DUBBED, dubbed), HEAD, glow * 0.9);
+  v_color = mix(mix(SOURCE, ACCENT_HOVER, dubbed), HEAD, glow * 0.9);
   float lift = clamp(y / 1.6, 0.0, 1.0);
   v_alpha = (0.25 + 0.75 * lift + glow * 0.3) * smoothstep(7.0, 4.2, z);
 }`;

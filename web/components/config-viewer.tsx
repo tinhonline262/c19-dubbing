@@ -64,11 +64,11 @@ export function ConfigViewer() {
               onClick={() => setSelected(index)}
               className={cn(
                 "frame-pad grid w-full gap-2 border-l-2 border-transparent py-7 text-left transition-colors hover:bg-white/3",
-                index === selected ? "border-accent" : "text-muted",
+                index === selected ? "border-accent-glow" : "text-white/75",
               )}
             >
               <span className="text-heading">{item.title}</span>
-              <span className="max-w-[48ch] text-muted">{item.description}</span>
+              <span className="max-w-[48ch] text-white/70">{item.description}</span>
             </button>
           </li>
         ))}

@@ -34,7 +34,7 @@ const FRAME_FIELDS = [
 export default function HowItWorksPage() {
   return (
     <>
-      <PageHero title="Từ video tiếng Việt tới giọng tiếng Anh">
+      <PageHero eyebrow="Cách hoạt động" title="Từ video tiếng Việt tới giọng tiếng Anh" highlight="giọng tiếng Anh">
         <p>Một máy điều phối giữ toàn bộ trạng thái. Các máy xử lý chỉ xin việc, làm, rồi trả kết quả.</p>
       </PageHero>
 
@@ -45,7 +45,7 @@ export default function HowItWorksPage() {
       <Section>
         <HorizontalScroll
           heading={
-            <SectionHeading title="Sáu khâu, hai khâu chia được cho nhiều máy">
+            <SectionHeading eyebrow="Chuỗi xử lý" title="Sáu khâu, hai khâu chia được cho nhiều máy" highlight="chia được">
               <p>Chép lời và đọc tiếng Anh nặng nhất, và cũng là hai khâu tách ra làm song song được.</p>
             </SectionHeading>
           }
@@ -58,7 +58,7 @@ export default function HowItWorksPage() {
                 stage.isParallel && "bg-accent-soft",
               )}
             >
-              <span className="text-6xl font-medium tracking-tight text-accent-ink">{index + 1}</span>
+              <span className="w-fit font-display text-figure text-outline">{index + 1}</span>
               <Badge tone={stage.isParallel ? "accent" : "neutral"} className="mt-auto">
                 {stage.isParallel ? "Nhiều máy cùng lúc" : "Máy điều phối"}
               </Badge>
@@ -71,7 +71,7 @@ export default function HowItWorksPage() {
 
       <Section tone="glowLeft">
         <div className="grid grid-cols-1 lg:grid-cols-2">
-          <SectionHeading title="Giao thức riêng để chở tệp lớn" className="lg:border-r">
+          <SectionHeading eyebrow="LDTP/1" title="Giao thức riêng để chở tệp lớn" highlight="tệp lớn" className="lg:border-r">
             <p>
               LDTP/1 chạy trên TCP. Mỗi khung mở đầu bằng 16 byte cố định, trong đó có độ dài nội dung, nên bên nhận
               biết chắc một thông điệp kết thúc ở đâu.
@@ -91,7 +91,7 @@ export default function HowItWorksPage() {
               {FRAME_FIELDS.map((field) => (
                 <div key={field.name} className={cn("grid content-start gap-1 py-4", field.bytes === 1 ? "px-1.5" : "px-3", field.span)}>
                   <dt className="font-mono text-xs lg:text-[0.8125rem]">{field.name}</dt>
-                  <dd className="font-mono text-xs text-accent-ink">{field.bytes} byte</dd>
+                  <dd className="font-mono text-xs text-accent-fg">{field.bytes} byte</dd>
                   <dd className={cn("mt-2 text-sm text-muted", field.bytes === 1 && "sr-only")}>{field.meaning}</dd>
                 </div>
               ))}
@@ -101,7 +101,7 @@ export default function HowItWorksPage() {
       </Section>
 
       <Section>
-        <SectionHeading title="Máy rảnh tự lấy việc" className="pb-0 md:pb-0">
+        <SectionHeading eyebrow="Hàng đợi" title="Máy rảnh tự lấy việc" highlight="tự lấy việc" className="pb-0 md:pb-0">
           <p>
             Mỗi đoạn được cho mượn 30 giây và phải gia hạn mỗi 10 giây. Máy chết thì không gia hạn được, đoạn tự quay
             lại hàng đợi.

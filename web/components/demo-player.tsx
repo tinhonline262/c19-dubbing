@@ -80,13 +80,17 @@ export function DemoPlayer() {
           <Badge className="absolute top-4 left-4">Bản giả lập, không có tiếng</Badge>
           <p
             lang={hasDub ? "en" : "vi"}
-            className={cn("max-w-[24ch] text-2xl font-medium text-balance transition-opacity md:text-4xl md:leading-snug", !isSpeaking && "opacity-40")}
+            className={cn(
+              "max-w-[28ch] text-balance transition-opacity",
+              hasDub ? "serif-accent text-[1.75rem]" : "font-display text-title",
+              !isSpeaking && "opacity-75",
+            )}
           >
             {hasDub ? current?.target : current?.source}
           </p>
           <p
             lang={hasDub ? "vi" : "en"}
-            className={cn("max-w-[52ch] text-muted transition-opacity", !isSpeaking && "opacity-40")}
+            className={cn("max-w-[52ch] text-muted transition-opacity", !isSpeaking && "opacity-75")}
           >
             {hasDub ? current?.source : state.dubState === "NONE" || state.dubState === "OFFLINE" ? "" : current?.target}
           </p>

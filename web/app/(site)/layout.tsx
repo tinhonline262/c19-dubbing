@@ -13,7 +13,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         Tới nội dung chính
       </a>
       <Header />
-      <main id="main">{children}</main>
+      <main id="main" data-surface="site">{children}</main>
       <Footer />
       <SmoothScroll />
     </>

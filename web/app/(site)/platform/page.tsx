@@ -53,7 +53,7 @@ const EXCLUSIONS = [
 export default function PlatformPage() {
   return (
     <>
-      <PageHero title="Năm việc, mỗi việc một mức phải đạt">
+      <PageHero eyebrow="Tính năng" title="Năm việc, mỗi việc một mức phải đạt" highlight="phải đạt">
         <p>
           Mỗi chức năng đi kèm một con số để kiểm. Đây là mục tiêu thiết kế; số đo thật sẽ thay vào khi từng giai đoạn
           hoàn thành.
@@ -69,12 +69,12 @@ export default function PlatformPage() {
               className="frame-pad grid gap-x-12 gap-y-4 border-b py-10 last:border-b-0 md:grid-cols-[1.2fr_1fr] md:py-14"
             >
               <div className="grid content-start gap-3">
-                <h2 className="text-2xl font-medium tracking-tight">{item.title}</h2>
+                <h2 className="text-title">{item.title}</h2>
                 <p className="max-w-[52ch] text-muted">{item.description}</p>
               </div>
               <div className="grid content-start gap-1 border-l-2 border-accent pl-5">
-                <p className="text-sm text-faint">Mục tiêu</p>
-                <p className="text-lg">{item.goal}</p>
+                <p className="eyebrow text-faint">Mục tiêu</p>
+                <p className="text-lead">{item.goal}</p>
               </div>
             </li>
           ))}
@@ -83,7 +83,7 @@ export default function PlatformPage() {
 
       <Section tone="glowRight">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_30rem]">
-          <SectionHeading title="Chọn giọng theo thời gian bạn có" className="content-start lg:border-r">
+          <SectionHeading eyebrow="Giọng đọc" title="Chọn giọng theo thời gian bạn có" highlight="thời gian" className="content-start lg:border-r">
             <p>Giọng tự nhiên hơn thì đọc lâu hơn. Đổi giọng và độ dài ở biểu đồ để so.</p>
           </SectionHeading>
           <div data-reveal className="frame-pad border-t py-12 lg:border-t-0">
@@ -118,12 +118,12 @@ export default function PlatformPage() {
       </Section>
 
       <Section className="grid lg:grid-cols-2">
-        <SectionHeading title="Những việc C19 không làm" className="lg:border-r">
+        <SectionHeading eyebrow="Ngoài phạm vi" title="Những việc C19 không làm" highlight="không làm" className="lg:border-r">
           <p>Đầu vào là bài giảng một người nói, đã quay xong.</p>
         </SectionHeading>
         <ul className="grid content-center border-t lg:border-t-0">
           {EXCLUSIONS.map((item) => (
-            <li key={item} data-reveal className="frame-pad border-b py-5 text-lg text-muted last:border-b-0">
+            <li key={item} data-reveal className="frame-pad border-b py-4 text-lead text-muted last:border-b-0">
               {item}
             </li>
           ))}

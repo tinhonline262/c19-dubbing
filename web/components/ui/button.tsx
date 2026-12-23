@@ -12,8 +12,8 @@ const buttonVariants = cva(
         // Dấu > chỉ để nhìn: phần sau dấu gạch chéo là chữ thay thế rỗng cho trình đọc màn hình.
         primary:
           "border-accent bg-accent bg-scanlines text-white shadow-glow before:content-['>'/''] hover:shadow-glow-strong",
-        secondary: "border-accent-ink/60 text-accent-ink hover:border-accent-ink hover:bg-accent-soft hover:text-ink",
-        ghost: "border-transparent text-muted hover:text-accent-ink",
+        secondary: "border-accent-fg/60 text-accent-fg hover:border-accent-fg hover:bg-accent-soft hover:text-ink",
+        ghost: "border-transparent text-muted hover:text-accent-fg",
         danger: "border-danger/60 text-danger hover:border-danger hover:bg-danger-soft",
       },
       size: {
