@@ -108,6 +108,25 @@ Mỗi phase trên viết luôn mục báo cáo của mình, nên P6 chỉ còn m
 
 Hai PR đầu dùng tệp mẫu nên không phải chờ máy chủ. Một người làm riêng phase này; P3 trễ thì dừng ở 7.2 và người đó quay lại giúp P3. YouTube và Udemy để sau khi nộp.
 
+## Công cụ thêm theo phase
+
+Chỉ thêm khi tới phase cần dùng, vì mỗi công cụ đều tốn công bảo trì.
+
+| Công cụ | Dùng cho | Phase |
+| --- | --- | --- |
+| JaCoCo | Đo độ phủ ca thử | P0, đã có |
+| [Toxiproxy](https://github.com/Shopify/toxiproxy) | Cắt mạng sau đúng N byte, thêm trễ, bóp băng thông (TN6) | P1 |
+| [buf](https://github.com/bufbuild/buf) | CI chặn PR làm hỏng `.proto` cũ | P2 |
+| Testcontainers | Chạy SeaweedFS thật trong ca thử | P2 |
+| [WireMock](https://github.com/wiremock/wiremock) | Giả LLM trả lỗi, chậm hoặc JSON sai | P3 |
+| Playwright | Thử trang web và tiện ích | P4, P7 |
+| [k6](https://github.com/grafana/k6) | Tải REST, không dùng cho LDTP | P4 |
+| Prometheus, Grafana | Chỉ khi còn thời gian; CSV đủ cho báo cáo | P5 |
+
+- **SonarQube:** nếu dùng thì dùng bản Cloud, không tự cài trên server (tốn ít nhất 4 GB RAM).
+  Gói cho dự án mã nguồn mở cần giấy phép được OSI công nhận, mà repo chưa có `LICENSE`.
+- **Không dùng:** jqwik (tác giả không muốn agent AI dùng), JMeter và Gatling (trùng k6).
+
 ## Bốn quyết định cần bạn chốt
 
 | Quyết định | Đề xuất | Lý do | Duyệt |
