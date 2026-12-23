@@ -24,6 +24,9 @@ Giá trị nằm ở `/opt/c19/<môi trường>/.env` trên server, không commi
 (do lệnh deploy đặt), `HTTP_PORT`, `LDTP_PORT`, `WORKERS`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`,
 `JWT_SECRET`, `WORKER_TOKEN`, `LLM_API_KEY` (để trống được).
 
+Compose đặt `LOG_FORMAT=json`; thêm `LOG_LEVEL` vào `.env` để đổi mức log. Docker giữ 5 tệp log,
+mỗi tệp 10 MB.
+
 ## Lưu ý
 
 - Server dùng bản chép ở `/opt/c19/<môi trường>/compose.yml`. Đổi `compose.prod.yml` trong repo

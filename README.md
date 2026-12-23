@@ -66,6 +66,7 @@ Mỗi thư mục có README riêng.
 | Thư mục | Nội dung |
 | --- | --- |
 | [`core/`](core/README.md) | model, use case, port; Java thuần |
+| [`logging/`](logging/README.md) | cấu hình log dùng chung |
 | [`protocol/`](protocol/README.md) | khung TCP LDTP |
 | [`dispatch-api/`](dispatch-api/README.md) | gRPC giữa máy điều phối và máy xử lý |
 | [`coordinator/`](coordinator/README.md) | Spring Boot, máy điều phối |

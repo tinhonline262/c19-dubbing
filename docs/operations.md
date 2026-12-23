@@ -108,6 +108,16 @@ Mỗi máy mang một tag, chỉ mở đúng các đường sau, còn lại ch�
 Proxy Cloudflare không chuyển cổng 9000, nên tên dùng cho LDTP phải để **DNS only**. Tên còn bật
 proxy chỉ được một cấp dưới domain gốc, vì chứng chỉ miễn phí của Cloudflare không phủ hai cấp.
 
+## Log tập trung: Loki và Grafana (mở rộng sau)
+
+Ứng dụng đã in JSON ra stdout khi `LOG_FORMAT=json`, nên thêm Loki không phải đổi mã.
+
+- **Thu log:** Grafana Alloy đọc log của Docker rồi gửi tới Loki. Promtail đã ngừng hỗ trợ.
+- **Nhãn:** chỉ `service`, `env`, `level`. `jobId`, `taskId`, `connId` để trong thân JSON, không làm
+  nhãn, vì mỗi giá trị nhãn mới tạo một luồng log riêng trong Loki.
+- **Truy vấn:** `{service="coordinator"} | json | mdc_jobId="..."`.
+- Loki và Grafana chỉ nghe trên tailnet; đặt thời hạn lưu trong cấu hình.
+
 ## Tiêu chí
 
 **V1**

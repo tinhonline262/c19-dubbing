@@ -14,7 +14,7 @@ Máy điều phối: ứng dụng Spring Boot giữ toàn bộ trạng thái. Ch
 
 ## Phụ thuộc và ràng buộc
 
-- Dùng `core`, `protocol`, `dispatch-api`.
+- Dùng `core`, `protocol`, `dispatch-api`, [`logging`](../logging/README.md).
 - Giới hạn và thời hạn đọc từ `src/main/resources/application.yml`; khóa đọc từ biến môi trường.
 - Dịch vụ AI lỗi thì tải lên, chia đoạn và tải bản gốc vẫn chạy.
 

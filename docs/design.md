@@ -112,6 +112,7 @@ Cấu trúc mã nguồn là một kho Maven nhiều module, Java 21:
 ```text
 C19_NhomX/
 ├── core/          mô hình, use case và các interface; Java thuần, không thư viện ngoài
+├── logging/       cấu hình log, che khóa, khóa MDC
 ├── protocol/      khung TCP, mã hóa và giải mã, không phụ thuộc Spring
 ├── dispatch-api/  tệp .proto và mã gRPC sinh ra
 ├── coordinator/   Spring Boot: REST, SSE, máy chủ TCP (Netty), gRPC, H2, FFmpeg, gọi LLM

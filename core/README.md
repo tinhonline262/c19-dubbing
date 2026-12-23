@@ -2,13 +2,13 @@
 
 Mô hình và luật nghiệp vụ của C19. Không biết Spring, mạng, ổ đĩa hay mô hình AI.
 
-**Trạng thái:** chưa có mã; bắt đầu ở P2 (PR 2.1).
+**Trạng thái:** mới có `model.Sensitive`; phần còn lại bắt đầu ở P2 (PR 2.1).
 
 ## Trách nhiệm (theo thiết kế)
 
 | Gói | Chứa |
 | --- | --- |
-| `model` | `Job`, `DubSpec`, `Lang`, `Voice`, `Capability` |
+| `model` | `Job`, `DubSpec`, `Lang`, `Voice`, `Capability`, `Sensitive` (giá trị không được vào log) |
 | `usecase` | xếp job, giao việc, khớp câu (`SlotPolicy`) |
 | `port` | interface cho mọi thứ bên ngoài: `ArtifactStore`, `JobRepository`, `SpeechRecognizer`, `SpeechSynthesizer`, `Translator`, `LanguageCatalog`, `MediaSource` |
 
@@ -19,6 +19,7 @@ Mô hình và luật nghiệp vụ của C19. Không biết Spring, mạng, ổ 
 - Không rẽ nhánh theo mã ngôn ngữ hay tên động cơ.
 - Mỗi port có một bộ ca thử hợp đồng mà mọi bản cài đặt đều chạy qua.
 - Tính chỗ trống của câu phải viết ca thử trước.
+- Cần log thì dùng `System.Logger`.
 
 ## Chạy thử
 

@@ -25,6 +25,7 @@ Hiện mới có khung mã, chưa có tính năng. Đừng giả định lớp h
 | Module | Chứa gì | Ràng buộc |
 | --- | --- | --- |
 | `core` | model, use case, port | Java thuần, không thư viện ngoài scope `test` |
+| `logging` | cấu hình Logback, che khóa, `LogContext` | Không phụ thuộc Spring |
 | `protocol` | khung LDTP | Không phụ thuộc Spring |
 | `dispatch-api` | `.proto` và mã gRPC | Không kéo Spring theo |
 | `coordinator` | Spring Boot: REST, SSE, LDTP, gRPC, H2, FFmpeg, LLM | Cổng 8080, `/actuator/health` |
@@ -32,7 +33,7 @@ Hiện mới có khung mã, chưa có tính năng. Đừng giả định lớp h
 | `client-cli`, `loadtest` | công cụ dòng lệnh | Chỉ dùng `protocol` |
 | `deploy/` | Dockerfile và Compose trên server | |
 
-Phụ thuộc: `coordinator`, `worker` → `core`, `protocol`, `dispatch-api`. Mã bên ngoài biết lõi,
+Phụ thuộc: `coordinator`, `worker` → `core`, `protocol`, `dispatch-api`, `logging`. Mã bên ngoài biết lõi,
 lõi không biết bên ngoài.
 
 ## Lệnh
@@ -87,7 +88,8 @@ Hỏi trước:
 
 Không làm:
 
-- Commit khóa, `.env`, video, mô hình AI; ghi khóa hay token vào log.
+- Commit khóa, `.env`, video, mô hình AI.
+- Ghi token, mật khẩu, khóa API, lời giảng hay prompt vào log (mục Log trong quy ước mã).
 - Push thẳng vào `main`, tắt kiểm tra, xóa ca thử để CI xanh.
 - Sửa trực tiếp `/opt/c19/` hoặc bản đang chạy. Mọi thay đổi đi qua nhánh, PR và CI/CD.
 - Gọi FFmpeg qua shell; dùng `ProcessBuilder` với danh sách tham số.

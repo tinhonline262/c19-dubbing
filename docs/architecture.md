@@ -10,6 +10,7 @@ Phần lõi dưới đây đã biên dịch và chạy thử với tiếng Nhậ
 
 ```text
 core/            model, usecase, port. pom.xml không khai báo thư viện nào
+logging/         cấu hình log chung, che khóa, khóa MDC
 protocol/        khung LDTP, Java thuần
 dispatch-api/    dispatch.proto
 coordinator/     Spring Boot: cửa vào REST, LDTP, gRPC; cửa ra H2, kho tệp, LLM, FFmpeg

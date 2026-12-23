@@ -1,2 +1,5 @@
+spring:
+  # Banner là chữ thường, làm hỏng đầu ra JSON
+  main.banner-mode: off
 server:
   port: 8080

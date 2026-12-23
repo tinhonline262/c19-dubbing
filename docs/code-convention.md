@@ -59,9 +59,20 @@ không viết `healthTraVeUp`. Thuật ngữ dùng đúng từ trong [design.md]
 - Trả danh sách rỗng thay vì `null`. `Optional` chỉ dùng làm kiểu trả về.
 - Không nuốt ngoại lệ. Bắt `InterruptedException` thì ném tiếp hoặc đặt lại cờ ngắt.
 - Tài nguyên đóng được thì mở bằng `try-with-resources`.
-- Log: `coordinator` dùng SLF4J, module không có Spring dùng `System.Logger`. `System.out` và
-  `System.err` chỉ cho đầu ra của công cụ dòng lệnh. Không log khóa hay token.
 - Giới hạn và thời hạn đọc từ cấu hình. Gọi FFmpeg bằng `ProcessBuilder`, không qua shell.
+
+## Log
+
+- `coordinator`, `worker`: SLF4J (Logback). `core`, `protocol`: `System.Logger`, đã được đưa vào
+  cùng đầu ra. `System.out` và `System.err` chỉ cho đầu ra của công cụ dòng lệnh.
+- Cấu hình chung ở module `logging`: mặc định in chữ, `LOG_FORMAT=json` in mỗi sự kiện một dòng
+  JSON ra stdout, `LOG_LEVEL` đổi mức (mặc định `INFO`).
+- Khóa MDC: `jobId`, `taskId`, `attempt`, `worker`, `connId`. Chỉ đặt bằng `LogContext` trong
+  try-with-resources; chuyển việc sang luồng khác thì mở lại ở luồng đó.
+- **Không ghi** token, mật khẩu, khóa API, lời giảng hay prompt, kể cả trong thông báo ngoại lệ.
+  Giữ các giá trị đó trong `Sensitive` để `toString` không in ra. Việc che tự động chỉ nhận ra
+  khóa (theo nhãn, dạng khóa quen thuộc, giá trị biến môi trường), không nhận ra lời giảng.
+- Không log nguyên thân yêu cầu hay phản hồi của LLM; chỉ log mã, độ dài, số câu.
 
 ## Chú thích
 

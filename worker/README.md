@@ -13,7 +13,7 @@ nên tắt một máy không làm mất việc.
 
 ## Phụ thuộc và ràng buộc
 
-- Dùng `core`, `protocol`, `dispatch-api`. Không dùng Spring; log qua `System.Logger`.
+- Dùng `core`, `protocol`, `dispatch-api`, [`logging`](../logging/README.md). Không dùng Spring.
 - Không truy cập kho tệp và không giữ khóa S3 hay khóa LLM.
 - Mô hình AI gắn từ ngoài vào container, không nằm trong ảnh.
 - Lời trong video là dữ liệu không tin cậy.
