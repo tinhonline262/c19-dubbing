@@ -1,14 +1,16 @@
 # web
 
-Landing page, web demo và hệ thiết kế của C19, viết bằng Next.js.
+Landing page, web demo, dashboard và hệ thiết kế của C19, viết bằng Next.js.
 
-**Trạng thái:** landing và demo chạy được, demo là bản giả lập trong trình duyệt. Chưa nối máy điều phối, chưa
-có đăng nhập và thanh toán.
+**Trạng thái:** landing, demo và dashboard chạy được. Demo là bản giả lập, dashboard dùng dữ liệu mẫu trong trình
+duyệt. Chưa nối máy điều phối, chưa có đăng nhập và thanh toán.
 
 ## Trách nhiệm
 
 - Trang giới thiệu: `/`, `/platform`, `/how-it-works`, `/security`, `/pricing`, `/roadmap`, `/faq`.
 - `/demo`: trình xem bài giảng giả lập với bốn trạng thái trong [extension.md](../docs/extension.md).
+- `/app/`: dashboard gồm tổng quan, video, máy xử lý, gói, cài đặt. Trang chi tiết là `/app/video/?id=...` vì
+  bản xuất tĩnh không có đường dẫn theo mã.
 - `/design-system`: xem trực tiếp các token và thành phần. Quy tắc ở
   [design-system.md](../docs/design-system.md).
 
@@ -39,8 +41,11 @@ npm run build      # tệp tĩnh nằm ở out/
 | `app/(site)/` | Các trang công khai |
 | `components/ui/` | Thành phần của hệ thiết kế |
 | `components/effects/` | Lưới chấm WebGL, nhiễu chữ, cuộn mượt, số đếm |
+| `app/app/`, `components/dashboard/` | Dashboard |
 | `components/site/` | Đầu trang, chân trang, khung phần |
-| `lib/` | Công thức thời gian, khớp câu, giả lập job, nội dung |
+| `lib/` | Công thức thời gian, khớp câu, giả lập job, dữ liệu mẫu, nội dung |
+
+Nối máy chủ thật: thay `sampleJobs`, `sampleWorkers` và `tickJobs` trong `workspace-provider.tsx` bằng REST và SSE.
 
 Đổi giá: sửa `monthlyPrice` trong `lib/plans.ts`; `null` thì trang ghi "Chưa công bố".
 

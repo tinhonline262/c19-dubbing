@@ -73,7 +73,7 @@ Mỗi thư mục có README riêng.
 | [`worker/`](worker/README.md) | máy xử lý |
 | [`client-cli/`](client-cli/README.md) | tải lên, tải xuống |
 | [`loadtest/`](loadtest/README.md) | client mô phỏng |
-| [`web/`](web/README.md) | landing page, web demo, hệ thiết kế; Next.js |
+| [`web/`](web/README.md) | landing page, web demo, dashboard, hệ thiết kế; Next.js |
 | [`deploy/`](deploy/README.md) | Dockerfile và Compose |
 | [`docs/`](docs/README.md) | thiết kế và quy ước |
 

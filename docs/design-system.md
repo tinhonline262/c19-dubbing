@@ -78,7 +78,7 @@ Kiểu nút theo mẫu nightshift: góc vuông, chữ mono đậm, viền 1 px, 
 | `ghost` | Chỉ có chữ | Hủy, đóng, thanh công cụ |
 | `danger` | Viền và chữ màu lỗi | Xóa |
 
-Dấu `>` do CSS thêm và không được đọc lên, nên đừng gõ vào nhãn. Nút chính không thêm mũi tên bên phải.
+Dấu `>` do CSS thêm và không được đọc lên, nên đừng gõ vào nhãn. Nút chính không kèm biểu tượng nào khác.
 
 ## Khoảng cách, góc, chuyển động
 
