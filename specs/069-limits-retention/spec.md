@@ -25,12 +25,14 @@ Là người dùng, tôi biết ngay khi vượt giới hạn và video cũ đư
 1. **Given** người dùng có 1 job đang chạy, **When** tải thêm video, **Then** job mới nằm chờ.
 2. **Given** người dùng đã có 5 job chờ, **When** tải thêm, **Then** nhận 429 `TOO_MANY_JOBS`.
 3. **Given** job đã 7 ngày 1 giờ, **When** tới giờ dọn, **Then** job và tệp bị xóa.
-4. **Given** đĩa còn 4 GB, mức cấu hình 5 GB, **When** tạo tải lên, **Then** nhận 503 `STORAGE_LOW".
+4. **Given** gọi API ghi quá mức cấu hình trong một phút, **When** gọi tiếp, **Then** nhận 429 `RATE_LIMITED`, API đọc vẫn dùng được.
+5. **Given** đĩa còn 4 GB, mức cấu hình 5 GB, **When** tạo tải lên, **Then** nhận 503 `STORAGE_LOW`.
 
 ### Edge Cases
 
 - Video dài 16 phút chỉ biết sau khi tách: job vào `FAILED` với mã `TOO_LONG`.
 - Đang tải kết quả lúc bị xóa.
+- Tải video lên từng phần gửi nhiều yêu cầu: không được tính vào giới hạn này.
 
 ## Requirements *(mandatory)*
 
@@ -49,7 +51,7 @@ Là người dùng, tôi biết ngay khi vượt giới hạn và video cũ đư
 
 ## Assumptions
 
-- Ngoài phạm vi: không làm gói trả phí hay hạn mức theo tháng.
+- Ngoài phạm vi: không làm gói trả phí hay hạn mức theo tháng: việc đó thuộc #89.
 - Ngoài phạm vi: không viết cứng con số trong mã.
 - Cần xong trước: #62 (Nhận video tải lên từng phần, đứt mạng thì gửi tiếp).
 - Cần xong trước: #64 (Tải kết quả về, dịch lại khi lỗi và xóa hẳn video).

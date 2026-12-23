@@ -40,6 +40,7 @@ Là người dùng, video của tôi tự đi qua mọi bước tới lúc xong.
 - **FR-001**: Job MUST chỉ đổi trạng thái theo hợp đồng.
 - **FR-002**: Kết quả mỗi bước MUST được lưu trước khi tạo việc cho bước sau.
 - **FR-003**: Lỗi của một job MUST NOT ảnh hưởng job khác.
+- **FR-004**: Chế độ `dev` MUST chạy được cả chuỗi bằng động cơ giả; chế độ `prod` MUST NOT bật được chúng.
 
 ## Success Criteria *(mandatory)*
 

@@ -55,6 +55,7 @@ Là giảng viên dùng Wi-Fi yếu, tôi không phải tải lại từ đầu 
 - Ngoài phạm vi: không làm giao diện web.
 - Ngoài phạm vi: không kiểm nội dung video: máy xử lý làm việc đó.
 - Ngoài phạm vi: không cho trình duyệt gửi thẳng vào kho tệp.
+- Ngoài phạm vi: không kiểm credit: trường `durationMs` chỉ nhận rồi bỏ qua, #93 sẽ dùng.
 - Cần xong trước: #34 (Lưu và đọc tệp qua một kho chung trên đĩa).
 - Cần xong trước: #54 (Lưu job vào database để khởi động lại không mất).
 - Cần xong trước: #33 (Đăng nhập bằng Google, chỉ cho email được mời).

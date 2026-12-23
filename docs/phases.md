@@ -1,152 +1,101 @@
-# Các phase cần duyệt
+# Các phase
 
-Dự án có 7 phase chính nối tiếp và 1 phase tiện ích chạy song song; P8 đưa vào vận hành sau khi nộp. Phase sau chỉ bắt đầu khi phase trước qua cổng; code và đo xong trước kỳ nghỉ Tết 4/2.
+Dự án có 5 phase theo thứ người dùng nhận được, không theo module. Phase sau chỉ bắt đầu khi phase trước qua cổng.
+Issue của từng phase nằm trong [milestone](https://github.com/tinhonline262/c19-dubbing/milestones); mỗi issue có một
+spec trong `specs/`.
 
-## Tổng quan
-
-| Phase | Kết quả | Thời gian | Cổng phải qua | Duyệt |
-| --- | --- | --- | --- | --- |
-| P0 Nền tảng | Repo, khung mã, staging, bản thử AI | 23–27/12 | Staging sống; có số WER và RTF thật | Chờ duyệt |
-| P1 Kênh tệp TCP | Tải lên, nối lại, tải xuống bằng CLI | 28/12–6/1 | TN3, TN6 đạt | Chờ duyệt |
-| P2 Phân việc và chép lời | 3 máy chép lời song song, có phụ đề Việt | 7–15/1 | TN4 đạt | Chờ duyệt |
-| P3 Dịch, đọc, ghép | Video 5 phút có tiếng Anh | 16–25/1 | Chạy trọn chuỗi, lệch p95 không quá 800 ms | Chờ duyệt |
-| P4 Bảo mật và web | TLS, đăng nhập, trang web | 26–31/1 | PI-1 đến PI-4 đạt | Chờ duyệt |
-| P5 Đo kiểm | Số liệu trên 4 laptop | 1–3/2 | Đủ CSV, mỗi cấu hình 3 lần | Chờ duyệt |
-| P6 Báo cáo và nộp | Báo cáo, slide, nhật ký AI, mã nguồn | 11–18/2 | Giải nén chạy được trên máy khác | Chờ duyệt |
-| P7 Web demo và tiện ích | Nghe tiếng Anh ngay trên trang | 7–31/1, song song | Lệch p95 dưới 200 ms | Chờ duyệt |
-| P8 Vận hành | Nginx làm cổng vào, Tailscale, cân bằng tải | Sau khi nộp | Tắt một máy điều phối, job vẫn xong | Chờ duyệt |
-
-## Bạn duyệt ở hai lúc trong mỗi phase
-
-1. **Trước khi viết mã:** đọc `spec.md` và `plan.md` trong PR đầu tiên của phase. Chưa đồng ý thì chưa chạy `/speckit.implement`.
-2. **Trước khi sang phase mới:** xem bằng chứng của cổng, gồm tệp CSV, ảnh hoặc video quay màn hình đính trong PR cuối.
-
-Mỗi PR dưới khoảng 400 dòng và tự chạy được. Trễ quá 3 ngày ở một cổng thì cắt phạm vi, không dời các phase sau.
-
-## P0: Nền tảng, 23–27/12
-
-| PR | Nội dung |
-| --- | --- |
-| 0.1 | Tài liệu trong `docs/` và hiến pháp |
-| 0.2 | Khung Maven 7 module, mỗi module một ca thử |
-| 0.3 | Bật deploy, staging trả lời `/actuator/health` |
-| 0.4 | Kết quả bản thử AI trong `docs/experiments/` |
-
-Bản thử AI là một chương trình Java chạy trên một máy, để ở nhánh riêng và không merge. Phần dịch có thể làm tay, nên chưa cần khóa API.
-
-**Cổng:** nghe hiểu được video 3 phút; ghi được WER của Zipformer và RTF trên từng laptop; chốt lại mốc F2, F3.
-
-## P1: Kênh tệp TCP, 28/12–6/1
-
-| PR | Nội dung |
-| --- | --- |
-| 1.1 | Tách và ghép khung LDTP, ca thử dữ liệu đến từng byte, dính khung, sai CRC |
-| 1.2 | Máy chủ Netty: `HELLO`, xác thực, `PING`, các thời hạn |
-| 1.3 | Tải lên: cửa sổ, ACK sau khi ghi đĩa, kiểm SHA-256 |
-| 1.4 | Nối lại sau khi đứt và tải xuống |
-| 1.5 | CLI |
-| 1.6 | 50 client mô phỏng, xuất CSV, ảnh Wireshark |
-
-**Cổng:** 50 client không lỗi giao thức; ngắt ở 25%, 50%, 90% đều nối lại được và gửi lại không quá 2 MiB.
-
-## P2: Phân việc và chép lời, 7–15/1
-
-| PR | Nội dung |
-| --- | --- |
-| 2.1 | `core`: job, ngôn ngữ, giọng; lưu H2 bằng Flyway |
-| 2.2 | `dispatch.proto`, hàng đợi, mượn việc, thu hồi việc quá hạn |
-| 2.3 | FFmpeg cắt đoạn; kho tệp local và S3 |
-| 2.4 | Worker xin việc, VAD và chép lời |
-| 2.5 | REST tạo và xem job, tiến độ SSE, phụ đề Việt |
-| 2.6 | Docker cho worker, chạy trên 3 laptop |
-
-**Cổng:** tắt một máy giữa chừng thì việc được giao lại trong 40 giây, không mất đoạn nào; kết quả trả muộn bị từ chối.
-
-## P3: Dịch, đọc, ghép, 16–25/1
-
-| PR | Nội dung |
-| --- | --- |
-| 3.1 | Tính chỗ trống, tốc độ, độ lệch; xuất CSV |
-| 3.2 | Dịch bằng bản giả, rồi LLM thật; kiểm JSON trả về |
-| 3.3 | Đọc bằng Piper và Kokoro, cache từng câu |
-| 3.4 | Ghép video và phụ đề Anh |
-| 3.5 | LLM lỗi thì vào `DEGRADED`, có nút dịch lại |
-
-**Cần trước 16/1:** một khóa API cho LLM dịch.
-
-**Cổng:** video 5 phút chạy từ tải lên tới tải về; độ lệch p95 không quá 800 ms; rút khóa API thì vẫn tải được video gốc và phụ đề Việt.
-
-## P4: Bảo mật và web, 26–31/1
-
-| PR | Nội dung |
-| --- | --- |
-| 4.1 | TLS cho REST, LDTP và gRPC |
-| 4.2 | Đăng nhập, JWT, không xem được job của người khác |
-| 4.3 | Trang web: danh sách, tiến độ, xem và tải kết quả |
-| 4.4 | Bốn ca prompt injection, quá tải trả 429 |
-| 4.5 | README chạy được trên máy khác |
-
-**Cổng:** PI-1 đến PI-4 đạt. Đây cũng là lúc đầu tiên được tạo tag production; trước đó cổng 9000 chưa có TLS nên chỉ chạy staging.
-
-## P5: Đo kiểm, 1–3/2
-
-Đóng băng mã ở một commit rồi đo TN1, TN2, TN5, chạy lại TN3, TN4, TN6. Hai buổi 1/2 và 3/2 cần đủ 4 laptop. TN7 chỉ đo nếu P7 xong phần phát cuốn chiếu.
-
-**Cổng:** mỗi cấu hình 3 lần, CSV ghi mã commit và cấu hình máy.
-
-## P6: Báo cáo và nộp, 11–18/2
-
-Mỗi phase trên viết luôn mục báo cáo của mình, nên P6 chỉ còn mục 1, 8, 9, 10, slide và quay thử. Nộp ngày 18/2, sớm một ngày so với hạn 19/2.
-
-## P7: Web demo và tiện ích, 7–31/1
-
-| PR | Nội dung | Cần có trước |
+| Phase | Người dùng nhận được gì | Hạn |
 | --- | --- | --- |
-| 7.1 | Web demo với một bài mẫu làm sẵn | P0 |
-| 7.2 | Tiện ích phát và đồng bộ bài đã xong | 7.1 |
-| 7.3 | Máy chủ xuất HLS chỉ âm thanh | P3 |
-| 7.4 | Nghe phần đã xong, nút gửi xử lý | 7.3 |
+| 1. End-to-End Dubbing MVP | Đăng nhập, tải video trên web, nhận bản tiếng Anh; owner tự quản người dùng và credit | 10/1/2027 |
+| 2. Nhiều máy, khớp hình | Nhanh hơn nhờ nhiều máy, lời khớp hình hơn, đứt mạng không phải gửi lại từ đầu | 20/1/2027 |
+| 3. Sửa lời và chia sẻ | Sửa từng câu, xem khi đang xử lý, gửi link cho người khác | 30/1/2027 |
+| 4. CLI và khóa API | Tải lên và lấy kết quả bằng dòng lệnh | song song, sau cổng A |
+| 5. Go-live | Bán gói thật, dữ liệu và mô hình đủ điều kiện thương mại | sau 19/2/2027 |
 
-Hai PR đầu dùng tệp mẫu nên không phải chờ máy chủ. Một người làm riêng phase này; P3 trễ thì dừng ở 7.2 và người đó quay lại giúp P3. YouTube và Udemy để sau khi nộp.
+**Mốc của đồ án:** ngừng viết mã 4/2, báo cáo và slide 11–18/2, nộp 18/2 (hạn 19/2).
 
-## P8: Vận hành, sau khi nộp
+## Phase 1: End-to-End Dubbing MVP
 
-Thiết kế và tiêu chí ở [operations.md](operations.md).
-
-| PR | Nội dung |
+| Nhóm việc | Issue chính |
 | --- | --- |
-| 8.1 | Đưa cấu hình Nginx vào `deploy/`, ACL Tailscale |
-| 8.2 | Rate limit và IP thật; đạt tiêu chí V1 |
-| 8.3 | H2 sang PostgreSQL, mượn việc bằng `SKIP LOCKED` |
-| 8.4 | Quyền giữ job, tiến độ qua `LISTEN/NOTIFY`, tệp tải dở ở kho chung |
-| 8.5 | Hai máy điều phối sau Nginx; đạt tiêu chí V2 |
+| Luồng lồng tiếng | [#59](https://github.com/tinhonline262/c19-dubbing/issues/59), [#62](https://github.com/tinhonline262/c19-dubbing/issues/62), [#45](https://github.com/tinhonline262/c19-dubbing/issues/45), [#65](https://github.com/tinhonline262/c19-dubbing/issues/65), [#66](https://github.com/tinhonline262/c19-dubbing/issues/66), [#53](https://github.com/tinhonline262/c19-dubbing/issues/53), [#64](https://github.com/tinhonline262/c19-dubbing/issues/64), [#98](https://github.com/tinhonline262/c19-dubbing/issues/98) |
+| Tài khoản | [#33](https://github.com/tinhonline262/c19-dubbing/issues/33), [#88](https://github.com/tinhonline262/c19-dubbing/issues/88), [#97](https://github.com/tinhonline262/c19-dubbing/issues/97), [#70](https://github.com/tinhonline262/c19-dubbing/issues/70) |
+| Dashboard người dùng | [#38](https://github.com/tinhonline262/c19-dubbing/issues/38), [#60](https://github.com/tinhonline262/c19-dubbing/issues/60), [#93](https://github.com/tinhonline262/c19-dubbing/issues/93) |
+| Khu quản trị | [#90](https://github.com/tinhonline262/c19-dubbing/issues/90), [#94](https://github.com/tinhonline262/c19-dubbing/issues/94), [#95](https://github.com/tinhonline262/c19-dubbing/issues/95), [#100](https://github.com/tinhonline262/c19-dubbing/issues/100), [#102](https://github.com/tinhonline262/c19-dubbing/issues/102) |
+| Credit | [#89](https://github.com/tinhonline262/c19-dubbing/issues/89), [#93](https://github.com/tinhonline262/c19-dubbing/issues/93), [#91](https://github.com/tinhonline262/c19-dubbing/issues/91) |
+| Mua credit qua Stripe, chế độ thử | [#99](https://github.com/tinhonline262/c19-dubbing/issues/99), [#101](https://github.com/tinhonline262/c19-dubbing/issues/101), [#103](https://github.com/tinhonline262/c19-dubbing/issues/103) |
+| Vận hành | [#21](https://github.com/tinhonline262/c19-dubbing/issues/21), [#63](https://github.com/tinhonline262/c19-dubbing/issues/63), [#67](https://github.com/tinhonline262/c19-dubbing/issues/67), [#92](https://github.com/tinhonline262/c19-dubbing/issues/92), [#46](https://github.com/tinhonline262/c19-dubbing/issues/46), [#87](https://github.com/tinhonline262/c19-dubbing/issues/87) |
+| Chất lượng mã | [#86](https://github.com/tinhonline262/c19-dubbing/issues/86), [#96](https://github.com/tinhonline262/c19-dubbing/issues/96), [#49](https://github.com/tinhonline262/c19-dubbing/issues/49) |
 
-**Cổng:** tắt một máy điều phối giữa chừng, job vẫn xong và không mất đoạn nào.
+Phase này có hai cổng, để phần thanh toán không giữ chân phần lồng tiếng. **Qua cổng A là bắt đầu được Phase 2.**
+
+**Cổng A, luồng lồng tiếng** ([#71](https://github.com/tinhonline262/c19-dubbing/issues/71)):
+
+- 9 trên 10 video 5 phút tự xong, không ai phải can thiệp.
+- Không ai xem được dữ liệu của người khác; đạt PI-1 đến PI-4 trong [design.md](design.md).
+- Khởi động lại không mất job và không làm ai bị đăng xuất; khôi phục database trong 30 phút.
+- Tắt máy xử lý duy nhất: owner nhận cảnh báo trong 10 phút.
+
+**Cổng B, quản trị và credit** ([#104](https://github.com/tinhonline262/c19-dubbing/issues/104)):
+
+- Owner mời, khóa người dùng, chỉnh credit và hủy job mà không vào server.
+- Người dùng thường gọi mọi API quản trị đều nhận 404.
+- Sổ credit lệch 0 so với các job đã xong, các lần chỉnh và các đơn mua thử.
+
+**Không làm:** thu tiền thật, sửa lời, chia sẻ, nhiều ngôn ngữ đích.
+
+## Phase 2: Nhiều máy, khớp hình
+
+**Cổng:** video 5 phút xong trong 5 phút với 3 máy; độ lệch p95 không quá 800 ms; tắt một máy thì giao lại trong 40 giây;
+đứt mạng gửi lại không quá 2 MiB; 50 client không lỗi giao thức.
+
+Các thử nghiệm TN1 đến TN4 và TN6 trong [design.md](design.md) đo ở phase này, mỗi cấu hình 3 lần, CSV có mã commit và cấu
+hình máy. TN5 đo ở [#22](https://github.com/tinhonline262/c19-dubbing/issues/22). Đây là phần chấm nặng nhất của đồ án.
+
+## Phase 3: Sửa lời và chia sẻ
+
+**Cổng:** sửa một câu có bản mới trong 1 phút; thu hồi link thì mất quyền xem ngay; xem được trên điện thoại. TN7 đo ở đây
+nếu làm phần xem khi đang xử lý.
+
+## Phase 4: CLI và khóa API
+
+**Cổng:** thu hồi khóa có hiệu lực trong 1 phút; CLI hiện đúng ở 80 và 100 cột; ghi ra tệp hoặc pipe thì không có mã màu.
+
+## Phase 5: Go-live
+
+Phase 1 chỉ chạy Stripe ở chế độ thử. Chỉ bật thu tiền thật ([#112](https://github.com/tinhonline262/c19-dubbing/issues/112)) khi mọi điều kiện dưới đây có bằng chứng.
+
+| Điều kiện | Vì sao | Issue |
+| --- | --- | --- |
+| Có pháp nhân và cổng thu tiền hợp lệ | Stripe không nhận doanh nghiệp đăng ký ở Việt Nam | [#105](https://github.com/tinhonline262/c19-dubbing/issues/105) |
+| Mọi mô hình AI được phép dùng thương mại | Mô hình chép lời đang dùng cấm thương mại | [#106](https://github.com/tinhonline262/c19-dubbing/issues/106) |
+| Khôi phục dữ liệu được tới từng phút | Credit lúc này là tiền thật | [#109](https://github.com/tinhonline262/c19-dubbing/issues/109) |
+| Bán, hủy và đổi gói được, có hóa đơn | Khách tự làm, không phải nhờ | [#108](https://github.com/tinhonline262/c19-dubbing/issues/108), [#111](https://github.com/tinhonline262/c19-dubbing/issues/111), [#110](https://github.com/tinhonline262/c19-dubbing/issues/110) |
+| Quản trị viên phải dùng xác minh 2 bước | Khu quản trị sửa được credit | [#107](https://github.com/tinhonline262/c19-dubbing/issues/107) |
+| Đã qua cổng B | | [#104](https://github.com/tinhonline262/c19-dubbing/issues/104) |
+| Đã hỏi người có chuyên môn về thuế và dữ liệu cá nhân | Bước dịch gửi lời giảng ra nước ngoài | [#112](https://github.com/tinhonline262/c19-dubbing/issues/112) |
+
+Chuyển kho tệp sang S3 trên cloud và chạy nhiều máy điều phối sẽ chia issue khi tới phase này; thiết kế ở
+[operations.md](operations.md).
+
+## Khi trễ thì cắt gì
+
+Trễ quá 3 ngày ở một cổng thì cắt phạm vi, không dời các phase sau. Thứ tự cắt: Phase 4, phần Stripe của Phase 1, Phase 3,
+rồi phần credit và quản trị. Giữ giao thức, phân việc và số liệu đo.
 
 ## Công cụ thêm theo phase
 
-Chỉ thêm khi tới phase cần dùng, vì mỗi công cụ đều tốn công bảo trì.
+Chỉ thêm khi tới lúc cần, vì mỗi công cụ đều tốn công bảo trì.
 
 | Công cụ | Dùng cho | Phase |
 | --- | --- | --- |
-| JaCoCo | Đo độ phủ ca thử | P0, đã có |
-| [Toxiproxy](https://github.com/Shopify/toxiproxy) | Cắt mạng sau đúng N byte, thêm trễ, bóp băng thông (TN6) | P1 |
-| [buf](https://github.com/bufbuild/buf) | CI chặn PR làm hỏng `.proto` cũ | P2 |
-| Testcontainers | Chạy SeaweedFS thật trong ca thử | P2 |
-| [WireMock](https://github.com/wiremock/wiremock) | Giả LLM trả lỗi, chậm hoặc JSON sai | P3 |
-| Playwright | Thử trang web và tiện ích | P4, P7 |
-| [k6](https://github.com/grafana/k6) | Tải REST, không dùng cho LDTP | P4 |
-| Prometheus, Grafana | Chỉ khi còn thời gian; CSV đủ cho báo cáo | P5 |
+| JaCoCo | Đo độ phủ ca thử | đã có |
+| [ArchUnit](https://www.archunit.org/) | Chặn vi phạm kiến trúc trong CI | 1 |
+| Testcontainers | PostgreSQL và SeaweedFS thật trong ca thử | 1 |
+| [WireMock](https://github.com/wiremock/wiremock) | Giả Gemini và Stripe | 1 |
+| [Playwright](https://playwright.dev/) | Thử cả luồng trong trình duyệt | 1 |
+| [Toxiproxy](https://github.com/Shopify/toxiproxy) | Cắt mạng, thêm trễ, bóp băng thông | 2 |
+| [buf](https://github.com/bufbuild/buf) | Chặn PR làm hỏng `.proto` cũ | 2 |
+| [k6](https://github.com/grafana/k6) | Tải REST, không dùng cho LDTP | 2 |
 
-- **SonarQube:** nếu dùng thì dùng bản Cloud, không tự cài trên server (tốn ít nhất 4 GB RAM).
-  Gói cho dự án mã nguồn mở cần giấy phép được OSI công nhận; repo dùng MIT nên đủ điều kiện này.
-- **Không dùng:** jqwik (tác giả không muốn agent AI dùng), JMeter và Gatling (trùng k6).
-
-## Bốn quyết định cần bạn chốt
-
-| Quyết định | Đề xuất | Lý do | Duyệt |
-| --- | --- | --- | --- |
-| Có làm P7 trong đồ án không | Có, nếu nhóm từ 3 người | Ngoài 5 chức năng chính, chỉ làm khi không lấy người của P1–P4 | Chờ duyệt |
-| Giọng mặc định | Piper; đo cả Kokoro | Piper nhanh hơn khoảng 9 lần, Kokoro mới cho thấy lợi ích chia máy | Chờ duyệt |
-| Production mở khi nào | Sau cổng P4 | Trước đó chưa có TLS và đăng nhập đầy đủ | Chờ duyệt |
-| Cắt gì khi trễ | P7, rồi trang web, rồi phụ đề Anh | Giữ giao thức, phân việc và số liệu, là phần chấm nặng | Chờ duyệt |
+Không dùng jqwik (tác giả không muốn agent AI dùng), JMeter và Gatling (trùng k6).
