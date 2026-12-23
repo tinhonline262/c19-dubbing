@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* Token của hệ thiết kế. Ý nghĩa và cách dùng: docs/design-system.md */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+
+  /* Nền, từ dưới lên */
+  --color-canvas: #050812;
+  --color-surface: #0a1022;
+  --color-raised: #161e38;
+  /* Xanh đậm, chỉ làm nền chuyển sắc giữa các phần */
+  --color-flood: #15309f;
+
+  /* Viền */
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-line-strong: rgb(255 255 255 / 0.2);
+
+  /* Chữ */
+  --color-ink: #f4f5f6;
+  --color-muted: #a7afc3;
+  --color-faint: #828ba3;
+
+  /* Tiếng gốc là xám, tiếng Anh là màu nhấn */
+  --color-source: #5a6580;
+  --color-accent: #4468f5;
+  --color-accent-ink: #9db0ff;
+  --color-accent-soft: rgb(68 104 245 / 0.16);
+
+  /* Chỉ dùng khi có lỗi */
+  --color-danger: #ff7f78;
+  --color-danger-soft: rgb(255 127 120 / 0.12);
+
+  --radius-*: initial;
+  --radius-lg: 4px;
+  --radius-full: 999px;
+
+  --shadow-*: initial;
+  --shadow-glow: 0 0 18px rgb(68 104 245 / 0.4);
+  --shadow-glow-strong: 0 0 28px rgb(68 104 245 / 0.75);
+
+  /* Dấu tiếng Việt cần dòng cao hơn chữ Latin thường */
+  --text-display: clamp(2.5rem, 6vw, 5rem);
+  --text-display--line-height: 1.14;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 500;
+  --text-title: clamp(1.875rem, 3.6vw, 3.125rem);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.03em;
+  --text-title--font-weight: 500;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.4;
+  --text-heading--letter-spacing: -0.015em;
+  --text-heading--font-weight: 500;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+  html {
+    color-scheme: dark;
+    background: var(--color-canvas);
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-white);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Khung nội dung có hai đường viền dọc chạy suốt trang */
+@utility frame {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  @media (width >= 64rem) {
+    width: calc(100% - 6rem);
+    border-inline: 1px solid var(--color-line);
+  }
+}
+
+@utility frame-pad {
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility bg-scanlines {
+  background-image: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.2) 2px 3px);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes border-beam {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes beam {
+  from {
+    stroke-dashoffset: 114;
+  }
+  to {
+    stroke-dashoffset: 14;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
