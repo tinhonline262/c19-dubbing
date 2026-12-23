@@ -18,4 +18,4 @@
 
 ## Phase 3: Kiểm chứng
 
-- [ ] T009 Mở tệp Excel bằng phần mềm bảng tính và thử bước đẩy lên nhánh `ai-log` trên repo tạm
+- [x] T009 Mở tệp Excel bằng phần mềm bảng tính và thử bước đẩy lên nhánh `ai-log` trên repo tạm
