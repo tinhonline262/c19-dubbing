@@ -33,7 +33,7 @@ export default function PricingPage() {
       <Section>
         <PlanCards />
         <p className="frame-pad border-t py-5 text-sm text-faint">
-          Hai gói thuê bao chưa mở bán. Nội dung gói là dự kiến và có thể đổi trước khi công bố giá.
+          Hai gói thuê bao chưa mở bán. Giá và nội dung gói có thể đổi trước ngày mở bán.
         </p>
       </Section>
       <Section tone="glowLeft">

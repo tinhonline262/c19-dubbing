@@ -232,9 +232,9 @@ export default function HomePage() {
       </Section>
 
       <Section tone="glowRight">
-        <SectionHeading title="Tự chạy miễn phí, hoặc thuê bao khi mở bán">
+        <SectionHeading title="Tự chạy miễn phí, hoặc thuê bao theo tháng">
           <p>
-            Mã nguồn mở, thiết kế để chạy trên máy của bạn. Bản thuê bao mở sau, giá sẽ công bố khi mở bán.
+            Mã nguồn mở, thiết kế để chạy trên máy của bạn. Không muốn dựng máy thì chờ gói thuê bao, hiện chưa mở bán.
           </p>
         </SectionHeading>
         <div className="border-t">

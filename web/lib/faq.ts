@@ -1,3 +1,9 @@
+import { formatPrice, PLANS } from "./plans.ts";
+
+const SUBSCRIPTION_PRICES = PLANS.filter((plan) => plan.monthlyPriceUsd > 0)
+  .map((plan) => `${formatPrice(plan.monthlyPriceUsd)} mỗi tháng cho gói ${plan.name}`)
+  .join(" và ");
+
 export interface FaqItem {
   id: string;
   title: string;
@@ -73,9 +79,8 @@ export const FAQ_GROUPS: readonly { title: string; items: readonly FaqItem[] }[]
       },
       {
         id: "price",
-        title: "Khi nào có giá cho gói thuê bao?",
-        content:
-          "Khi bản thu phí sẵn sàng. Mô hình chép lời đang dự kiến chỉ cho dùng phi thương mại, nên gói thu phí chỉ mở sau khi thay bằng mô hình có giấy phép phù hợp.",
+        title: "Gói thuê bao giá bao nhiêu, khi nào mua được?",
+        content: `Giá là ${SUBSCRIPTION_PRICES}, tính bằng USD. Hiện chưa mua được: mô hình chép lời đang dự kiến chỉ cho dùng phi thương mại, nên gói thu phí chỉ mở sau khi thay bằng mô hình có giấy phép phù hợp.`,
       },
       {
         id: "self-host",

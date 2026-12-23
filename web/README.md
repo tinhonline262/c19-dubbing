@@ -47,7 +47,7 @@ npm run build      # tệp tĩnh nằm ở out/
 
 Nối máy chủ thật: thay `sampleJobs`, `sampleWorkers` và `tickJobs` trong `workspace-provider.tsx` bằng REST và SSE.
 
-Đổi giá: sửa `monthlyPrice` trong `lib/plans.ts`; `null` thì trang ghi "Chưa công bố".
+Đổi giá: sửa `monthlyPriceUsd` trong `lib/plans.ts`; trang giá, hỏi đáp và dashboard cùng đổi theo.
 
 ## Thư viện
 
