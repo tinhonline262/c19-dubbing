@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -190,6 +191,41 @@ class AiLogTest(unittest.TestCase):
         summary = dict(zip(header, row))
         self.assertEqual(("Bản thử", 2, 1, 0, 1), (summary["Tên"], summary["Số task"], summary["Xong"],
                                                   summary["Bị chặn"], summary["Thất bại"]))
+
+    def test_export_separates_people_sharing_a_spec(self):
+        self.configure("github.user", "zoe")
+        self.append("T001", "blocked", "Dừng vì thiếu mô hình chép lời")
+        self.configure("github.user", "an")
+        self.append("T001", "blocked", "Dừng vì chưa tải được mô hình")
+        self.append("T001", "done")
+        self.append("T002", "done")
+        self.run_tool("export")
+
+        header, *rows = self.sheet_rows(3)
+        people = [dict(zip(header, row)) for row in rows]
+        self.assertEqual([("an", "T001, T002", 2, 0), ("zoe", "T001", 0, 1)],
+                         [(row["Người chạy"], row["Task"], row["Xong"], row["Bị chặn"]) for row in people])
+        header, row = self.sheet_rows(2)
+        self.assertEqual("an\nzoe", dict(zip(header, row))["Người chạy"])
+
+    def test_export_keeps_specs_of_one_person_together(self):
+        other = "specs/008-other"
+        shutil.copytree(self.root / SPEC, self.root / other)
+        self.append("T001")
+        self.configure("github.user", "an")
+        self.append("T002")
+        self.configure("github.user", "tester")
+        self.run_tool("append", "--spec", other, "--phase", "us1", "--task", "T001", "--action", ACTION, "--status", "done")
+        self.run_tool("export")
+
+        self.assertEqual([("an", 7), ("tester", 7), ("tester", 8)], [tuple(row[:2]) for row in self.sheet_rows(3)[1:]])
+        self.assertEqual(f"{ai_log.REPO_URL}/blob/main/{other}/spec.md", self.sheet_links(3)["C4"])
+
+    def test_export_works_without_any_log(self):
+        code, output = self.run_tool("export")
+
+        self.assertEqual(0, code, output)
+        self.assertEqual([1, 1, 1], [len(self.sheet_rows(number)) for number in (1, 2, 3)])
 
     def test_export_links_every_row_to_its_spec(self):
         self.append()

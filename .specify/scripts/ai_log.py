@@ -179,24 +179,32 @@ def check(_, root):
 def export(options, root):
     details = [["Thời điểm (giờ Việt Nam)", "Issue", "Spec", "Pha", "Task", "Việc đã làm", "Trạng thái", "Tệp đã sửa",
                 "Nguồn prompt", "Duyệt", "Người chạy"]]
-    summary = [["Issue", "Spec", "Tên", "Số task", "Xong", "Bị chặn", "Thất bại", "Đã duyệt"]]
-    all_entries, problems = [], []
+    summary = [["Issue", "Spec", "Tên", "Người chạy", "Số task", "Xong", "Bị chặn", "Thất bại", "Đã duyệt"]]
+    people = [["Người chạy", "Issue", "Spec", "Task", "Xong", "Bị chặn", "Thất bại", "Đã duyệt", "Lần ghi cuối"]]
+    all_entries, by_person, problems = [], {}, []
     for spec_dir in spec_dirs(root):
         entries, errors = read_log(spec_dir)
         problems += errors
         if entries:
             all_entries += entries
             summary.append(summarize(spec_dir, entries))
+            for entry in entries:
+                by_person.setdefault((entry["author"], entry["spec"]), []).append(entry)
     if problems:
         raise LogError("\n".join(problems))
     for entry in sorted(all_entries, key=lambda entry: datetime.fromisoformat(entry["ts"])):
         details.append([datetime.fromisoformat(entry["ts"]), entry["issue"], link_spec(entry["spec"]), entry["phase"],
                         entry["task"], entry["action"], entry["status"], "\n".join(entry["files"]), entry["prompt_ref"],
                         entry["review"], entry["author"]])
+    for (author, spec), entries in sorted(by_person.items()):
+        tasks = ", ".join(sorted({entry["task"] for entry in entries}))
+        last = max(datetime.fromisoformat(entry["ts"]) for entry in entries)
+        people.append([author, entries[0]["issue"], link_spec(spec), tasks, *count_tasks(entries), last])
     output = root / options.output
     output.parent.mkdir(parents=True, exist_ok=True)
     write_workbook(output, [("Nhật ký", details, (22, 8, 44, 12, 8, 70, 12, 44, 40, 12, 22)),
-                            ("Tổng hợp", summary, (8, 44, 70, 10, 8, 10, 10, 10))])
+                            ("Tổng hợp", summary, (8, 44, 70, 22, 10, 8, 10, 10, 10)),
+                            ("Theo người", people, (22, 8, 44, 44, 8, 10, 10, 10, 22))])
     print(f"Đã xuất {len(all_entries)} dòng vào {options.output}")
     return 0
 
@@ -206,14 +214,19 @@ def link_spec(spec):
     return Link(path, f"{REPO_URL}/blob/main/{path}")
 
 
+def count_tasks(entries):
+    """Số task xong, bị chặn, thất bại, đã duyệt, theo dòng sau cùng của mỗi task."""
+    latest = {entry["task"]: entry for entry in entries}.values()
+    return [*(sum(entry["status"] == status for entry in latest) for status in STATUSES),
+            sum(entry["review"] == "approved" for entry in latest)]
+
+
 def summarize(spec_dir, entries):
-    latest = {entry["task"]: entry for entry in entries}.values()  # dòng sau cùng của mỗi task
     spec = spec_dir / "spec.md"
     title = spec.read_text(encoding="utf-8").partition("\n")[0] if spec.is_file() else ""
-    count = [sum(entry["status"] == status for entry in latest) for status in STATUSES]
-    approved = sum(entry["review"] == "approved" for entry in latest)
-    return [entries[0]["issue"], link_spec(spec_dir.name), title.partition(": ")[2] or title, len(read_tasks(spec_dir)),
-            *count, approved]
+    authors = "\n".join(sorted({entry["author"] for entry in entries}))
+    return [entries[0]["issue"], link_spec(spec_dir.name), title.partition(": ")[2] or title, authors,
+            len(read_tasks(spec_dir)), *count_tasks(entries)]
 
 
 # Phần dưới ghi định dạng xlsx tối thiểu: một tệp zip chứa XML. Không dùng thư viện để lệnh chạy được ngay.
