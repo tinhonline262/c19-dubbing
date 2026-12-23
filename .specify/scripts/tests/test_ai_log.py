@@ -7,6 +7,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -22,6 +23,9 @@ class AiLogTest(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        self.configure("github.user", "tester")
+        self.configure("user.email", "")
         spec = self.root / SPEC
         spec.mkdir(parents=True)
         (spec / "spec.md").write_text("# Feature Specification: Bản thử\n", encoding="utf-8")
@@ -29,6 +33,9 @@ class AiLogTest(unittest.TestCase):
         (self.root / "src").mkdir()
         (self.root / "src/a.txt").write_text("a", encoding="utf-8")
         self.log = spec / "ai-log.jsonl"
+
+    def configure(self, key, value):
+        subprocess.run(["git", "-C", str(self.root), "config", key, value], check=True)
 
     def write_tasks(self, text):
         (self.root / SPEC / "tasks.md").write_text(text, encoding="utf-8")
@@ -59,6 +66,35 @@ class AiLogTest(unittest.TestCase):
                          tuple(entry[key] for key in
                                ("spec", "issue", "task", "status", "files", "model", "prompt_ref", "review")))
 
+    def test_append_records_github_account(self):
+        self.append("T001")
+        self.configure("github.user", "")
+        self.configure("user.email", "123+octo-cat@users.noreply.github.com")
+        self.append("T002")
+
+        self.assertEqual(["tester", "octo-cat"], [entry["author"] for entry in self.entries()])
+
+    def test_append_asks_gh_last_and_fails_without_account(self):
+        self.configure("github.user", "")
+        with mock.patch.object(ai_log, "ask_gh", return_value="from-gh"):
+            self.append("T001")
+        with mock.patch.object(ai_log, "ask_gh", return_value=""):
+            code, output = self.append("T002")
+
+        self.assertEqual(1, code)
+        self.assertIn("git config --global github.user", output)
+        self.assertEqual(["from-gh"], [entry["author"] for entry in self.entries()])
+
+    def test_check_rejects_author_that_is_not_an_account(self):
+        self.append()
+        self.write_tasks("- [x] T001 Một\n")
+        self.log.write_text(self.log.read_text(encoding="utf-8").replace('"tester"', '"Nguyễn Văn A"'), encoding="utf-8")
+
+        code, output = self.run_tool("check")
+
+        self.assertEqual(1, code)
+        self.assertIn("ai-log.jsonl:1", output)
+
     def test_append_rejects_bad_input_and_keeps_log_unchanged(self):
         self.append()
         before = self.log.read_bytes()
@@ -88,7 +124,6 @@ class AiLogTest(unittest.TestCase):
 
     def test_deleted_file_known_to_git_is_accepted(self):
         git = ["git", "-C", str(self.root), "-c", "user.name=t", "-c", "user.email=t@example.com"]
-        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
         subprocess.run([*git, "add", "src/a.txt"], check=True)
         subprocess.run([*git, "commit", "-q", "-m", "a"], check=True)
         (self.root / "src/a.txt").unlink()

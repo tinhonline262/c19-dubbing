@@ -26,6 +26,8 @@ MAX_ACTION = 500
 VIETNAM = timezone(timedelta(hours=7))
 
 TASK_LINE = re.compile(r"^\s*- \[([ xX])\] (T\d+)\b", re.MULTILINE)
+GITHUB_ACCOUNT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,38}")
+NOREPLY_EMAIL = re.compile(r"(?:\d+\+)?([^@+]+)@users\.noreply\.github\.com")
 VAGUE_ACTION = re.compile(r"^(cập nhật|sửa|chỉnh|thêm|làm|hoàn thành|update|fix|edit)\s+(code|mã|file|tệp|task)\b", re.IGNORECASE)
 
 
@@ -75,6 +77,8 @@ def find_problem(entry, spec, tasks):
         return f"{entry['task']} không có trong tasks.md"
     if entry["status"] not in STATUSES or entry["review"] not in REVIEWS:
         return "trạng thái lạ"
+    if not GITHUB_ACCOUNT.fullmatch(str(entry["author"])):
+        return "author không phải tên tài khoản GitHub"
     try:
         has_offset = datetime.fromisoformat(entry["ts"]).tzinfo is not None
     except (TypeError, ValueError):
@@ -88,6 +92,23 @@ def spec_dirs(root):
 
 def git(root, *arguments):
     return subprocess.run(["git", "-C", str(root), *arguments], capture_output=True, text=True, encoding="utf-8")
+
+
+def ask_gh():
+    try:
+        answer = subprocess.run(["gh", "api", "user", "--jq", ".login"], capture_output=True, text=True, encoding="utf-8")
+    except FileNotFoundError:
+        return ""
+    return answer.stdout.strip() if answer.returncode == 0 else ""
+
+
+def find_account(root):
+    """Tên tài khoản GitHub của người chạy; hỏi gh sau cùng vì phải gọi mạng."""
+    email = NOREPLY_EMAIL.fullmatch(git(root, "config", "user.email").stdout.strip())
+    account = git(root, "config", "github.user").stdout.strip() or (email.group(1) if email else ask_gh())
+    if not GITHUB_ACCOUNT.fullmatch(account):
+        raise LogError("chưa biết tài khoản GitHub của bạn; chạy: git config --global github.user <tên-tài-khoản>")
+    return account
 
 
 def normalize_file(name, root):
@@ -129,7 +150,7 @@ def append(options, root):
         "model": options.model,
         "prompt_ref": options.prompt_ref,
         "review": options.review,
-        "author": git(root, "config", "user.name").stdout.strip(),
+        "author": find_account(root),
     }
     with (spec_dir / "ai-log.jsonl").open("a", encoding="utf-8", newline="\n") as log:
         log.write(json.dumps(entry, ensure_ascii=False) + "\n")

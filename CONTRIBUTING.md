@@ -42,6 +42,9 @@ python .specify/scripts/ai_log.py check     # CI chạy đúng lệnh này
 python .specify/scripts/ai_log.py export    # xem thử Excel ở logs/, git bỏ qua thư mục này
 ```
 
+- Người chạy ghi bằng tên tài khoản GitHub, lấy từ `github.user`, rồi email noreply của GitHub trong cấu hình
+  git, rồi `gh`. Script báo chưa biết tài khoản thì chạy một lần:
+  `git config --global github.user <tên-tài-khoản>`.
 - Tự làm không dùng AI thì vẫn ghi, để trống `--model`.
 - **Người duyệt PR:** dùng **Suggest changes** trên `ai-log.jsonl` để đổi `"review": "pending"` thành
   `"approved"` hoặc `"changes_requested"`. Tác giả bấm **Commit suggestion**, rồi người duyệt mới bấm Approve;
