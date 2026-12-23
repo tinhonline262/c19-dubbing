@@ -1,0 +1,82 @@
+# Quy ước mã
+
+Nền là [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html). Chỗ nào
+tệp này nói khác thì theo tệp này. Ranh giới module và SOLID nằm ở
+[architecture.md](architecture.md).
+
+## Ngôn ngữ
+
+| Viết bằng tiếng Anh | Viết bằng tiếng Việt |
+| --- | --- |
+| Tên package, lớp, phương thức (kể cả phương thức ca thử), biến, hằng | Chú thích và Javadoc |
+| Tên tệp mã, khóa cấu hình, biến môi trường | Thông báo log, ngoại lệ và ca thử |
+| Đường dẫn REST, trường JSON, bảng và cột, `.proto`, cột CSV | Tài liệu, spec, mô tả PR, commit |
+
+Tiếng Việt không dấu trong định danh cũng là tiếng Việt: viết `healthEndpointReportsUp`,
+không viết `healthTraVeUp`. Thuật ngữ dùng đúng từ trong [design.md](design.md): `lease`,
+`segment`, `utterance`, `slot`, `drift`, `artifact`.
+
+## Đặt tên
+
+| Loại | Quy ước | Ví dụ |
+| --- | --- | --- |
+| Package | `vn.c19.<module>[.<nhóm>]`, chữ thường | `vn.c19.core.port` |
+| Lớp, record, enum | `UpperCamelCase`, danh từ | `FrameDecoder`, `LeaseReaper` |
+| Interface | Không tiền tố `I` | `ArtifactStore` |
+| Bản cài đặt | Công nghệ + tên interface | `LocalArtifactStore`, `S3ArtifactStore` |
+| Phương thức | `lowerCamelCase`, bắt đầu bằng động từ | `renewLease`, `computeSlot` |
+| Trả `boolean` | `is`, `has`, `can` | `isExpired` |
+| Hằng | `UPPER_SNAKE_CASE` | `HEADER_LENGTH` |
+| Số có đơn vị | Ghi đơn vị trong tên, hoặc dùng `Duration` | `slotMs`, `sizeBytes` |
+| Từ viết tắt | Viết như một từ | `LdtpServer`, `jobId` |
+| Lớp ca thử | `<Lớp hoặc hành vi>Test` | `FrameDecoderTest` |
+| Phương thức ca thử | Câu khẳng định hành vi, không tiền tố `test` | `rejectsFrameWithBadCrc` |
+
+| Ngoài Java | Quy ước | Ví dụ |
+| --- | --- | --- |
+| Khóa cấu hình | `kebab-case` dưới `c19.` | `c19.ldtp.hello-timeout` |
+| Biến môi trường | `UPPER_SNAKE_CASE` | `C19_STORE_TYPE` |
+| REST | Chữ thường, danh từ số nhiều, có phiên bản | `/api/v1/jobs/{id}` |
+| Trường JSON | `lowerCamelCase` | `durationMs` |
+| Bảng, cột, cột CSV | `snake_case` | `drift_ms` |
+| `.proto` | Message `UpperCamelCase`, trường `snake_case`, enum `UPPER_SNAKE_CASE` | `lease_seconds` |
+| Mã lỗi LDTP | `UPPER_SNAKE_CASE` | `BAD_CRC` |
+| Hàm shell | `snake_case`; tệp bắt đầu bằng `set -euo pipefail` | `setup_env` |
+
+## Định dạng
+
+- UTF-8, xuống dòng LF, thụt 4 dấu cách, không tab.
+- Dòng tối đa 120 ký tự.
+- `if`, `for`, `while` luôn có ngoặc nhọn; ngoặc mở nằm cùng dòng.
+- Mỗi tệp một lớp cấp cao nhất.
+- Không `import *`. `import static` đứng trước, cách một dòng, rồi `import` thường, mỗi nhóm
+  xếp theo bảng chữ cái.
+
+## Viết Java
+
+- Dữ liệu bất biến dùng `record`. Trường không đổi thì khai `final`.
+- Phụ thuộc truyền qua constructor; mã chính không tiêm vào trường.
+- Trả danh sách rỗng thay vì `null`. `Optional` chỉ dùng làm kiểu trả về.
+- Không nuốt ngoại lệ. Bắt `InterruptedException` thì ném tiếp hoặc đặt lại cờ ngắt.
+- Tài nguyên đóng được thì mở bằng `try-with-resources`.
+- Log: `coordinator` dùng SLF4J, module không có Spring dùng `System.Logger`. `System.out` và
+  `System.err` chỉ cho đầu ra của công cụ dòng lệnh. Không log khóa hay token.
+- Giới hạn và thời hạn đọc từ cấu hình. Gọi FFmpeg bằng `ProcessBuilder`, không qua shell.
+
+## Chú thích
+
+- Ghi lý do, không kể lại mã.
+- Kiểu công khai của `core` và `protocol` có Javadoc khi tên chưa nói đủ.
+- Không để mã bị chú thích bỏ. `TODO` phải kèm số issue.
+
+## Ca thử
+
+- Mỗi ca thử kiểm một hành vi; thứ tự chạy không ảnh hưởng kết quả.
+- Không `sleep` để chờ kết quả; dùng đồng hồ giả hoặc chờ có thời hạn.
+- Mỗi port có một lớp ca thử hợp đồng trừu tượng, mọi bản cài đặt đều chạy qua.
+
+## Nhánh, commit, PR
+
+- Nhánh tính năng `NNN-ten`; việc khác `feat/...`, `fix/...`, `chore/...`, `docs/...`.
+- Tiêu đề commit và PR: `loại(phạm-vi): mô tả`, ví dụ `feat(ldtp): nối lại khi đứt mạng`. Loại:
+  `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `ci`, `chore`, `revert`.

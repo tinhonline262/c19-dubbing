@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class CoreIsolationTest {
 
     @Test
-    void khongKeoThuVienBiCamVaoClasspath() {
+    void forbiddenLibrariesAreNotOnClasspath() {
         for (String type : List.of("org.springframework.core.SpringVersion", "io.netty.channel.Channel")) {
             assertThrows(ClassNotFoundException.class, () -> Class.forName(type), type);
         }

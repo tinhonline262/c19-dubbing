@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class DispatchApiIsolationTest {
 
     @Test
-    void khongKeoThuVienBiCamVaoClasspath() {
+    void forbiddenLibrariesAreNotOnClasspath() {
         for (String type : List.of("org.springframework.core.SpringVersion")) {
             assertThrows(ClassNotFoundException.class, () -> Class.forName(type), type);
         }

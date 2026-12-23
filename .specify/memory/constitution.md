@@ -98,6 +98,7 @@ Lý do: các máy không nâng cấp cùng lúc và deploy có thể quay lui.
 ## Ràng buộc bổ sung
 
 - FFmpeg MUST được gọi bằng `ProcessBuilder` với danh sách tham số, không qua shell.
+- Mã MUST theo `docs/code-convention.md`; mọi định danh MUST bằng tiếng Anh.
 - Video và mô hình AI MUST NOT được commit.
 - Thay đổi lên bản đang chạy MUST đi qua nhánh, PR và CI/CD; không sửa trực tiếp `/opt/c19/`.
 
@@ -120,4 +121,4 @@ Lý do: các máy không nâng cấp cùng lúc và deploy có thể quay lui.
   MUST ghi trong Complexity Tracking kèm phương án đơn giản hơn đã bị loại.
 - Hướng dẫn làm việc hằng ngày nằm ở `AGENTS.md` và `CONTRIBUTING.md`.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23
+**Version**: 1.2.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23

@@ -18,7 +18,7 @@ class CoordinatorHealthTest {
     private int port;
 
     @Test
-    void healthTraVeUp() throws Exception {
+    void healthEndpointReportsUp() throws Exception {
         var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/actuator/health")).build();
         try (var http = HttpClient.newHttpClient()) {
             var response = http.send(request, BodyHandlers.ofString());
