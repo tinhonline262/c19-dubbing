@@ -6,23 +6,7 @@ Phần lõi dưới đây đã biên dịch và chạy thử với tiếng Nhậ
 
 ## Lõi và các cửa
 
-*Diagram: Mọi phụ thuộc đi vào lõi; lõi không biết Spring hay mô hình AI (Chiều phụ thuộc giữa lõi, cửa vào và cửa ra)*
-
 ![Mọi phụ thuộc đi vào lõi; lõi không biết Spring hay mô hình AI](images/layers.png)
-
-Cửa vào\
-Cửa ra\
-Module core: chỉ Java thuần\
-REST, SSE, HLS · Spring Boot\
-LDTP · Netty\
-gRPC · giao việc cho worker\
-usecase · xếp job, giao việc, khớp câu\
-model · Job, DubSpec, Lang, Voice\
-port · interface cho mọi thứ bên ngoài\
-Mô hình AI · sherpa-onnx, LLM\
-Kho tệp · ổ đĩa, SeaweedFS\
-Dữ liệu, cấu hình · H2, languages.yml\
-Mũi tên là chiều phụ thuộc trong mã: bên ngoài biết lõi, lõi không biết bên ngoài.
 
 ```text
 core/            model, usecase, port. pom.xml không khai báo thư viện nào
