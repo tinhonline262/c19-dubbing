@@ -7,22 +7,28 @@ Dockerfile và Compose cho staging và production trên server.
 | `coordinator.Dockerfile` | ảnh máy điều phối, kèm FFmpeg |
 | `worker.Dockerfile` | ảnh máy xử lý |
 | `compose.prod.yml` | SeaweedFS, máy điều phối, máy xử lý |
+| `web/` | landing, demo và dashboard tĩnh sau Nginx |
 
 Compose cho 4 laptop chưa có trong thư mục này; bản nháp ở [docker.md](../docs/docker.md).
 
-## Trang chờ
+## Trang web
 
-`coming-soon/` là trang tĩnh production hiện khi sản phẩm chưa ra mắt. Nó không đi theo workflow
-`deploy`, phải cài tay trên server:
+Nginx phục vụ bản xuất tĩnh của `web/` ở `dubbing.tkerouters.tech`; chỉ `/api/` đi tới máy điều phối.
+Phần này không đi theo workflow `deploy`. Sau khi merge vào `main`, chạy trên server bằng root:
 
 ```bash
-install -D -m 0644 deploy/coming-soon/index.html /var/www/c19/coming-soon.html
-install -m 0644 deploy/coming-soon/nginx.inc /etc/nginx/c19-coming-soon.inc
-nginx -t && systemctl reload nginx
+git switch main && git pull
+deploy/web/install.sh
 ```
 
-Server production trong `c19.conf` cần dòng `include /etc/nginx/c19-coming-soon*.inc;` đặt trước
-`c19-common.inc`. Khi trang web thật ra mắt ở P4, xóa `/etc/nginx/c19-coming-soon.inc` rồi reload.
+Cần Node 22.18 trở lên. Mỗi bản nằm ở `/var/www/c19/releases/<commit>`, giữ ba bản gần nhất. Quay lui:
+
+```bash
+ln -sfn /var/www/c19/releases/<commit> /var/www/c19/web.next && mv -T /var/www/c19/web.next /var/www/c19/web
+```
+
+Server production trong `c19.conf` cần dòng `include /etc/nginx/c19-web*.inc;` đặt trước
+`c19-common.inc`. Staging không có trang web, chỉ có API.
 
 ## Luồng deploy
 
