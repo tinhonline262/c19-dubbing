@@ -5,13 +5,28 @@ Viết mã trên máy của mình; không cần tài khoản trên server.
 ```bash
 gh repo clone tinhonline262/c19-dubbing && cd c19-dubbing
 git config core.hooksPath .githooks
-git switch -c feat/ten-viec
-# ... viết mã ...
+git switch -c 035-utterance-timing origin/main   # số issue và tên thư mục spec
+# ... viết plan.md, tasks.md rồi viết mã, xem mục Spec Kit ...
 git push -u origin HEAD
 gh pr create --fill
 gh pr checks --watch
 gh pr merge --squash --auto      # tự merge khi đủ kiểm tra và lượt duyệt
 ```
+
+## Spec Kit cho mỗi issue
+
+Mỗi issue có một spec đã duyệt ở `specs/NNN-ten/spec.md`, với `NNN` là số issue. Spec nói phải đạt điều gì;
+người nhận viết cách làm.
+
+1. Đọc `spec.md`. Chỗ nào chưa rõ thì hỏi trong issue; cần đổi spec thì sửa trong PR để owner duyệt.
+2. Chỉ cho Spec Kit đúng thư mục: `export SPECIFY_FEATURE_DIRECTORY=specs/NNN-ten`.
+3. Tạo `plan.md` và `tasks.md`. Dùng omp thì gõ `/speckit.plan`, `/speckit.tasks`, `/speckit.analyze`. Không
+   dùng omp thì chạy `.specify/scripts/bash/setup-plan.sh` rồi điền, và tạo `tasks.md` theo
+   `.specify/templates/tasks-template.md`.
+4. Mở PR nháp để được góp ý, rồi mới viết mã (`/speckit.implement`).
+5. `spec.md`, `plan.md`, `tasks.md` và mã nằm trong cùng một PR; mô tả ghi `Closes #` kèm số issue.
+
+Việc mới chưa có issue: tạo issue trước, rồi viết spec bằng `/speckit.specify` với đúng số đó.
 
 ## Bảng việc
 

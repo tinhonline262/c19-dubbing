@@ -93,6 +93,6 @@ trong các điều đó thì sửa README cùng lúc. Chi tiết thiết kế th
 
 ## Nhánh, commit, PR
 
-- Nhánh tính năng `NNN-ten`; việc khác `feat/...`, `fix/...`, `chore/...`, `docs/...`.
+- Nhánh `NNN-ten`, trùng thư mục `specs/NNN-ten`; `NNN` là số issue.
 - Tiêu đề commit và PR: `loại(phạm-vi): mô tả`, ví dụ `feat(ldtp): nối lại khi đứt mạng`. Loại:
   `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `ci`, `chore`, `revert`.

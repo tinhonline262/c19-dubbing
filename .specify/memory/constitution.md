@@ -111,10 +111,13 @@ Lý do: các máy không nâng cấp cùng lúc và deploy có thể quay lui.
 
 ## Quy trình phát triển
 
-- Mỗi tính năng có một nhánh `NNN-ten` và một thư mục `specs/NNN-ten`.
+- Mỗi issue MUST có một spec ở `specs/NNN-ten/spec.md`, với `NNN` là số issue viết đủ ba chữ số. Spec
+  MUST được owner duyệt trước khi viết mã. Nhánh trùng tên thư mục spec.
+- `plan.md`, `tasks.md` và mọi sửa đổi của `spec.md` MUST được commit và push trong cùng PR với mã. PR
+  MUST ghi `Closes #` kèm số issue.
 - Trình tự: `/speckit.specify` → `/speckit.clarify` → `/speckit.plan` → `/speckit.tasks` →
   `/speckit.analyze` → `/speckit.implement`.
-- PR dưới khoảng 400 dòng, tiêu đề dạng `feat(ldtp): ...`.
+- PR dưới khoảng 400 dòng, không tính `specs/`; tiêu đề dạng `feat(ldtp): ...`.
 - `mvn verify` MUST đạt trước khi mở PR.
 - MUST NOT push thẳng vào `main`, tắt kiểm tra hay xóa ca thử để CI xanh.
 
@@ -128,4 +131,4 @@ Lý do: các máy không nâng cấp cùng lúc và deploy có thể quay lui.
   MUST ghi trong Complexity Tracking kèm phương án đơn giản hơn đã bị loại.
 - Hướng dẫn làm việc hằng ngày nằm ở `AGENTS.md` và `CONTRIBUTING.md`.
 
-**Version**: 1.3.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23
+**Version**: 1.4.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23
