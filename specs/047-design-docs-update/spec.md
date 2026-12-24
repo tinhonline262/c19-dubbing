@@ -37,6 +37,7 @@ Là người nhận issue, tôi đọc docs/ và thấy đúng những gì nhóm
 - **FR-001**: Tài liệu MUST mô tả đúng sáu quyết định đã chốt của Phase 1.
 - **FR-002**: Tài liệu MUST NOT còn cách gọi P0 đến P8 của kế hoạch cũ.
 - **FR-003**: Trang lộ trình MUST khớp với `docs/phases.md`.
+- **FR-004**: Số đo trên trang web MUST trùng với `docs/design.md`.
 
 ## Success Criteria *(mandatory)*
 
@@ -49,4 +50,4 @@ Là người nhận issue, tôi đọc docs/ và thấy đúng những gì nhóm
 
 - Ngoài phạm vi: không viết mã backend.
 - Ngoài phạm vi: không thiết kế chi tiết Phase 2 trở đi.
-- Ngoài phạm vi: không đổi hợp đồng trong `contracts/`; muốn đổi thì bình luận để owner quyết.
+- Ngoài phạm vi: không đổi hợp đồng trong `contracts/`, trừ chỗ nhận bản dịch dần mà owner đã chọn ngày 24/12/2026.

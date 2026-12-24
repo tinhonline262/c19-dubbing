@@ -1,22 +1,23 @@
 # worker
 
-Máy xử lý: tiến trình Java xin việc, chép lời tiếng Việt và đọc tiếng Anh. Không lưu trạng thái,
-nên tắt một máy không làm mất việc.
+Máy xử lý: tiến trình Java xin việc, tách và ghép video, chép lời tiếng Việt và đọc tiếng Anh. Không lưu trạng
+thái, nên tắt một máy không làm mất việc.
 
 **Trạng thái:** chỉ ghi một dòng log rồi chờ, để Compose không khởi động lại liên tục.
 
 ## Trách nhiệm (theo thiết kế)
 
 - Đăng ký khả năng và xin việc qua gRPC; gia hạn trong khi làm.
-- Tải đoạn WAV và nộp kết quả qua LDTP.
-- VAD, chép lời và đọc bằng sherpa-onnx.
+- Tải tệp của việc đang mượn và nộp kết quả qua LDTP.
+- Kiểm, tách và ghép video bằng FFmpeg; hình H.264 được chép nguyên.
+- VAD, chép lời và đọc bằng sherpa-onnx. Mô hình nạp một lần lúc khởi động, dùng lại cho mọi việc.
 
 ## Phụ thuộc và ràng buộc
 
 - Dùng `core`, `protocol`, `dispatch-api`, [`logging`](../logging/README.md). Không dùng Spring.
 - Không truy cập kho tệp và không giữ khóa S3 hay khóa LLM.
 - Mô hình AI gắn từ ngoài vào container, không nằm trong ảnh.
-- Lời trong video là dữ liệu không tin cậy.
+- Video và lời trong video là dữ liệu không tin cậy. Gọi FFmpeg bằng `ProcessBuilder`, không qua shell.
 
 ## Chạy
 

@@ -30,6 +30,7 @@ Là người làm thí nghiệm, tôi biết đúng khâu nào nhanh lên khi th
 
 - Máy điều phối khởi động lại giữa chừng: khâu đang dở tính cả lúc ngừng và được đánh dấu.
 - Job dịch lại: khâu dịch có hai dòng.
+- Đoạn đầu được đọc khi job còn đang dịch: khâu của job tính theo trạng thái nên không chồng nhau, còn việc đọc là dòng riêng.
 - Lần giao hết hạn: `endedAt` là đúng lúc hết hạn mượn, không phải lúc bị quét thấy.
 
 ## Requirements *(mandatory)*

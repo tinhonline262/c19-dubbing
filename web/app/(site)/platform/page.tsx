@@ -38,9 +38,8 @@ const FUNCTIONS = [
 ] as const;
 
 const VOICES = [
-  { name: "Piper", rtf: "0,09–0,11", score: "Chưa có", use: "Bản nhanh, xem thử" },
-  { name: "Supertonic 3", rtf: "0,26", score: "4,32", use: "Cân bằng giữa tốc độ và độ tự nhiên" },
-  { name: "Kokoro 82M", rtf: "0,92", score: "4,44", use: "Bản hoàn chỉnh" },
+  { name: "Piper", rtf: "0,14", score: "Chưa có", use: "Mặc định, xong nhanh" },
+  { name: "Kokoro 82M", rtf: "1,3", score: "4,44", use: "Nghe tự nhiên hơn, cần nhiều máy" },
 ] as const;
 
 const EXCLUSIONS = [
@@ -112,7 +111,7 @@ export default function PlatformPage() {
             </tbody>
           </Table>
           <p className="frame-pad border-t py-4 text-sm text-faint">
-            Tốc độ đo trên một luồng CPU. Điểm tự nhiên do máy chấm, lấy từ một bài đo của bên thứ ba.
+            Tốc độ đo trên một luồng CPU của máy chủ 4 vCPU, ngày 24/12/2026. Điểm tự nhiên do máy chấm, lấy từ một bài đo của bên thứ ba.
           </p>
         </div>
       </Section>

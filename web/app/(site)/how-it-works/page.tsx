@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 const STAGES = [
   { title: "Tách và chia đoạn", isParallel: false, description: "Tách tiếng ra khỏi video, cắt thành đoạn khoảng 30 giây tại chỗ im lặng." },
   { title: "Chép lời", isParallel: true, description: "Tìm từng câu nói cùng mốc đầu, mốc cuối, rồi chép ra tiếng Việt." },
-  { title: "Dịch", isParallel: false, description: "Gửi cả danh sách câu cho LLM, mỗi câu kèm số ký tự tối đa để đọc vừa chỗ trống." },
+  { title: "Dịch", isParallel: false, description: "Gửi cả bài cho LLM trong một lượt để thuật ngữ nhất quán. Đoạn nào có bản dịch trước thì được đọc trước." },
   { title: "Đọc tiếng Anh", isParallel: true, description: "Tạo giọng cho từng câu, tăng tốc tối đa 1,25 lần nếu dài hơn chỗ trống." },
   { title: "Rút gọn", isParallel: false, description: "Câu nào vẫn quá dài thì xin bản dịch ngắn hơn đúng một lần, rồi đọc lại." },
-  { title: "Ghép", isParallel: false, description: "Đặt từng câu vào đúng mốc trên dải tiếng rồi ghép với hình gốc." },
+  { title: "Ghép", isParallel: false, description: "Đặt từng câu vào đúng mốc trên dải tiếng, rồi thay vào video. Hình được giữ nguyên, không nén lại." },
 ] as const;
 
 const FRAME_FIELDS = [
@@ -60,7 +60,7 @@ export default function HowItWorksPage() {
             >
               <span className="w-fit font-display text-figure text-outline">{index + 1}</span>
               <Badge tone={stage.isParallel ? "accent" : "neutral"} className="mt-auto">
-                {stage.isParallel ? "Nhiều máy cùng lúc" : "Máy điều phối"}
+                {stage.isParallel ? "Nhiều máy cùng lúc" : "Một máy"}
               </Badge>
               <h3 className="text-heading">{stage.title}</h3>
               <p className="text-muted">{stage.description}</p>

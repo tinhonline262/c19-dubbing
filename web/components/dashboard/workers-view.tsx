@@ -59,7 +59,7 @@ export function WorkersView() {
         </Table>
       </Card>
       <p className="max-w-[62ch] text-sm text-faint">
-        <span className="font-mono">vi</span> là chép lời tiếng Việt. <span className="font-mono">en-lessac</span> là
+        <span className="font-mono">vi</span> là chép lời tiếng Việt. <span className="font-mono">en-ljspeech</span> là
         giọng Piper, <span className="font-mono">en-kokoro</span> là giọng Kokoro.
       </p>
     </>

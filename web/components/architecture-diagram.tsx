@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 const NODES = [
-  { id: "browser", column: 0, title: "Trình duyệt", detail: "tiến độ, xem kết quả" },
+  { id: "browser", column: 0, title: "Trình duyệt", detail: "tải lên, tiến độ, kết quả" },
   { id: "cli", column: 0, title: "Dòng lệnh", detail: "tải lên, tải xuống" },
-  { id: "coordinator", column: 1, title: "Máy điều phối", detail: "tách, dịch, ghép, giao việc" },
-  { id: "worker-1", column: 2, title: "laptop-2", detail: "chép lời, đọc" },
-  { id: "worker-2", column: 2, title: "laptop-3", detail: "chép lời, đọc" },
-  { id: "worker-3", column: 2, title: "laptop-4", detail: "chép lời, đọc" },
+  { id: "coordinator", column: 1, title: "Máy điều phối", detail: "giữ job, dịch, giao việc" },
+  { id: "worker-1", column: 2, title: "laptop-2", detail: "tách, chép, đọc, ghép" },
+  { id: "worker-2", column: 2, title: "laptop-3", detail: "tách, chép, đọc, ghép" },
+  { id: "worker-3", column: 2, title: "laptop-4", detail: "tách, chép, đọc, ghép" },
 ] as const;
 
 type NodeId = (typeof NODES)[number]["id"];

@@ -2,7 +2,7 @@
 
 Tạo nhiều client giả cùng tải lên để đo kênh LDTP.
 
-**Trạng thái:** chưa có lệnh nào; chạy thì báo vậy và thoát với mã 2. Bắt đầu ở P1 (PR 1.6).
+**Trạng thái:** chưa có lệnh nào; chạy thì báo vậy và thoát với mã 2. Bắt đầu ở [#28](https://github.com/tinhonline262/c19-dubbing/issues/28).
 
 ## Trách nhiệm (theo thiết kế)
 

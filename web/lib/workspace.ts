@@ -122,9 +122,9 @@ export const sampleJobs: readonly Job[] = [
 ];
 
 export const sampleWorkers: readonly WorkerInfo[] = [
-  { name: "laptop-2", isOnline: true, threads: 1, capabilities: ["vi", "en-lessac", "en-kokoro"], completedSegments: 214 },
-  { name: "laptop-3", isOnline: true, threads: 1, capabilities: ["vi", "en-lessac", "en-kokoro"], completedSegments: 198 },
-  { name: "laptop-4", isOnline: false, threads: 1, capabilities: ["vi", "en-lessac"], completedSegments: 87 },
+  { name: "laptop-2", isOnline: true, threads: 1, capabilities: ["vi", "en-ljspeech", "en-kokoro"], completedSegments: 214 },
+  { name: "laptop-3", isOnline: true, threads: 1, capabilities: ["vi", "en-ljspeech", "en-kokoro"], completedSegments: 198 },
+  { name: "laptop-4", isOnline: false, threads: 1, capabilities: ["vi", "en-ljspeech"], completedSegments: 87 },
 ];
 
 /** Bài có sẵn lời để xem bảng câu và tải phụ đề. */

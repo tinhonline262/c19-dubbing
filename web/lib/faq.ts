@@ -52,13 +52,13 @@ export const FAQ_GROUPS: readonly { title: string; items: readonly FaqItem[] }[]
         id: "duration",
         title: "Mất bao lâu để xong một video?",
         content:
-          "Theo ước tính từ số đo, video 5 phút với giọng Kokoro mất khoảng 4 phút trên một máy và dưới 2 phút trên ba máy. Chưa tính thời gian tải tệp.",
+          "Theo ước tính từ số đo, video 5 phút với giọng Kokoro mất khoảng 5,6 phút trên một máy và 2,4 phút trên ba máy; với giọng Piper là khoảng 1 phút và nửa phút. Chưa tính thời gian tải tệp.",
       },
       {
         id: "more-workers",
         title: "Thêm máy có luôn nhanh hơn không?",
         content:
-          "Không hẳn. Tách, dịch và ghép chạy trên một máy. Với giọng nhẹ như Piper, ba máy chỉ nhanh hơn một máy khoảng 1,6 lần.",
+          "Không hẳn. Tách, dịch và ghép chạy trên một máy. Với giọng nhẹ như Piper, ba máy chỉ nhanh hơn một máy khoảng 1,9 lần.",
       },
       {
         id: "worker-lost",

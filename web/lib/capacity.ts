@@ -8,17 +8,16 @@ export interface Voice {
 }
 
 export const VOICES = [
-  { id: "piper", label: "Piper", synthesisRtf: 0.1 },
-  { id: "supertonic", label: "Supertonic", synthesisRtf: 0.26 },
-  { id: "kokoro", label: "Kokoro", synthesisRtf: 0.92 },
+  { id: "piper", label: "Piper", synthesisRtf: 0.14 },
+  { id: "kokoro", label: "Kokoro", synthesisRtf: 1.3 },
 ] as const satisfies readonly Voice[];
 
-const TRANSCRIPTION_RTF = 0.03;
+const TRANSCRIPTION_RTF = 0.04;
 const SPEECH_RATIO = 0.8;
 const SEGMENT_SECONDS = 30;
 
 export interface JobEstimate {
-  /** Tách, dịch, ghép: chạy trên một máy. */
+  /** Tách, chờ bản dịch đầu tiên, viết ngắn, ghép: không chia được. */
   serialSeconds: number;
   /** Chép lời và đọc: chia được cho nhiều máy. */
   parallelSeconds: number;
@@ -26,8 +25,8 @@ export interface JobEstimate {
 }
 
 export function estimateJob(videoMinutes: number, synthesisRtf: number, workers: number): JobEstimate {
-  // Đường thẳng qua hai mốc đã tính trong thiết kế: 5 phút là 20 giây, 30 phút là 83 giây.
-  const serialSeconds = 7.4 + 2.52 * videoMinutes;
+  // Đường thẳng qua hai mốc đã tính trong thiết kế: 5 phút là 12,1 giây, 30 phút là 21,4 giây.
+  const serialSeconds = 10.24 + 0.372 * videoMinutes;
   const segments = Math.ceil((videoMinutes * 60) / SEGMENT_SECONDS);
   const rounds = Math.ceil(segments / workers);
   const parallelSeconds = rounds * SEGMENT_SECONDS * (TRANSCRIPTION_RTF + SPEECH_RATIO * synthesisRtf);

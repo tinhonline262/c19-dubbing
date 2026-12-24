@@ -1,12 +1,14 @@
 # Tiện ích Chrome và web demo
 
-Giai đoạn 1, tiện ích phát tiếng Anh đè lên video gốc trên web demo của nhóm. YouTube, Udemy và các trang khác làm sau, khi giai đoạn 1 đã ổn định.
+Tiện ích làm ở Phase 6 trong [phases.md](phases.md), từ [#174](https://github.com/tinhonline262/c19-dubbing/issues/174) tới [#179](https://github.com/tinhonline262/c19-dubbing/issues/179). Giai đoạn 1, tiện ích phát tiếng Anh đè lên video gốc trên trang xem của C19. YouTube, Udemy và các trang khác làm sau, khi giai đoạn 1 đã ổn định.
+
+> Tài liệu viết trước khi có trang xem và link chia sẻ. [#175](https://github.com/tinhonline262/c19-dubbing/issues/175) sẽ bỏ trang cài đặt và mã truy cập, và thay web demo bằng trang `/watch/` của C19. Hai chỗ khác nhau thì theo spec của issue.
 
 ## Các giai đoạn
 
 | Giai đoạn | Video | Nguồn tiếng Anh | Bắt đầu khi |
 | --- | --- | --- | --- |
-| 1 | Bài giảng trên web demo | Máy chủ lồng tiếng từ tệp gốc | Tính năng 001–003 qua cổng |
+| 1 | Bài giảng trên web demo | Máy chủ lồng tiếng từ tệp gốc | Xong cổng Phase 3 |
 | 2 | Bài giảng của nhóm đăng trên YouTube | Như giai đoạn 1, gắn thêm mã video | Giai đoạn 1 đạt tiêu chí ổn định |
 | 3 | Video khác trên YouTube, Udemy có phụ đề | Phụ đề, rồi dịch và đọc | Sau giai đoạn 2, đã kiểm điều khoản từng trang |
 
@@ -36,7 +38,7 @@ Offscreen là trang của tiện ích nên không bị CSP của trang web chi p
 - **Hai trang:** `/lectures` liệt kê bài giảng, `/watch/{lectureId}` xem một bài.
 - **Nhận diện bài:** thẻ video mang `data-c19-lecture`, nên tiện ích không phải đoán.
 - **Trang chỉ phát tiếng gốc:** phần tiếng Anh do tiện ích thêm vào.
-- **Tải tệp lên:** vẫn qua CLI bằng LDTP, vì trình duyệt không mở được TCP thô.
+- **Tải tệp lên:** qua dashboard như mọi video khác.
 
 | API | Dùng để |
 | --- | --- |
@@ -260,4 +262,4 @@ Năm dự án dưới đây đều khớp tiếng với hình ngay lúc xem. Thi
 | 4 | Trạng thái PROCESSING và NONE | 1 |
 | 5 | Đo độ lệch, thử tua và mất mạng bằng Playwright trên trang giả lập | 1 |
 
-Tổng khoảng 8 ngày công. Phần này nằm ngoài 5 chức năng chính, nên chỉ bắt đầu khi 001–003 đã qua cổng. Thiếu thời gian thì chỉ làm trạng thái READY.
+Tổng khoảng 8 ngày công. Phần này nằm ngoài 5 chức năng chính, nên chỉ bắt đầu sau khi nộp đồ án. Thiếu thời gian thì chỉ làm trạng thái READY.
