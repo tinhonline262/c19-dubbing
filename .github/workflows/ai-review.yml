@@ -54,10 +54,11 @@ jobs:
         with:
           llm_url: https://api.anthropic.com
           llm_auth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          llm_model: claude-haiku-4-5-20251001
+          llm_model: claude-haiku-5-5
           llm_use_anthropic: 'true'
           llm_auth_header: authorization
-          llm_extra_body: '{"thinking": {"type": "enabled", "budget_tokens": 4096}}'
+          # Haiku 5.5 chỉ hỗ trợ thinking kiểu adaptive.
+          llm_extra_body: '{"thinking": {"type": "adaptive"}}'
           ocr_version: 1.15.1
           language: 'Tiếng Việt'
           # incremental chỉ bỏ qua nhận xét trùng đã đăng; mỗi lượt vẫn duyệt toàn bộ diff.
