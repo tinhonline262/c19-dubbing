@@ -27,6 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Lấy rule từ nhánh đích
         id: rule
         env:
@@ -58,9 +59,11 @@ jobs:
           llm_extra_body: '{"thinking": {"type": "enabled", "budget_tokens": 4096}}'
           ocr_version: 1.15.1
           language: 'Tiếng Việt'
+          # incremental chỉ bỏ qua nhận xét trùng đã đăng; mỗi lượt vẫn duyệt toàn bộ diff.
           incremental: 'true'
           rule: ${{ steps.rule.outputs.rule }}
       - name: Chặn khi có lỗi critical hoặc high
+        # Action v1.15.1 tải lên artifact tên ocr-review-result-<run_id>-<run_attempt>.
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.run_id }}
