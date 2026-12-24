@@ -24,6 +24,9 @@ jobs:
       pull-requests: write
       actions: read
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - name: Lấy rule từ nhánh đích
         id: rule
         env:
@@ -37,12 +40,14 @@ jobs:
               -H "Accept: application/vnd.github.raw" > "$rule" 2>"$err"; then
             echo "rule=$rule" >> "$GITHUB_OUTPUT"
           elif grep -q 'HTTP 404' "$err"; then
-            rm -f "$rule"
+            printf '{}\n' > "$rule"
+            echo "rule=$rule" >> "$GITHUB_OUTPUT"
           else
             cat "$err" >&2
             echo "::error::Không lấy được rule từ nhánh đích"
             exit 1
           fi
+      # Action tự checkout nhánh đích một lần nữa trước khi duyệt.
       - uses: alibaba/open-code-review@a4057fb8d401866eeb54b7317802fcff27d78b5c # v1.15.1
         with:
           llm_url: https://api.anthropic.com
