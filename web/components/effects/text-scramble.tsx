@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ScrambledWords } from "@/components/effects/scrambled-words";
-import { useScrambleClock } from "@/components/effects/use-scramble-clock";
+import { SCRAMBLE_STEP_MS, useScrambleClock } from "@/components/effects/use-scramble-clock";
 import { scrambleWords, type ScrambledWord } from "@/lib/scramble";
 
 interface TextScrambleProps {
@@ -23,7 +23,7 @@ export function TextScramble({ text, highlight, durationMs = 900 }: TextScramble
   useScrambleClock(ref, text, (elapsedMs) => {
     const isRunning = elapsedMs < durationMs;
     setFrame(isRunning ? scrambleWords(text, (elapsedMs / durationMs) * text.length, text.length) : null);
-    return isRunning;
+    return isRunning ? SCRAMBLE_STEP_MS : null;
   });
 
   return (
