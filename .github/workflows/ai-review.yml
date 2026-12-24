@@ -1,30 +1,32 @@
 name: ai-review
-# Action chính thức alibaba/open-code-review tự duyệt PR. Mô hình là Claude qua token
-# OAuth (gói Pro) gửi theo header Authorization: Bearer. Rule (.opencodereview/rule.json)
-# và proxy LLM lấy theo SHA của nhánh đích; khi nhánh đích chưa có proxy (bootstrap) mới
-# dùng bản trong PR và chỉ khi khớp hash đã ghim bên dưới. Step cuối đọc kết quả và chặn
-# khi có lỗi critical hoặc high.
-# Mức bảo vệ thực tế: workflow chạy từ merge ref nên PR cùng repo sửa được chính tệp này
-# (bỏ cổng, đổi SHA đích). Cơ chế trong tệp chỉ chặn thay đổi vô ý; thay đổi có ý phải
-# hiện trong diff khi người duyệt xem PR. Bù trừ: job chỉ chạy PR cùng repo (fork không
-# có secret), quyền tối thiểu, token subscription hậu quả chính là hết quota, xoay vòng
-# được. Owner bật branch protection bắt buộc check này khi tin kết quả (spec 193).
-# Haiku 5.5 qua token OAuth cần block x-anthropic-billing-header của Claude Code ở đầu
-# `system`; proxy cục bộ thêm block đó mà không đổi system prompt của OCR.
+# Duyệt PR bằng action chính thức alibaba/open-code-review, kích hoạt bằng workflow_run:
+# khi workflow `ci` hoàn thành trên nhánh PR, GitHub chạy bản sao của tệp này trên nhánh
+# đích (main) — nên PR không sửa được logic duyệt chính nó và secret
+# CLAUDE_CODE_OAUTH_TOKEN chỉ nằm trong mã tin cậy của nhánh đích. Action checkout nền
+# tin cậy và chỉ tải các blob của head, không thực thi mã của PR; rule
+# (.opencodereview/rule.json) và proxy LLM cũng lấy từ nhánh đích.
+# Mô hình LLM: Claude qua token OAuth (gói Pro) gửi theo header Authorization: Bearer.
+# Haiku 5.5 cần block x-anthropic-billing-header của Claude Code ở đầu `system`; proxy
+# cục bộ thêm block đó mà không đổi system prompt của OCR.
+# Lưu giai đoạn chuyển đổi: từ khi tệp này dùng workflow_run, chính PR thêm nó không còn
+# lượt duyệt AI trên CI cho đến khi merge (workflow_run chỉ chạy khi tệp có trên nhánh
+# đích). Bù lại: hook pre-push đã duyệt local, logic duyệt đã thử trên PR #197/#198, và
+# sau merge cần mở một PR thử để xác nhận workflow_run hoạt động trước khi bật branch
+# protection bắt buộc check này.
 on:
-  pull_request:
-    types: [opened, synchronize, ready_for_review, reopened]
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
 permissions: {}
 concurrency:
-  group: ai-review-${{ github.event.pull_request.number }}
+  group: ai-review-${{ github.event.workflow_run.pull_requests[0].number }}
   cancel-in-progress: true
 
 jobs:
   ai-review:
-    # PR từ fork không có secret nên bỏ qua
-    if: >-
-      !github.event.pull_request.draft && github.event.pull_request.user.type != 'Bot' &&
-      github.event.pull_request.head.repo.full_name == github.repository
+    # Chỉ duyệt khi CI đạt; PR fork hoặc push thẳng không có PR trong payload nên bước
+    # guard bên dưới sẽ bỏ qua
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -32,59 +34,61 @@ jobs:
       pull-requests: write
       actions: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Lấy rule từ nhánh đích
-        id: rule
+      - name: Lọc PR cần duyệt
+        id: guard
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-          rule="$RUNNER_TEMP/ocr-rule.json"
-          err="$RUNNER_TEMP/gh-err.txt"
-          if gh api "repos/$GITHUB_REPOSITORY/contents/.opencodereview/rule.json?ref=$BASE_SHA" \
-              -H "Accept: application/vnd.github.raw" > "$rule" 2>"$err"; then
-            echo "rule=$rule" >> "$GITHUB_OUTPUT"
-          elif grep -q 'HTTP 404' "$err"; then
-            printf '{}\n' > "$rule"
-            echo "rule=$rule" >> "$GITHUB_OUTPUT"
-          else
-            cat "$err" >&2
-            echo "::error::Không lấy được rule từ nhánh đích"
+          if [[ -z $PR_NUMBER ]]; then
+            echo "ai-review: không có PR nào trong payload (push nhánh hoặc PR fork) — bỏ qua"
+            echo "review=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ ! $PR_NUMBER =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Số PR không hợp lệ từ payload: '$PR_NUMBER'"
             exit 1
           fi
+          if [[ ! $HEAD_SHA =~ ^[0-9a-fA-F]{7,40}$ ]]; then
+            echo "::error::head_sha không hợp lệ từ payload: '$HEAD_SHA'"
+            exit 1
+          fi
+          # gh api trả .user.type; `gh pr view --json author` không có trường này
+          info=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" \
+            --jq '{draft: .draft, userType: .user.type, state: .state, baseRef: .base.ref}')
+          if [[ $(jq -r '.draft' <<<"$info") == "true" ]]; then
+            echo "ai-review: PR #$PR_NUMBER đang là nháp — bỏ qua"
+          elif [[ $(jq -r '.userType' <<<"$info") == "Bot" ]]; then
+            echo "ai-review: PR #$PR_NUMBER do bot tạo — bỏ qua"
+          elif [[ $(jq -r '.state' <<<"$info") != "open" ]]; then
+            echo "ai-review: PR #$PR_NUMBER đã đóng — bỏ qua"
+          else
+            {
+              echo "review=true"
+              echo "base_ref=$(jq -r '.baseRef' <<<"$info")"
+              echo "head_sha=$HEAD_SHA"
+            } >> "$GITHUB_OUTPUT"
+          fi
       - name: Lấy proxy LLM từ nhánh đích
+        if: steps.guard.outputs.review == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
           proxy="$RUNNER_TEMP/ocr-llm-proxy.mjs"
           err="$RUNNER_TEMP/gh-proxy-err.txt"
-          if gh api "repos/$GITHUB_REPOSITORY/contents/.github/scripts/ocr-llm-proxy.mjs?ref=$BASE_SHA" \
+          # Không truyền ref: API trả bản ở nhánh mặc định (main) — mã tin cậy, không
+          # phải bản trong PR. Nhánh đích thiếu proxy thì chặn, không fallback.
+          if ! gh api "repos/$GITHUB_REPOSITORY/contents/.github/scripts/ocr-llm-proxy.mjs" \
               -H "Accept: application/vnd.github.raw" > "$proxy" 2>"$err"; then
-            :
-          elif grep -q 'HTTP 404' "$err"; then
-            # Bootstrap: PR đầu tiên thêm proxy, nhánh đích chưa có tệp. Hash ghim chỉ phát
-            # hiện proxy bị đổi mà quên cập nhật hash; cố ý đổi proxy thì phải sửa cả hash,
-            # nên thay đổi hiện rõ trong diff khi người duyệt xem PR.
-            src="$GITHUB_WORKSPACE/.github/scripts/ocr-llm-proxy.mjs"
-            pinned=395e74e295e618a46ad5d2e78b35e0667661ea933cd0fd0b83390b2658bc80fc
-            actual=$(sha256sum "$src" | cut -d' ' -f1)
-            if [[ "$actual" != "$pinned" ]]; then
-              echo "::error::Proxy trong PR khác bản bootstrap đã duyệt (thực tế ${actual}, mong đợi ${pinned}). Nếu cố ý đổi proxy thì cập nhật pinned trong workflow cùng PR."
-              exit 1
-            fi
-            cp "$src" "$proxy"
-          else
             cat "$err" >&2
             echo "::error::Không lấy được proxy LLM từ nhánh đích"
             exit 1
           fi
       - name: Khởi động proxy LLM
+        if: steps.guard.outputs.review == 'true'
         run: |
           set -euo pipefail
           nohup node "$RUNNER_TEMP/ocr-llm-proxy.mjs" \
@@ -99,15 +103,10 @@ jobs:
           cat "$RUNNER_TEMP/ocr-proxy.log" >&2
           echo "::error::Proxy LLM không khởi động được"
           exit 1
-      # Action checkout lại merge ref, nên rule.json của PR có trên đĩa. Tệp truyền qua `rule`
-      # được ưu tiên: exclude và rule của nhánh đích thắng bản trong PR.
-      # Rủi ro tồn dư (OCR round 3 trên PR #194): PR cùng repo có thể sửa chính workflow
-      # này để in CLAUDE_CODE_OAUTH_TOKEN ra ngoài. Các lớp bù trừ (chỉ PR cùng repo, quyền
-      # tối thiểu, token subscription xoay vòng được) hạn chế hậu quả chứ không chặn được
-      # lộ token. Owner chấp nhận bằng văn bản và phê duyệt khi merge PR này (CODEOWNERS
-      # /.github/ bắt chủ sở hữu duyệt). Cứng hóa sau: chuyển lượt duyệt sang workflow_run
-      # trên nhánh đích (action OCR hỗ trợ) để logic duyệt không do PR sửa.
+      # Action tự checkout nền tin cậy của nhánh đích; rule.json trên đĩa vì vậy là bản
+      # của nhánh đích, PR không tự nới luật duyệt chính nó được.
       - uses: alibaba/open-code-review@a4057fb8d401866eeb54b7317802fcff27d78b5c # v1.15.1
+        if: steps.guard.outputs.review == 'true'
         with:
           llm_url: http://127.0.0.1:8787
           llm_auth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -120,8 +119,11 @@ jobs:
           language: 'Tiếng Việt'
           # incremental chỉ bỏ qua nhận xét trùng đã đăng; mỗi lượt vẫn duyệt toàn bộ diff.
           incremental: 'true'
-          rule: ${{ steps.rule.outputs.rule }}
+          pr_number: ${{ github.event.workflow_run.pull_requests[0].number }}
+          base_ref: ${{ steps.guard.outputs.base_ref }}
+          head_sha: ${{ steps.guard.outputs.head_sha }}
       - name: Chặn khi có lỗi critical hoặc high
+        if: steps.guard.outputs.review == 'true'
         # Action v1.15.1 tải lên artifact tên ocr-review-result-<run_id>-<run_attempt>.
         env:
           GH_TOKEN: ${{ github.token }}
