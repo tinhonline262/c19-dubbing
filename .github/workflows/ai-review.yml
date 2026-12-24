@@ -6,10 +6,7 @@ name: ai-review
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
-permissions:
-  contents: read
-  pull-requests: write
-  actions: read
+permissions: {}
 concurrency:
   group: ai-review-${{ github.event.pull_request.number }}
   cancel-in-progress: true
@@ -22,6 +19,10 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: write
+      actions: read
     steps:
       - name: Lấy rule từ nhánh đích
         id: rule
@@ -31,11 +32,16 @@ jobs:
         run: |
           set -euo pipefail
           rule="$RUNNER_TEMP/ocr-rule.json"
+          err="$RUNNER_TEMP/gh-err.txt"
           if gh api "repos/$GITHUB_REPOSITORY/contents/.opencodereview/rule.json?ref=$BASE_SHA" \
-              -H "Accept: application/vnd.github.raw" > "$rule" 2>/dev/null; then
+              -H "Accept: application/vnd.github.raw" > "$rule" 2>"$err"; then
             echo "rule=$rule" >> "$GITHUB_OUTPUT"
-          else
+          elif grep -q 'HTTP 404' "$err"; then
             rm -f "$rule"
+          else
+            cat "$err" >&2
+            echo "::error::Không lấy được rule từ nhánh đích"
+            exit 1
           fi
       - uses: alibaba/open-code-review@a4057fb8d401866eeb54b7317802fcff27d78b5c # v1.15.1
         with:
@@ -51,13 +57,21 @@ jobs:
       - name: Chặn khi có lỗi critical hoặc high
         env:
           GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
           set -euo pipefail
-          if ! gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" \
-              -n "ocr-review-result-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" -D /tmp/ocr; then
+          if ! gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" \
+              -n "ocr-review-result-$RUN_ID-$RUN_ATTEMPT" -D /tmp/ocr; then
             echo "::error::Không tải được kết quả OCR"
             exit 1
           fi
-          jq -e '[.comments[]? | select(.severity == "critical" or .severity == "high")] | length == 0' \
-            /tmp/ocr/ocr-result.json >/dev/null \
+          result=/tmp/ocr/ocr-result.json
+          if [[ ! -f $result ]]; then
+            echo "::error::Artifact OCR không có ocr-result.json"
+            exit 1
+          fi
+          jq -e '(.comments | type == "array") and
+            ([.comments[] | select(.severity == "critical" or .severity == "high")] | length == 0)' \
+            "$result" >/dev/null \
             || { echo "::error::Có lỗi critical hoặc high, xem nhận xét trong PR"; exit 1; }
