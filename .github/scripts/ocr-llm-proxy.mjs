@@ -31,9 +31,13 @@ const server = http.createServer((req, res) => {
   req.on('data', (chunk) => {
     size += chunk.length;
     if (size > MAX_BODY) {
-      res.writeHead(413, { 'content-type': 'application/json' });
+      res.writeHead(413, { 'content-type': 'application/json', connection: 'close' });
       res.end(JSON.stringify({ type: 'error', error: { type: 'invalid_request_error', message: 'proxy: body quá lớn' } }));
-      req.destroy();
+      // Ngừng đọc body; chỉ hủy socket sau khi 413 đã ghi xong
+      req.removeAllListeners('data');
+      req.on('end', () => {});
+      req.resume();
+      res.on('finish', () => req.destroy());
       return;
     }
     chunks.push(chunk);
@@ -43,7 +47,9 @@ const server = http.createServer((req, res) => {
     const headers = { ...req.headers, host: 'api.anthropic.com' };
     for (const h of HOP) delete headers[h];
     delete headers['content-length']; // đặt lại sau khi sửa body
-    let bodyChanged = false;
+    // Không chuyển tiếp accept-encoding: body request đã được parse/serialize lại
+    // thành JSON thuần, còn response thì pipe nguyên trạng nên phải giữ nén.
+    delete headers['accept-encoding'];
     if (req.method === 'POST' && body.length > 0) {
       try {
         const json = JSON.parse(body.toString('utf8'));
@@ -60,7 +66,6 @@ const server = http.createServer((req, res) => {
             json.system = [billing];
           }
           body = Buffer.from(JSON.stringify(json));
-          bodyChanged = true;
         }
       } catch {
         // Không phải JSON thì chuyển tiếp nguyên vẹn.
@@ -84,7 +89,6 @@ const server = http.createServer((req, res) => {
       }
       const outHeaders = { ...upstreamRes.headers };
       for (const h of HOP) delete outHeaders[h];
-      if (bodyChanged) delete outHeaders['content-encoding']; // body đã giải nén khi parse JSON
       res.writeHead(upstreamRes.statusCode ?? 502, outHeaders);
       upstreamRes.pipe(res);
     });
