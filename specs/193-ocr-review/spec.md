@@ -52,7 +52,7 @@ Là người duyệt, tôi thấy lỗi critical và high ngay tại dòng gây 
 ### Functional Requirements
 
 - **FR-001**: Hệ thống MUST xác thực bằng tài khoản subscription và MUST NOT dùng API key.
-- **FR-002**: Workflow MUST NOT dùng `pull_request_target` và MUST chỉ có quyền đọc mã, ghi nhận xét PR.
+- **FR-002**: Workflow MUST NOT dùng `pull_request_target` và MUST chỉ có quyền đọc mã, đọc artifact kết quả, ghi nhận xét PR.
 - **FR-003**: Rule MUST khớp theo đường dẫn và nằm trong repo.
 - **FR-004**: Lượt duyệt MUST NOT sửa mã.
 
