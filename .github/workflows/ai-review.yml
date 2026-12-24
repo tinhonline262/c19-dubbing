@@ -1,8 +1,9 @@
 name: ai-review
 # Action chính thức alibaba/open-code-review tự duyệt PR. Mô hình là Claude qua token
 # OAuth (gói Pro) gửi theo header Authorization: Bearer. Rule (.opencodereview/rule.json)
-# lấy từ nhánh đích nên PR không tự nới luật duyệt chính nó. Step cuối đọc kết quả và
-# chặn khi có lỗi critical hoặc high.
+# và proxy LLM lấy từ nhánh đích nên PR không tự nới luật duyệt chính nó; khi nhánh đích
+# chưa có proxy (bootstrap) chỉ chạy bản trong PR khớp hash đã ghim bên dưới. Step cuối
+# đọc kết quả và chặn khi có lỗi critical hoặc high.
 # Haiku 5.5 qua token OAuth cần block x-anthropic-billing-header của Claude Code ở đầu
 # `system`; proxy cục bộ thêm block đó mà không đổi system prompt của OCR.
 on:
@@ -62,8 +63,17 @@ jobs:
               -H "Accept: application/vnd.github.raw" > "$proxy" 2>"$err"; then
             :
           elif grep -q 'HTTP 404' "$err"; then
-            # PR đầu tiên thêm proxy: nhánh đích chưa có tệp, dùng bản trong PR.
-            cp "$GITHUB_WORKSPACE/.github/scripts/ocr-llm-proxy.mjs" "$proxy"
+            # Bootstrap: PR đầu tiên thêm proxy, nhánh đích chưa có tệp. Proxy chạy cùng job
+            # có token nên chỉ dùng bản trong PR khi khớp hash đã duyệt; PR đổi proxy mà
+            # không cập nhật hash thì bước này chặn, thay đổi nằm trong diff để người duyệt thấy.
+            src="$GITHUB_WORKSPACE/.github/scripts/ocr-llm-proxy.mjs"
+            pinned=e1602238e9f89b34da554ad791847238b9a663e82c7eb4382fef243a50c83acc
+            actual=$(sha256sum "$src" | cut -d' ' -f1)
+            if [[ "$actual" != "$pinned" ]]; then
+              echo "::error::Proxy trong PR khác bản bootstrap đã duyệt (thực tế ${actual}, mong đợi ${pinned}). Nếu cố ý đổi proxy thì cập nhật pinned trong workflow cùng PR."
+              exit 1
+            fi
+            cp "$src" "$proxy"
           else
             cat "$err" >&2
             echo "::error::Không lấy được proxy LLM từ nhánh đích"
