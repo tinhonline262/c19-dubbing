@@ -52,17 +52,16 @@ export function UploadDialog() {
   return (
     <Dialog
       title="Tải video lên"
-      description="Trình duyệt không mở được kết nối TCP, nên tệp đi qua công cụ dòng lệnh."
+      description="Phần tải lên chưa chạy trong bản mẫu này."
       trigger={<Button>Tải video lên</Button>}
     >
       <ol className="grid gap-3 text-sm text-muted">
-        <li>1. Cài công cụ dòng lệnh c19 trên máy có video.</li>
-        <li>2. Đăng nhập bằng tài khoản này rồi chọn tệp. Đứt mạng thì công cụ tự gửi tiếp.</li>
+        <li>1. Chọn tệp video ngay trên trang này.</li>
+        <li>2. Video được gửi từng phần. Đứt mạng thì gửi tiếp từ chỗ dừng.</li>
         <li>3. Video hiện ở trang này ngay khi tải xong.</li>
       </ol>
       <p className="border-t pt-4 text-sm text-faint">
-        Tối đa {LIMITS.fileMb} MB và {LIMITS.videoMinutes} phút mỗi video. Phần tải lên chưa chạy, có ở giai đoạn 1 trên
-        lộ trình.
+        Tối đa {LIMITS.fileMb} MB và {LIMITS.videoMinutes} phút mỗi video. Có ở giai đoạn 1 trên lộ trình.
       </p>
     </Dialog>
   );

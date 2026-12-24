@@ -39,7 +39,7 @@ export default function SecurityPage() {
 
       <Section>
         <SectionHeading eyebrow="Prompt injection" title="Bốn ca tấn công phải chặn được" highlight="phải chặn được">
-          <p>Bốn ca này là điều kiện để mở bản chính thức, nằm ở giai đoạn 1 của lộ trình.</p>
+          <p>Chặn được cả bốn ca là điều kiện để qua giai đoạn 1 của lộ trình.</p>
         </SectionHeading>
         <div data-reveal className="border-t">
           <Table aria-label="Ca thử tấn công qua lời nói" className="text-base">

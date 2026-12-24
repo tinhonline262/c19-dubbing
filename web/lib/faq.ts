@@ -52,7 +52,7 @@ export const FAQ_GROUPS: readonly { title: string; items: readonly FaqItem[] }[]
         id: "duration",
         title: "Mất bao lâu để xong một video?",
         content:
-          "Theo ước tính từ số đo, video 5 phút với giọng Kokoro mất khoảng 5,5 phút trên một máy và 2,5 phút trên ba máy; với giọng Piper là khoảng 1 phút và nửa phút. Chưa tính thời gian tải tệp.",
+          "Theo ước tính từ số đo, video 5 phút với giọng Kokoro mất khoảng 5,5 phút trên một máy và 2,4 phút trên ba máy; với giọng Piper là khoảng 1 phút và nửa phút. Chưa tính thời gian tải tệp.",
       },
       {
         id: "more-workers",

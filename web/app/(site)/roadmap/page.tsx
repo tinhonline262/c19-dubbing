@@ -10,9 +10,9 @@ export const metadata: Metadata = {
   description: "Các giai đoạn của C19, thời gian dự kiến và điều kiện để sang giai đoạn sau.",
 };
 
-// Theo docs/phases.md; đổi ở đó thì sửa ở đây.
+// Theo docs/phases.md; đổi ở đó thì sửa ở đây. Mốc của đồ án cố ý không đưa lên trang này.
 const PHASES = [
-  { id: "1", title: "End-to-End Dubbing MVP", dates: "Dự kiến 19/1/2027", isCurrent: true, result: "Đăng nhập, tải video trên web, nhận bản tiếng Anh", gate: "9 trên 10 video 5 phút tự xong, không ai phải can thiệp" },
+  { id: "1", title: "End-to-End Dubbing MVP", dates: "Dự kiến 19/1/2027", isCurrent: true, result: "Đăng nhập, tải video trên web, nhận bản tiếng Anh", gate: "9 trên 10 video 5 phút tự xong; chặn được bốn ca tấn công qua lời nói" },
   { id: "2", title: "Nhiều máy, khớp hình", dates: "Dự kiến 27/1/2027", isCurrent: false, result: "Nhanh hơn nhờ nhiều máy, lời khớp hình hơn, đứt mạng không phải gửi lại từ đầu", gate: "95% số câu lệch không quá 800 ms; tắt một máy thì việc được giao lại trong 40 giây" },
   { id: "1B", title: "Quản trị, credit, mua thử", dates: "Dự kiến 2/2/2027", isCurrent: false, result: "Xem và dùng credit, mua thử bằng tiền giả", gate: "Sổ credit khớp với mọi video, lần chỉnh và đơn mua thử" },
   { id: "3", title: "Sửa lời và chia sẻ", dates: "Dự kiến 8/3/2027", isCurrent: false, result: "Sửa từng câu, xem khi đang xử lý, gửi link cho người khác", gate: "Sửa một câu có bản mới trong 1 phút; thu hồi link thì mất quyền xem ngay" },
