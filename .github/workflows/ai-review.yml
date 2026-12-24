@@ -48,7 +48,8 @@ jobs:
             echo "::error::Không lấy được rule từ nhánh đích"
             exit 1
           fi
-      # Action tự checkout nhánh đích một lần nữa trước khi duyệt.
+      # Action checkout lại merge ref, nên rule.json của PR có trên đĩa. Tệp truyền qua `rule`
+      # được ưu tiên: exclude và rule của nhánh đích thắng bản trong PR.
       - uses: alibaba/open-code-review@a4057fb8d401866eeb54b7317802fcff27d78b5c # v1.15.1
         with:
           llm_url: https://api.anthropic.com
@@ -80,7 +81,13 @@ jobs:
             echo "::error::Artifact OCR không có ocr-result.json"
             exit 1
           fi
-          jq -e '(.comments | type == "array") and
-            ([.comments[] | select(.severity == "critical" or .severity == "high")] | length == 0)' \
-            "$result" >/dev/null \
-            || { echo "::error::Có lỗi critical hoặc high, xem nhận xét trong PR"; exit 1; }
+          if ! blocking=$(jq -er 'if (.comments | type) == "array"
+              then [.comments[] | select(.severity == "critical" or .severity == "high")] | length
+              else error("thiếu mảng comments") end' "$result"); then
+            echo "::error::Kết quả OCR không hợp lệ"
+            exit 1
+          fi
+          if [[ $blocking != 0 ]]; then
+            echo "::error::Có $blocking lỗi critical hoặc high, xem nhận xét trong PR"
+            exit 1
+          fi

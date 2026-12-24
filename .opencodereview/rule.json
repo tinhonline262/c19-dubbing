@@ -27,7 +27,7 @@
     },
     {
       "path": "{.github,.githooks,deploy}/**",
-      "rule": "Action bên thứ ba ghim theo SHA. Không dùng `pull_request_target`, không nối `${{ github.event.* }}` do người ngoài nhập thẳng vào `run`, quyền của job ở mức thấp nhất. Cổng Docker phải gắn `127.0.0.1`. Không để khóa trong ảnh, trong log hay trong tham số lệnh. Script shell bắt đầu bằng `set -euo pipefail`. Action `alibaba/open-code-review` v1.15.1 tự checkout nhánh đích và tải artifact tên `ocr-review-result-<run_id>-<run_attempt>`; `incremental` chỉ bỏ qua nhận xét trùng chứ vẫn duyệt toàn bộ diff.",
+      "rule": "Action bên thứ ba ghim theo SHA. Không dùng `pull_request_target`, không nối `${{ github.event.* }}` do người ngoài nhập thẳng vào `run`, quyền của job ở mức thấp nhất. Cổng Docker phải gắn `127.0.0.1`. Không để khóa trong ảnh, trong log hay trong tham số lệnh. Script shell bắt đầu bằng `set -euo pipefail`. Action `alibaba/open-code-review` v1.15.1 tự checkout merge ref của PR và tải lên artifact tên `ocr-review-result-<run_id>-<run_attempt>`; `incremental` chỉ bỏ qua nhận xét trùng chứ vẫn duyệt toàn bộ diff.",
       "merge_system_rule": true
     }
   ]
