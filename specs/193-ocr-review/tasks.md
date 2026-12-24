@@ -15,3 +15,4 @@
 - [x] T003 [US2] Thay `.github/workflows/ai-review.yml`, bỏ `.github/prompts/pr-review.md`
 - [x] T004 [US2] Mở PR thử: nháp bị bỏ qua, nhận xét đúng dòng, job fail khi có lỗi critical
 - [x] T005 [US2] Chuyển workflow sang action chính thức `alibaba/open-code-review` với token OAuth Claude; rule lấy từ nhánh đích; thử lại trên PR có lỗi cố ý
+- [x] T006 [US2] Sửa các lỗi high OCR nhận xét trên PR 194: hook cảnh báo khi thiếu gitleaks và quét khóa trước khi xét diff rỗng; workflow ghim SHA-256 proxy đã duyệt khi bootstrap
