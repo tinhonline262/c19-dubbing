@@ -64,6 +64,26 @@ cd web && npm ci && npm test && npm run typecheck && npm run build    # Node 22.
 5. Thêm thư viện: ghi lý do trong `plan.md`; với `web/` thì ghi trong `web/README.md`.
 6. PR dưới khoảng 400 dòng, không tính `specs/`; tiêu đề `loại(phạm-vi): mô tả`, ví dụ `feat(ldtp): ...`.
 
+## Review rules
+
+Kiến trúc, để không gợi ý thứ repo cố tình không dùng:
+
+1. `core` là Java 21 thuần, không thư viện ngoài; thứ bên ngoài đi qua `core/port`.
+2. Spring Boot chỉ ở `coordinator`; `worker`, `protocol`, `dispatch-api` không dùng Spring. Không microservice, không message broker.
+3. Tệp đi qua LDTP/1 tự viết trên TCP, lệnh đi qua gRPC. Không đề xuất thay bằng HTTP upload hay WebSocket.
+4. Dữ liệu dùng H2 hoặc PostgreSQL với `JdbcClient` và Flyway, không dùng JPA/Hibernate; tệp đi qua `ArtifactStore`.
+5. `web` là Next.js xuất tĩnh với Tailwind, Base UI và GSAP, không có API route. Không dùng ESLint, Biome hay thư viện state.
+
+Rule theo đường dẫn nằm ở `.opencodereview/rule.json`; xem tệp nào khớp rule nào bằng `ocr rules check <tệp>`.
+
+Hook `.githooks/pre-push` (bật bằng `git config core.hooksPath .githooks`) chạy gitleaks nếu có, `tsc --noEmit`, rồi
+Claude duyệt bằng skill `open-code-review-delegate`. Hook chặn push khi có lỗi critical hoặc high.
+
+- Cần cho lượt duyệt: git 2.41 trở lên, `jq`, `npm install -g @alibaba-group/open-code-review`, và `claude` đã đăng nhập
+  bằng subscription. Thiếu thì hook báo rồi bỏ qua lượt duyệt.
+- So với nhánh khác: `OCR_BASE=origin/ten-nhanh git push`.
+- Bỏ qua hook: `git push --no-verify`. CI vẫn duyệt lại trong PR.
+
 ## Nhật ký AI
 
 Mọi việc làm trong một spec phải để lại dấu vết ở `specs/<spec>/ai-log.jsonl`. Thiếu log thì task chưa

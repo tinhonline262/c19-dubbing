@@ -1,0 +1,16 @@
+# Tasks: Duyệt mã bằng OpenCodeReview và Claude subscription
+
+**Input**: [spec.md](./spec.md), [plan.md](./plan.md)
+
+## Phase 1: Chuẩn bị
+
+- [x] T001 Đưa skill vào `.claude/skills/open-code-review-delegate/`, viết `.opencodereview/rule.json` và mục Review rules trong `AGENTS.md`
+
+## Phase 2: User Story 1 (P1)
+
+- [x] T002 [US1] Viết `.githooks/pre-push` và thử các ca chặn, cho qua, thiếu công cụ
+
+## Phase 3: User Story 2 (P1)
+
+- [x] T003 [US2] Thay `.github/workflows/ai-review.yml`, bỏ `.github/prompts/pr-review.md`
+- [ ] T004 [US2] Mở PR thử: nháp bị bỏ qua, nhận xét đúng dòng, job fail khi có lỗi critical
