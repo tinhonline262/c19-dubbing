@@ -1,7 +1,6 @@
 {
   "exclude": [
     "specs/**",
-    ".specify/**",
     ".claude/skills/**",
     "**/package-lock.json"
   ],
