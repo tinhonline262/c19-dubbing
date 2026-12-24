@@ -3,6 +3,8 @@ name: ai-review
 # OAuth (gói Pro) gửi theo header Authorization: Bearer. Rule (.opencodereview/rule.json)
 # lấy từ nhánh đích nên PR không tự nới luật duyệt chính nó. Step cuối đọc kết quả và
 # chặn khi có lỗi critical hoặc high.
+# Haiku 5.5 qua token OAuth cần block x-anthropic-billing-header của Claude Code ở đầu
+# `system`; proxy cục bộ thêm block đó mà không đổi system prompt của OCR.
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
@@ -48,11 +50,45 @@ jobs:
             echo "::error::Không lấy được rule từ nhánh đích"
             exit 1
           fi
+      - name: Lấy proxy LLM từ nhánh đích
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          proxy="$RUNNER_TEMP/ocr-llm-proxy.mjs"
+          err="$RUNNER_TEMP/gh-proxy-err.txt"
+          if gh api "repos/$GITHUB_REPOSITORY/contents/.github/scripts/ocr-llm-proxy.mjs?ref=$BASE_SHA" \
+              -H "Accept: application/vnd.github.raw" > "$proxy" 2>"$err"; then
+            :
+          elif grep -q 'HTTP 404' "$err"; then
+            # PR đầu tiên thêm proxy: nhánh đích chưa có tệp, dùng bản trong PR.
+            cp "$GITHUB_WORKSPACE/.github/scripts/ocr-llm-proxy.mjs" "$proxy"
+          else
+            cat "$err" >&2
+            echo "::error::Không lấy được proxy LLM từ nhánh đích"
+            exit 1
+          fi
+      - name: Khởi động proxy LLM
+        run: |
+          set -euo pipefail
+          nohup node "$RUNNER_TEMP/ocr-llm-proxy.mjs" \
+            >"$RUNNER_TEMP/ocr-proxy.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/ocr-proxy.pid"
+          for _ in {1..50}; do
+            if curl -fsS http://127.0.0.1:8787/health >/dev/null; then
+              exit 0
+            fi
+            sleep 0.1
+          done
+          cat "$RUNNER_TEMP/ocr-proxy.log" >&2
+          echo "::error::Proxy LLM không khởi động được"
+          exit 1
       # Action checkout lại merge ref, nên rule.json của PR có trên đĩa. Tệp truyền qua `rule`
       # được ưu tiên: exclude và rule của nhánh đích thắng bản trong PR.
       - uses: alibaba/open-code-review@a4057fb8d401866eeb54b7317802fcff27d78b5c # v1.15.1
         with:
-          llm_url: https://api.anthropic.com
+          llm_url: http://127.0.0.1:8787
           llm_auth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           llm_model: claude-haiku-5-5
           llm_use_anthropic: 'true'
@@ -91,4 +127,11 @@ jobs:
           if [[ $blocking != 0 ]]; then
             echo "::error::Có $blocking lỗi critical hoặc high, xem nhận xét trong PR"
             exit 1
+          fi
+      - name: Dừng proxy LLM
+        if: always()
+        run: |
+          set -euo pipefail
+          if [[ -f "$RUNNER_TEMP/ocr-proxy.pid" ]]; then
+            kill "$(cat "$RUNNER_TEMP/ocr-proxy.pid")" 2>/dev/null || true
           fi

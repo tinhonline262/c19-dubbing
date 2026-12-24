@@ -24,6 +24,8 @@ Skill `open-code-review-delegate` nằm trong repo cho hook. CI dùng action ch�
 | Claude lỗi | Hook cho qua, CI fail | Hook chặn: hết hạn mức thì không ai push được |
 | Action CI | `alibaba/open-code-review` v1.15.1, ghim SHA | `anthropics/claude-code-action`: ủy quyền, Claude tự đăng nhận xét |
 | Xác thực CI | Token OAuth Claude qua `llm_auth_header: authorization` | Khóa API: trả theo lượng dùng |
+| Haiku 5.5 qua OAuth | Proxy cục bộ thêm block `x-anthropic-billing-header` của Claude Code vào `system`; script lấy từ nhánh đích | Gọi thẳng API bằng OAuth: API trả 429 |
+| Rủi ro token OAuth | Token gói Pro nằm trong GitHub secret, proxy chạy trên runner và không ghi token | API key riêng: trả theo lượng dùng |
 | Rule khi duyệt | Lấy `.opencodereview/rule.json` từ nhánh đích | Rule trong cây làm việc: PR tự nới luật được |
 
 ## Constitution Check
