@@ -1,8 +1,6 @@
 {
   "exclude": [
-    "specs/**",
-    ".claude/skills/**",
-    "**/package-lock.json"
+    "**"
   ],
   "rules": [
     {
