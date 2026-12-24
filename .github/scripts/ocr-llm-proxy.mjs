@@ -80,6 +80,8 @@ const server = http.createServer((req, res) => {
       method: req.method,
       headers,
       agent,
+      // Socket im lặng quá 120s coi như treo; hủy sớm thay vì giữ tới timeout job
+      timeout: 120_000,
     }, (upstreamRes) => {
       console.log(`${req.method} ${req.url} -> ${upstreamRes.statusCode}`);
       upstreamRes.on('error', () => res.destroy());
@@ -92,8 +94,9 @@ const server = http.createServer((req, res) => {
       res.writeHead(upstreamRes.statusCode ?? 502, outHeaders);
       upstreamRes.pipe(res);
     });
+    upstream.on('timeout', () => upstream.destroy(new Error('upstream timeout')));
     upstream.on('error', (err) => {
-      if (!res.headersSent) {
+      if (!res.headersSent && !res.destroyed) {
         res.writeHead(502, { 'content-type': 'application/json' });
         res.end(JSON.stringify({ type: 'error', error: { type: 'api_error', message: 'proxy: ' + err.message } }));
       } else {

@@ -102,8 +102,11 @@ jobs:
           nohup node "$RUNNER_TEMP/ocr-llm-proxy.mjs" \
             >"$RUNNER_TEMP/ocr-proxy.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/ocr-proxy.pid"
+          pid=$(cat "$RUNNER_TEMP/ocr-proxy.pid")
           for _ in {1..50}; do
-            if curl -fsS "http://127.0.0.1:${OCR_PROXY_PORT}/health" >/dev/null; then
+            # Cổng có thể bị tiến trình khác chiếm: phải đúng PID của proxy mới tính
+            if curl -fsS "http://127.0.0.1:${OCR_PROXY_PORT}/health" >/dev/null \
+                && kill -0 "$pid" 2>/dev/null; then
               exit 0
             fi
             sleep 0.1
@@ -144,8 +147,9 @@ jobs:
             echo "::error::Không tải được kết quả OCR"
             exit 1
           fi
-          result=/tmp/ocr/ocr-result.json
-          if [[ ! -f "$result" ]]; then
+          # Artifact có thể đặt file trong thư mục con; tìm thay vì giả định đường dẫn phẳng
+          result=$(find /tmp/ocr -name 'ocr-result.json' -type f | head -1)
+          if [[ -z "$result" || ! -f "$result" ]]; then
             echo "::error::Artifact OCR không có ocr-result.json"
             exit 1
           fi
