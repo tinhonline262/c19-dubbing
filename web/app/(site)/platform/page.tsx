@@ -111,7 +111,7 @@ export default function PlatformPage() {
             </tbody>
           </Table>
           <p className="frame-pad border-t py-4 text-sm text-faint">
-            Tốc độ đo trên một luồng CPU. Điểm tự nhiên do máy chấm, lấy từ một bài đo của bên thứ ba.
+            Tốc độ đo trên một luồng CPU của máy chủ 4 vCPU, ngày 24/12/2026. Điểm tự nhiên do máy chấm, lấy từ một bài đo của bên thứ ba.
           </p>
         </div>
       </Section>
