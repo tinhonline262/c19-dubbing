@@ -17,3 +17,4 @@
 - [x] T005 [US2] Chuyển workflow sang action chính thức `alibaba/open-code-review` với token OAuth Claude; rule lấy từ nhánh đích; thử lại trên PR có lỗi cố ý
 - [x] T006 [US2] Sửa các lỗi high OCR nhận xét trên PR 194: hook cảnh báo khi thiếu gitleaks và quét khóa trước khi xét diff rỗng; workflow ghim SHA-256 proxy đã duyệt khi bootstrap
 - [x] T007 [US2] Xử lý 2 lỗi high round 2 của OCR trên PR 194: ghi quyết định giữ billing header, rủi ro đã chấp nhận và dự phòng đã kiểm vào proxy và mô tả PR; chỉnh comment workflow nói đúng mức bảo vệ thực tế kèm các lớp bù trừ
+- [x] T008 [US2] Xử lý lỗi high round 3 của OCR trên PR 194: ghi rủi ro tồn dư lộ token, lớp bù trừ và phê duyệt của owner khi merge ngay tại bước dùng secret; thêm điều kiện kích hoạt dự phòng billing header cụ thể; lên kế hoạch cứng hóa workflow_run làm follow-up
