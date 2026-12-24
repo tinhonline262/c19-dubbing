@@ -1,6 +1,12 @@
 // Proxy cục bộ cho API Anthropic: Haiku 5.5 với token OAuth chỉ trả 200 khi request có
 // block x-anthropic-billing-header của Claude Code ở đầu `system`. OCR v1.15.1 chưa thêm
 // block này nên proxy chèn vào trước khi chuyển tiếp, giữ nguyên system prompt của OCR.
+//
+// Quyết định của owner (2026-12-24): giữ cơ chế này thay vì API key. Đã kiểm chứng trên
+// máy: thiếu block thì 5.5 trả 429, thêm block thì 200. Rủi ro được chấp nhận: Anthropic
+// siết chính sách có thể từ chối hoặc khóa token subscription. Dự phòng đã kiểm: đổi
+// llm_model sang claude-haiku-4-5-20251001 (chạy không cần proxy, đã thử 200) hoặc dùng
+// API key chính thức.
 import http from 'node:http';
 import https from 'node:https';
 

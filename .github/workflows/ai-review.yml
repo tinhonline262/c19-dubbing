@@ -1,9 +1,14 @@
 name: ai-review
 # Action chính thức alibaba/open-code-review tự duyệt PR. Mô hình là Claude qua token
 # OAuth (gói Pro) gửi theo header Authorization: Bearer. Rule (.opencodereview/rule.json)
-# và proxy LLM lấy từ nhánh đích nên PR không tự nới luật duyệt chính nó; khi nhánh đích
-# chưa có proxy (bootstrap) chỉ chạy bản trong PR khớp hash đã ghim bên dưới. Step cuối
-# đọc kết quả và chặn khi có lỗi critical hoặc high.
+# và proxy LLM lấy theo SHA của nhánh đích; khi nhánh đích chưa có proxy (bootstrap) mới
+# dùng bản trong PR và chỉ khi khớp hash đã ghim bên dưới. Step cuối đọc kết quả và chặn
+# khi có lỗi critical hoặc high.
+# Mức bảo vệ thực tế: workflow chạy từ merge ref nên PR cùng repo sửa được chính tệp này
+# (bỏ cổng, đổi SHA đích). Cơ chế trong tệp chỉ chặn thay đổi vô ý; thay đổi có ý phải
+# hiện trong diff khi người duyệt xem PR. Bù trừ: job chỉ chạy PR cùng repo (fork không
+# có secret), quyền tối thiểu, token subscription hậu quả chính là hết quota, xoay vòng
+# được. Owner bật branch protection bắt buộc check này khi tin kết quả (spec 193).
 # Haiku 5.5 qua token OAuth cần block x-anthropic-billing-header của Claude Code ở đầu
 # `system`; proxy cục bộ thêm block đó mà không đổi system prompt của OCR.
 on:
@@ -63,11 +68,11 @@ jobs:
               -H "Accept: application/vnd.github.raw" > "$proxy" 2>"$err"; then
             :
           elif grep -q 'HTTP 404' "$err"; then
-            # Bootstrap: PR đầu tiên thêm proxy, nhánh đích chưa có tệp. Proxy chạy cùng job
-            # có token nên chỉ dùng bản trong PR khi khớp hash đã duyệt; PR đổi proxy mà
-            # không cập nhật hash thì bước này chặn, thay đổi nằm trong diff để người duyệt thấy.
+            # Bootstrap: PR đầu tiên thêm proxy, nhánh đích chưa có tệp. Hash ghim chỉ phát
+            # hiện proxy bị đổi mà quên cập nhật hash; cố ý đổi proxy thì phải sửa cả hash,
+            # nên thay đổi hiện rõ trong diff khi người duyệt xem PR.
             src="$GITHUB_WORKSPACE/.github/scripts/ocr-llm-proxy.mjs"
-            pinned=e1602238e9f89b34da554ad791847238b9a663e82c7eb4382fef243a50c83acc
+            pinned=926f6a7be0ca285b836cadfcf74bc5694e50f589bcabe581c967035dde35a569
             actual=$(sha256sum "$src" | cut -d' ' -f1)
             if [[ "$actual" != "$pinned" ]]; then
               echo "::error::Proxy trong PR khác bản bootstrap đã duyệt (thực tế ${actual}, mong đợi ${pinned}). Nếu cố ý đổi proxy thì cập nhật pinned trong workflow cùng PR."
