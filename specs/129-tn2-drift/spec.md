@@ -43,7 +43,7 @@ Là người viết báo cáo, tôi chỉ ra được mỗi bước khớp thờ
 
 ### Measurable Outcomes
 
-- **SC-001**: Đủ 18 lượt đo.
+- **SC-001**: Đủ 9 lượt đo.
 - **SC-002**: Có bảng p50, p95, lớn nhất và tỷ lệ câu lệch quá 500 ms cho từng chế độ.
 
 ## Assumptions

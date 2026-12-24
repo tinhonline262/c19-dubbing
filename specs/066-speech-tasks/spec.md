@@ -29,7 +29,7 @@ Là giảng viên, tôi tải bài giảng tiếng Việt lên và nghe được
 
 - Đoạn không có tiếng nói nào.
 - Mốc câu tính theo đoạn phải cộng thêm mốc đầu đoạn.
-- Chạy nhiều việc liên tiếp: không nạp lại mô hình mỗi lần.
+- Tệp mô hình hỏng: báo lỗi lúc khởi động, không đợi tới việc đầu tiên.
 
 ## Requirements *(mandatory)*
 
@@ -37,7 +37,8 @@ Là giảng viên, tôi tải bài giảng tiếng Việt lên và nghe được
 
 - **FR-001**: Mốc câu MUST tính theo cả video, không theo đoạn.
 - **FR-002**: Máy xử lý MUST chỉ nhận việc mà nó có mô hình.
-- **FR-003**: Số từ không đọc được MUST được ghi vào log mà không kèm nội dung.
+- **FR-003**: Mô hình MUST được nạp đúng một lần trong đời tiến trình: nạp bộ chép lời mất khoảng 1,8 giây CPU, giọng Piper khoảng 2,5 giây, gần bằng thời gian đọc cả một đoạn.
+- **FR-004**: Số từ không đọc được MUST được ghi vào log mà không kèm nội dung.
 
 ## Success Criteria *(mandatory)*
 

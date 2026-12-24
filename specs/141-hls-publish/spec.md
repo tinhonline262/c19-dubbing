@@ -46,7 +46,7 @@ Là giảng viên, tôi nghe thử được đoạn đầu trong lúc phần cò
 
 ### Measurable Outcomes
 
-- **SC-001**: Video 5 phút, giọng Piper, một máy: nghe được đoạn đầu trong 30 giây sau khi dịch xong.
+- **SC-001**: Video 5 phút, giọng Piper, một máy: nghe được đoạn đầu trong 30 giây sau khi chép lời xong.
 - **SC-002**: Cuối video 15 phút, tiếng lệch hình không quá 50 ms so với `dubbed.mp4`.
 
 ## Assumptions

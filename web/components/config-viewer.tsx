@@ -17,8 +17,8 @@ const CONFIG = `c19:
     max-active-per-user: 2
     retention: 7d
   llm:
-    api-key: \${LLM_API_KEY}
-    timeout: 60s
+    api-key: \${C19_LLM_API_KEY}
+    idle-timeout: 60s
     retries: 2`;
 
 const RULES = [

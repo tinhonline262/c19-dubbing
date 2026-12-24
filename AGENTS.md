@@ -14,7 +14,7 @@ Hiện mới có khung mã, chưa có tính năng. Đừng giả định lớp h
 | Cần biết | Tệp |
 | --- | --- |
 | Nguyên tắc bắt buộc, ưu tiên cao nhất | `.specify/memory/constitution.md` |
-| Giao thức, cấu hình, số liệu | `docs/design.md` |
+| Luồng xử lý, giao thức, cấu hình, số đo | `docs/design.md` |
 | Ranh giới module, port, mở rộng | `docs/architecture.md` |
 | Đặt tên, định dạng, ca thử | `docs/code-convention.md` |
 | Logo, màu, chữ, thành phần giao diện | `docs/design-system.md` |
@@ -29,8 +29,8 @@ Hiện mới có khung mã, chưa có tính năng. Đừng giả định lớp h
 | `logging` | cấu hình Logback, che khóa, `LogContext` | Không phụ thuộc Spring |
 | `protocol` | khung LDTP | Không phụ thuộc Spring |
 | `dispatch-api` | `.proto` và mã gRPC | Không kéo Spring theo |
-| `coordinator` | Spring Boot: REST, SSE, LDTP, gRPC, H2, FFmpeg, LLM | Cổng 8080, `/actuator/health` |
-| `worker` | xin việc, VAD, chép lời, đọc | Không dùng Spring |
+| `coordinator` | Spring Boot: REST, SSE, LDTP, gRPC, H2, LLM | Cổng 8080, `/actuator/health` |
+| `worker` | xin việc, FFmpeg, VAD, chép lời, đọc | Không dùng Spring |
 | `client-cli`, `loadtest` | công cụ dòng lệnh | Chỉ dùng `protocol` |
 | `web` | Next.js: landing, web demo, dashboard, hệ thiết kế | Xuất tệp tĩnh; số liệu và tính năng lấy từ `docs/`, phần giả lập phải ghi rõ |
 | `deploy/` | Dockerfile và Compose trên server | |

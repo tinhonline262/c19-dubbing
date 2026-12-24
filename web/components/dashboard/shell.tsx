@@ -61,8 +61,8 @@ export function UploadDialog() {
         <li>3. Video hiện ở trang này ngay khi tải xong.</li>
       </ol>
       <p className="border-t pt-4 text-sm text-faint">
-        Tối đa {LIMITS.fileMb} MB và {LIMITS.videoMinutes} phút mỗi video. Công cụ dòng lệnh đang được viết, có ở giai
-        đoạn P1.
+        Tối đa {LIMITS.fileMb} MB và {LIMITS.videoMinutes} phút mỗi video. Phần tải lên chưa chạy, có ở giai đoạn 1 trên
+        lộ trình.
       </p>
     </Dialog>
   );

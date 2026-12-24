@@ -9,14 +9,17 @@
 | `SPLITTING` | `FAILED` | không đủ credit, mã `INSUFFICIENT_CREDIT` |
 | `TRANSCRIBING` | `TRANSLATING` | mọi đoạn đã chép lời |
 | `TRANSCRIBING` | `MUXING` | cả bài không có tiếng nói |
-| `TRANSLATING` | `SYNTHESIZING` | mọi câu đã có bản dịch hợp lệ |
+| `TRANSLATING` | `SYNTHESIZING` | mọi câu đã có bản dịch hợp lệ; lúc này có thể đã đọc xong vài đoạn |
 | `TRANSLATING` | `DEGRADED` | dịch lỗi sau mọi lần thử, mã `TRANSLATION_FAILED`; hoặc chạm trần chi phí tháng, mã `TRANSLATION_BUDGET` |
-| `DEGRADED` | `TRANSLATING` | người dùng bấm dịch lại |
+| `DEGRADED` | `TRANSLATING` | người dùng bấm dịch lại; câu đã dịch và đoạn đã đọc được giữ |
 | `SYNTHESIZING` | `MUXING` | mọi đoạn đã đọc |
 | `MUXING` | `DONE` | đã lưu video kết quả |
 | mọi trạng thái trừ `DONE`, `FAILED` | `FAILED` | tệp hỏng; một việc hỏng quá số lần cho phép; quản trị viên hủy, mã `CANCELLED` |
 
 `DONE` và `FAILED` là trạng thái cuối. `DEGRADED` có video gốc và phụ đề Việt. Mọi chuyển khác bị từ chối.
+
+Bản dịch về dần từng câu. Đoạn nào đã đủ câu dịch thì được giao đi đọc ngay khi job còn ở `TRANSLATING`, nên
+`synthesizedCount` có thể tăng trước khi job sang `SYNTHESIZING`. Vào `DEGRADED` thì việc đọc còn chờ bị hủy.
 Trừ và hoàn credit theo trạng thái xem [`billing.md`](../../../specs/089-credit-ledger/contracts/billing.md); phần này làm ở #89, trước đó chuỗi xử
 lý bỏ qua bước trừ.
 

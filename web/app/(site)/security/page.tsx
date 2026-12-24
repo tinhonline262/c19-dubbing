@@ -39,7 +39,7 @@ export default function SecurityPage() {
 
       <Section>
         <SectionHeading eyebrow="Prompt injection" title="Bốn ca tấn công phải chặn được" highlight="phải chặn được">
-          <p>Bốn ca này là điều kiện để mở bản chính thức, nằm ở giai đoạn P4 của lộ trình.</p>
+          <p>Bốn ca này là điều kiện để mở bản chính thức, nằm ở giai đoạn 1 của lộ trình.</p>
         </SectionHeading>
         <div data-reveal className="border-t">
           <Table aria-label="Ca thử tấn công qua lời nói" className="text-base">
@@ -63,7 +63,7 @@ export default function SecurityPage() {
 
       <Section tone="glowLeft" className="grid grid-cols-1 lg:grid-cols-[0.8fr_1fr]">
         <SectionHeading eyebrow="Từng lớp" title="Từng lớp được bảo vệ ra sao" className="content-start lg:border-r">
-          <p>Đây là thiết kế. Phần TLS và đăng nhập được làm ở giai đoạn P4, trước khi mở cho người dùng.</p>
+          <p>Đây là thiết kế. Đăng nhập làm ở giai đoạn 1, TLS giữa các máy ở giai đoạn 2.</p>
         </SectionHeading>
         <dl className="border-t lg:border-t-0">
           {PROTECTIONS.map(([name, description]) => (

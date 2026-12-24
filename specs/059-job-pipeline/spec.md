@@ -24,12 +24,14 @@ Là người dùng, video của tôi tự đi qua mọi bước tới lúc xong.
 
 1. **Given** job mới có 4 đoạn, **When** chạy với động cơ giả, **Then** job tới `DONE`, có video và hai phụ đề.
 2. **Given** bộ dịch luôn lỗi, **When** chạy, **Then** job dừng ở `DEGRADED`, tải được phụ đề Việt.
-3. **Given** job ở `DEGRADED`, bộ dịch chạy lại được, **When** bấm dịch lại, **Then** job tới `DONE`, không chép lời lại.
-4. **Given** một việc hỏng quá 3 lần, **When** chạy, **Then** job vào `FAILED` kèm mã lý do.
+3. **Given** job ở `DEGRADED`, bộ dịch chạy lại được, **When** bấm dịch lại, **Then** job tới `DONE`, không chép lời lại, không dịch lại câu đã có.
+4. **Given** bộ dịch giả mới trả câu của đoạn 1 trên 4 đoạn, **When** chờ, **Then** đoạn 1 đã được giao đi đọc trong khi job còn ở `TRANSLATING`.
+5. **Given** một việc hỏng quá 3 lần, **When** chạy, **Then** job vào `FAILED` kèm mã lý do.
 
 ### Edge Cases
 
-- Các đoạn xong không theo thứ tự.
+- Các đoạn xong không theo thứ tự, kể cả đoạn đã đọc xong trước khi dịch hết bài.
+- Đoạn không có câu nào: không tạo việc đọc.
 - Video không có tiếng nói: job xong với phụ đề rỗng hoặc báo lỗi rõ, theo hợp đồng.
 - Xóa job khi đang chạy: việc còn lại bị hủy.
 
@@ -38,9 +40,10 @@ Là người dùng, video của tôi tự đi qua mọi bước tới lúc xong.
 ### Functional Requirements
 
 - **FR-001**: Job MUST chỉ đổi trạng thái theo hợp đồng.
-- **FR-002**: Kết quả mỗi bước MUST được lưu trước khi tạo việc cho bước sau.
-- **FR-003**: Lỗi của một job MUST NOT ảnh hưởng job khác.
-- **FR-004**: Chế độ `dev` MUST chạy được cả chuỗi bằng động cơ giả; chế độ `prod` MUST NOT bật được chúng.
+- **FR-002**: Kết quả mỗi bước MUST được lưu trước khi tạo việc cho bước sau; bản dịch lưu theo từng đoạn.
+- **FR-003**: Việc đọc của một đoạn MUST NOT chờ bản dịch của đoạn khác.
+- **FR-004**: Lỗi của một job MUST NOT ảnh hưởng job khác.
+- **FR-005**: Chế độ `dev` MUST chạy được cả chuỗi bằng động cơ giả; chế độ `prod` MUST NOT bật được chúng.
 
 ## Success Criteria *(mandatory)*
 

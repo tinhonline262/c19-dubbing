@@ -12,22 +12,20 @@ export const metadata: Metadata = {
 
 // Theo docs/phases.md; đổi ở đó thì sửa ở đây.
 const PHASES = [
-  { id: "P0", title: "Nền tảng", dates: "23–27/12/2026", isCurrent: true, result: "Kho mã, môi trường thử, bản thử mô hình AI", gate: "Có số đo độ chính xác và tốc độ thật" },
-  { id: "P1", title: "Kênh tải tệp", dates: "28/12–6/1", isCurrent: false, result: "Tải lên, nối lại và tải xuống bằng dòng lệnh", gate: "50 người tải cùng lúc không lỗi giao thức" },
-  { id: "P2", title: "Phân việc và chép lời", dates: "7–15/1", isCurrent: false, result: "Ba máy chép lời song song, có phụ đề Việt", gate: "Tắt một máy, việc được giao lại trong 40 giây" },
-  { id: "P3", title: "Dịch, đọc, ghép", dates: "16–25/1", isCurrent: false, result: "Video 5 phút có tiếng Anh", gate: "95% số câu lệch không quá 800 ms" },
-  { id: "P4", title: "Bảo mật và web", dates: "26–31/1", isCurrent: false, result: "TLS, đăng nhập, trang quản lý video", gate: "Chặn được cả bốn ca tấn công qua lời nói" },
-  { id: "P5", title: "Đo kiểm", dates: "1–3/2", isCurrent: false, result: "Số liệu trên bốn máy", gate: "Mỗi cấu hình đo ba lần" },
-  { id: "P6", title: "Hoàn thiện", dates: "11–18/2", isCurrent: false, result: "Báo cáo và gói cài đặt", gate: "Cài và chạy được trên máy khác" },
-  { id: "P7", title: "Tiện ích Chrome", dates: "7–31/1, song song", isCurrent: false, result: "Nghe tiếng Anh ngay trên trang xem", gate: "95% thời gian lệch dưới 200 ms" },
-  { id: "P8", title: "Vận hành", dates: "Sau P6", isCurrent: false, result: "Nhiều máy điều phối sau một cổng vào", gate: "Tắt một máy điều phối, job vẫn xong" },
+  { id: "1", title: "End-to-End Dubbing MVP", dates: "Dự kiến 19/1/2027", isCurrent: true, result: "Đăng nhập, tải video trên web, nhận bản tiếng Anh", gate: "9 trên 10 video 5 phút tự xong, không ai phải can thiệp" },
+  { id: "2", title: "Nhiều máy, khớp hình", dates: "Dự kiến 27/1/2027", isCurrent: false, result: "Nhanh hơn nhờ nhiều máy, lời khớp hình hơn, đứt mạng không phải gửi lại từ đầu", gate: "95% số câu lệch không quá 800 ms; tắt một máy thì việc được giao lại trong 40 giây" },
+  { id: "1B", title: "Quản trị, credit, mua thử", dates: "Dự kiến 2/2/2027", isCurrent: false, result: "Xem và dùng credit, mua thử bằng tiền giả", gate: "Sổ credit khớp với mọi video, lần chỉnh và đơn mua thử" },
+  { id: "3", title: "Sửa lời và chia sẻ", dates: "Dự kiến 8/3/2027", isCurrent: false, result: "Sửa từng câu, xem khi đang xử lý, gửi link cho người khác", gate: "Sửa một câu có bản mới trong 1 phút; thu hồi link thì mất quyền xem ngay" },
+  { id: "4", title: "CLI và khóa API", dates: "Dự kiến 23/3/2027", isCurrent: false, result: "Tải lên và lấy kết quả bằng dòng lệnh", gate: "Thu hồi khóa có hiệu lực trong 1 phút" },
+  { id: "5", title: "Go-live", dates: "Dự kiến 6/4/2027", isCurrent: false, result: "Ai cũng đăng ký được, mua gói thật", gate: "Hỏng một máy không mất dữ liệu; đã rà bảo mật; gói mua, đổi, hủy được và có hóa đơn" },
+  { id: "6", title: "Mở rộng", dates: "Dự kiến 22/4/2027", isCurrent: false, result: "Tiện ích Chrome, thêm ngôn ngữ, mất một máy chủ vẫn chạy", gate: "Tắt một máy điều phối mà không mất video nào" },
 ] as const;
 
 export default function RoadmapPage() {
   return (
     <>
-      <PageHero eyebrow="Lộ trình" title="Xong giai đoạn này mới sang giai đoạn sau" highlight="mới sang">
-        <p>Mỗi giai đoạn có một điều kiện đo được. Chưa đạt thì cắt bớt phạm vi, không bỏ qua điều kiện.</p>
+      <PageHero eyebrow="Lộ trình" title="Mỗi giai đoạn có một điều kiện đo được" highlight="đo được">
+        <p>Chưa đạt thì cắt bớt phạm vi, không bỏ qua điều kiện. Ngày là dự kiến, tính lại khi có thay đổi.</p>
       </PageHero>
       <Section>
         <ol>

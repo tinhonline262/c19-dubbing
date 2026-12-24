@@ -1,13 +1,12 @@
 # client-cli
 
-Công cụ dòng lệnh để tải video lên và tải kết quả về. Trình duyệt không mở được socket TCP thô nên
-việc tải lên đi qua đây.
+Công cụ dòng lệnh để tải video lên và lấy kết quả, dành cho người có nhiều video. Người dùng thường tải trên web.
 
-**Trạng thái:** chưa có lệnh nào; chạy thì báo vậy và thoát với mã 2. Bắt đầu ở P1 (PR 1.5).
+**Trạng thái:** chưa có lệnh nào; chạy thì báo vậy và thoát với mã 2. Làm ở Phase 4, từ [#27](https://github.com/tinhonline262/c19-dubbing/issues/27).
 
 ## Trách nhiệm (theo thiết kế)
 
-- Đăng nhập qua REST để lấy token, dùng token đó trong `HELLO` của LDTP.
+- Đăng nhập bằng khóa API ([#152](https://github.com/tinhonline262/c19-dubbing/issues/152)), dùng khóa đó trong `HELLO` của LDTP.
 - Tải lên, tải xuống; đứt mạng thì nối lại và tiếp tục, gửi lại không quá 2 MiB.
 - Kiểm SHA-256 hai đầu.
 

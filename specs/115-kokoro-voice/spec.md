@@ -44,7 +44,7 @@ Là giảng viên, tôi muốn bản tiếng Anh nghe giống người nói hơn
 
 ### Measurable Outcomes
 
-- **SC-001**: Hệ số thời gian xử lý trên một nhân CPU được đo và ghi vào `docs/models.md`.
+- **SC-001**: Hệ số thời gian xử lý trên một nhân CPU của cả hai bản được đo và ghi vào `docs/models.md`, kèm bản đã chọn.
 - **SC-002**: Đọc 20 câu bài giảng: không câu nào thiếu từ.
 
 ## Assumptions

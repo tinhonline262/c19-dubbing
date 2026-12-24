@@ -2,14 +2,14 @@
 
 Mô hình và luật nghiệp vụ của C19. Không biết Spring, mạng, ổ đĩa hay mô hình AI.
 
-**Trạng thái:** mới có `model.Sensitive`; phần còn lại bắt đầu ở P2 (PR 2.1).
+**Trạng thái:** mới có `model.Sensitive`; phần còn lại bắt đầu ở [#31](https://github.com/tinhonline262/c19-dubbing/issues/31).
 
 ## Trách nhiệm (theo thiết kế)
 
 | Gói | Chứa |
 | --- | --- |
 | `model` | `Job`, `DubSpec`, `Lang`, `Voice`, `Capability`, `Sensitive` (giá trị không được vào log) |
-| `usecase` | xếp job, giao việc, khớp câu (`SlotPolicy`) |
+| `usecase` | thứ tự các bước của job (`JobPipeline`), giao việc, khớp câu (`SlotPolicy`), luật credit |
 | `port` | interface cho mọi thứ bên ngoài: `ArtifactStore`, `JobRepository`, `SpeechRecognizer`, `SpeechSynthesizer`, `Translator`, `LanguageCatalog`, `MediaSource` |
 
 ## Ràng buộc

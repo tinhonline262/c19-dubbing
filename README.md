@@ -35,11 +35,18 @@ lồng tiếng Anh kèm phụ đề.
 
 ## Về dự án
 
-![Kiến trúc: máy điều phối, máy xử lý, client và kho tệp](docs/images/architecture-overview.png)
+```mermaid
+flowchart LR
+    browser["Trình duyệt"] <-->|"HTTPS"| coordinator["Máy điều phối<br/>giữ job, dịch qua LLM"]
+    coordinator <-->|"tệp: LDTP<br/>lệnh: gRPC"| workers["Máy xử lý<br/>FFmpeg, chép lời, đọc"]
+    coordinator --> store[("Kho tệp")]
+    coordinator <-->|"HTTPS"| llm["Gemini"]
+```
 
 Thiết kế mục tiêu:
 
-- Tải video tới 500 MB qua giao thức TCP tự thiết kế (LDTP/1), đứt mạng thì tiếp tục.
+- Tải video tới 300 MB ngay trên web, đứt mạng thì gửi tiếp.
+- Tệp giữa các máy đi qua giao thức TCP tự thiết kế (LDTP/1).
 - Máy rảnh tự xin việc qua gRPC; một máy tắt giữa chừng thì việc được giao lại.
 - Chép lời tiếng Việt và đọc tiếng Anh chạy trên máy của nhóm bằng sherpa-onnx; LLM dịch.
 - Dịch vụ AI lỗi thì vẫn tải lên, chia đoạn và tải bản gốc được.
@@ -75,8 +82,8 @@ Mỗi thư mục có README riêng.
 | [`protocol/`](protocol/README.md) | khung TCP LDTP |
 | [`dispatch-api/`](dispatch-api/README.md) | gRPC giữa máy điều phối và máy xử lý |
 | [`coordinator/`](coordinator/README.md) | Spring Boot, máy điều phối |
-| [`worker/`](worker/README.md) | máy xử lý |
-| [`client-cli/`](client-cli/README.md) | tải lên, tải xuống |
+| [`worker/`](worker/README.md) | máy xử lý: FFmpeg, chép lời, đọc |
+| [`client-cli/`](client-cli/README.md) | tải lên và lấy kết quả bằng dòng lệnh, Phase 4 |
 | [`loadtest/`](loadtest/README.md) | client mô phỏng |
 | [`web/`](web/README.md) | landing page, web demo, dashboard, hệ thiết kế; Next.js |
 | [`deploy/`](deploy/README.md) | Dockerfile, Compose, cấu hình Nginx cho trang web |
