@@ -18,3 +18,4 @@
 - [x] T006 [US2] Sửa các lỗi high OCR nhận xét trên PR 194: hook cảnh báo khi thiếu gitleaks và quét khóa trước khi xét diff rỗng; workflow ghim SHA-256 proxy đã duyệt khi bootstrap
 - [x] T007 [US2] Xử lý 2 lỗi high round 2 của OCR trên PR 194: ghi quyết định giữ billing header, rủi ro đã chấp nhận và dự phòng đã kiểm vào proxy và mô tả PR; chỉnh comment workflow nói đúng mức bảo vệ thực tế kèm các lớp bù trừ
 - [x] T008 [US2] Xử lý lỗi high round 3 của OCR trên PR 194: ghi rủi ro tồn dư lộ token, lớp bù trừ và phê duyệt của owner khi merge ngay tại bước dùng secret; thêm điều kiện kích hoạt dự phòng billing header cụ thể; lên kế hoạch cứng hóa workflow_run làm follow-up
+- [x] T009 [US2] Cứng hóa theo round 4 của OCR: chuyển ai-review sang workflow_run để logic duyệt, rule và proxy luôn nằm ở mã tin cậy của nhánh đích; bước guard lọc nháp/bot/PR đóng/fork; bỏ fallback proxy lấy từ PR; cập nhật rule.json và mô tả PR
