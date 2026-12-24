@@ -13,3 +13,4 @@
 | [speckit-commands.md](speckit-commands.md) | Dán lệnh vào omp |
 
 Đây là bản chính. Đổi thiết kế thì sửa ở đây bằng PR.
+
