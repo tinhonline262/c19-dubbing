@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+/** Đo thông tin tệp. */
 class ProbeController {
 
     @GetMapping("/api/v1/probe")
