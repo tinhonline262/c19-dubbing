@@ -5,6 +5,7 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 base=${OCR_BASE:-origin/main}
+[[ $base =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "pre-push: OCR_BASE không hợp lệ: $base"; exit 1; }
 git rev-parse -q --verify "$base^{commit}" >/dev/null || { echo "pre-push: không có $base; chạy git fetch"; exit 1; }
 
 schema='{"type":"object","required":["findings"],"properties":{"findings":{"type":"array","items":{"type":"object","required":["path","content","category","severity"],"properties":{"path":{"type":"string"},"content":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"},"category":{"enum":["bug","security","performance","maintainability","test","style","documentation","other"]},"severity":{"enum":["critical","high","medium","low"]}}}}}}'
@@ -66,7 +67,10 @@ for head in $heads; do
   fi
   if ! git diff --quiet "$base...$head" -- web; then
     [[ -d web/node_modules ]] || { echo "pre-push: chạy cd web && npm ci trước"; exit 1; }
-    (cd web && npm run --silent typecheck && npm run --silent lint --if-present)
+    if ! (cd web && npm run --silent typecheck && npm run --silent lint --if-present); then
+      echo "pre-push: kiểm tra kiểu hoặc lint của web không đạt"
+      exit 1
+    fi
   fi
   review "$head"
 done

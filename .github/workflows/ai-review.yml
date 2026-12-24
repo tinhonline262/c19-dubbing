@@ -50,6 +50,7 @@ jobs:
           llm_model: claude-haiku-4-5-20251001
           llm_use_anthropic: 'true'
           llm_auth_header: authorization
+          llm_extra_body: '{"thinking": {"type": "enabled", "budget_tokens": 4096}}'
           ocr_version: 1.15.1
           language: 'Tiếng Việt'
           incremental: 'true'
@@ -67,7 +68,7 @@ jobs:
             exit 1
           fi
           result=/tmp/ocr/ocr-result.json
-          if [[ ! -f $result ]]; then
+          if [[ ! -f "$result" ]]; then
             echo "::error::Artifact OCR không có ocr-result.json"
             exit 1
           fi
