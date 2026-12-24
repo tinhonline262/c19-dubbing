@@ -24,7 +24,7 @@ Là khách hàng, tôi biết trước credit nào sắp mất và credit nào g
 
 1. **Given** kỳ này cấp 300, đã dùng 220, có 50 mua lẻ, **When** hết kỳ, **Then** mất 80, còn 50.
 2. **Given** đã dùng 320, **When** hết kỳ, **Then** không mất gì, credit mua lẻ còn 30.
-3. **Given** job bị hoàn credit sau khi kỳ đã đóng, **When** hoàn, **Then** phần thuộc kỳ cũ không sống lại.
+3. **Given** job trừ credit trong kỳ cũ, hỏng sau khi kỳ đã đóng, **When** hoàn, **Then** hoàn đủ, phần đó không bị cho hết hạn thêm lần nữa.
 
 ### Edge Cases
 

@@ -48,6 +48,7 @@ message Task {
   int64 segment_start_ms = 5;
   repeated Utterance utterances = 6;  // SYNTHESIZE và MUX
   repeated Segment segments = 7;      // MUX: WAV đã đọc của từng đoạn
+  int64 segment_target_ms = 8;        // SPLIT: cỡ đoạn mong muốn, từ c19.jobs.segment-seconds
 }
 
 message Segment {

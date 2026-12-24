@@ -31,7 +31,7 @@ client-cli/, loadtest/, extension/
 | `transfer` | Kênh tệp LDTP | Netty |
 | `dispatch` | Kênh phân việc | gRPC |
 | `translation` | Gọi Gemini | HTTP client |
-| `payment` | Gọi Stripe, nhận webhook | `com.stripe` |
+| `payment` | Gọi Paddle, kiểm chữ ký webhook | HTTP client |
 | `config` | Nối dây | thấy mọi gói |
 
 Luật nghiệp vụ, kể cả thứ tự các bước của job và luật trừ credit, nằm trong `core/usecase`. Một yêu cầu đi theo một chiều:

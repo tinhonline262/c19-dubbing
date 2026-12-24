@@ -55,14 +55,17 @@ python .specify/scripts/ai_log.py export    # xem thử Excel ở logs/, git b�
 
 ## Bảng việc
 
-[C19 Kanban](https://github.com/users/tinhonline262/projects/5) là bảng riêng tư, owner mời thì mới xem được.
+[C19: tiến độ và thứ tự làm](https://github.com/users/tinhonline262/projects/5) là project riêng tư, owner mời thì mới
+xem được. Issue của mọi phase đã có sẵn, đánh số ở trường **Thứ tự**; cách xếp ở [docs/phases.md](docs/phases.md).
 
-1. Nhận một thẻ ở cột **Sẵn sàng**: gán mình vào issue, kéo sang **Đang làm**.
-2. Mở PR, ghi `Closes #số-issue` trong mô tả, kéo thẻ sang **Đang duyệt**.
-3. PR merge thì issue tự đóng và thẻ tự sang **Xong**.
+1. Mở view **Làm được ngay**, lấy issue có số thứ tự nhỏ nhất mình làm được. View này tự bỏ issue còn bị chặn và issue đã
+   có người nhận.
+2. Gán mình vào issue, đổi trạng thái sang **Đang làm**. Mỗi người làm một issue một lúc.
+3. Mở PR, ghi `Closes #số-issue` trong mô tả, đổi trạng thái sang **Đang duyệt**.
+4. PR merge thì issue tự đóng, tự sang **Xong**, và các issue chờ nó tự hiện ở **Làm được ngay**.
 
-Issue của mỗi phase tạo khi tới phase đó, theo [docs/phases.md](docs/phases.md), và gắn milestone của phase.
-Issue `owner-only` được gán sẵn cho owner; issue khác chỉ bắt đầu làm khi đã được gán cho mình.
+Issue `owner-only` được gán sẵn cho owner; issue khác chỉ bắt đầu làm khi đã được gán cho mình. Tạo issue mới thì gắn
+milestone, điền **Thứ tự**, **Ngày công**, và khai issue nó phải chờ ở mục **Relationships**.
 
 ## Đồ thị mã (graphify)
 

@@ -1,4 +1,4 @@
-# Feature Specification: Cho quản trị viên xem đơn mua và hỏi lại Stripe
+# Feature Specification: Cho quản trị viên xem đơn mua và hỏi lại Paddle
 
 **Feature Branch**: `102-admin-orders`
 
@@ -12,7 +12,7 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Cho quản trị viên xem đơn mua và hỏi lại Stripe (Priority: P1)
+### User Story 1 - Cho quản trị viên xem đơn mua và hỏi lại Paddle (Priority: P1)
 
 Là owner, tôi trả lời được ngay một khách hỏi về đơn mua.
 
@@ -22,13 +22,13 @@ Là owner, tôi trả lời được ngay một khách hỏi về đơn mua.
 
 **Acceptance Scenarios**:
 
-1. **Given** đơn kẹt ở `PENDING` dù khách đã trả, **When** bấm "Hỏi lại Stripe", **Then** đơn thành `PAID` và credit được cộng.
+1. **Given** đơn kẹt ở `PENDING` dù khách đã trả, **When** bấm "Hỏi lại Paddle", **Then** đơn thành `PAID` và credit được cộng.
 2. **Given** đơn đã `PAID`, **When** bấm hỏi lại, **Then** không cộng thêm.
-3. **Given** đơn có số tiền không khớp, **When** mở trang đơn mua, **Then** thấy cảnh báo ở đúng dòng đó.
+3. **Given** đơn có đơn giá không khớp, **When** mở trang đơn mua, **Then** thấy cảnh báo ở đúng dòng đó.
 
 ### Edge Cases
 
-- Stripe không trả lời khi hỏi lại: báo lỗi, đơn không đổi.
+- Paddle không trả lời khi hỏi lại: báo lỗi, đơn không đổi.
 - Người mua đã xóa tài khoản: hiện "Đã xóa".
 
 ## Requirements *(mandatory)*
@@ -47,7 +47,7 @@ Là owner, tôi trả lời được ngay một khách hỏi về đơn mua.
 
 ## Assumptions
 
-- Ngoài phạm vi: không hoàn tiền trong ứng dụng: hoàn trong trang của Stripe, credit tự trừ theo.
+- Ngoài phạm vi: không hoàn tiền trong ứng dụng: hoàn trong trang của Paddle, credit tự trừ theo.
 - Ngoài phạm vi: không cho sửa đơn bằng tay.
-- Cần xong trước: #101 (Cộng credit đúng một lần khi Stripe báo đã thanh toán).
+- Cần xong trước: #101 (Cộng credit đúng một lần khi Paddle báo đã thanh toán).
 - Cần xong trước: #94 (Cho quản trị viên mời, khóa và mở lại tài khoản).

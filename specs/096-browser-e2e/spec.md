@@ -48,7 +48,7 @@ Là người merge PR, tôi biết chắc luồng chính vẫn chạy trong trì
 
 ## Assumptions
 
-- Ngoài phạm vi: không chạy mô hình AI, không gọi Gemini, Google hay Stripe.
+- Ngoài phạm vi: không chạy mô hình AI, không gọi Gemini, Google hay Paddle.
 - Ngoài phạm vi: không so ảnh từng điểm ảnh.
 - Ngoài phạm vi: không dùng thời gian chờ cố định: chờ theo điều kiện.
 - Cần xong trước: #64 (Tải kết quả về, dịch lại khi lỗi và xóa hẳn video).

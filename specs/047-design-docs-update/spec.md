@@ -8,7 +8,7 @@
 
 **Status**: Draft, chờ owner duyệt
 
-**Input**: Issue #47. Owner đã chốt kế hoạch mới: tải video trên web, đăng nhập Google, có khu quản trị và credit, chia dự án thành 5 phase theo luồng người dùng. `docs/phases.md` và `docs/architecture.md` đã viết lại theo kế hoạch này, nhưng các tài liệu còn lại vẫn mô tả thiết kế cũ, nên người mới đọc sẽ làm sai.
+**Input**: Issue #47. Owner đã chốt kế hoạch mới: tải video trên web, đăng nhập Google, có khu quản trị và credit, chia dự án thành các phase theo luồng người dùng. `docs/phases.md` và `docs/architecture.md` đã viết lại theo kế hoạch này, nhưng các tài liệu còn lại vẫn mô tả thiết kế cũ, nên người mới đọc sẽ làm sai.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -43,7 +43,7 @@ Là người nhận issue, tôi đọc docs/ và thấy đúng những gì nhóm
 ### Measurable Outcomes
 
 - **SC-001**: `grep -rn "BCrypt\|JWT" docs/` không trả về dòng nào mô tả cách đăng nhập hiện tại.
-- **SC-002**: Trang `/roadmap` hiện đúng 5 phase.
+- **SC-002**: Trang `/roadmap` hiện đúng các phase trong `docs/phases.md`, theo đúng thứ tự.
 
 ## Assumptions
 

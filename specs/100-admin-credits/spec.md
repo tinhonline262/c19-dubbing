@@ -8,7 +8,7 @@
 
 **Status**: Draft, chờ owner duyệt
 
-**Input**: Issue #100. Phase 1 không bán credit, nên người dùng hết credit thì owner phải cộng thêm được. Mỗi lần cộng hay trừ phải có lý do, để sau này xem lại sổ vẫn hiểu.
+**Input**: Issue #100. Lúc này chưa bán credit, nên người dùng hết credit thì owner phải cộng thêm được. Mỗi lần cộng hay trừ phải có lý do, để sau này xem lại sổ vẫn hiểu.
 
 ## User Scenarios & Testing *(mandatory)*
 

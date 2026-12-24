@@ -51,7 +51,7 @@ Là giảng viên, tôi tải bản tiếng Anh về và xóa video khi không c
 ## Assumptions
 
 - Ngoài phạm vi: không làm thùng rác hay khôi phục.
-- Ngoài phạm vi: không làm link chia sẻ: để Phase 3.
+- Ngoài phạm vi: không làm link chia sẻ: việc đó thuộc #140.
 - Cần xong trước: #59 (Chạy một job từ đầu tới cuối bằng động cơ giả).
 - Cần xong trước: #60 (Xem danh sách job và tiến độ theo thời gian thực qua API).
 - Cần xong trước: #38 (Cho dashboard dùng dữ liệu thật và màn hình đăng nhập).
