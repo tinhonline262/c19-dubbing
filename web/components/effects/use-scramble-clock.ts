@@ -1,13 +1,22 @@
 import { useEffect, useEffectEvent, type RefObject } from "react";
 import { MOTION_OK } from "@/lib/gsap";
 
-const STEP_MS = 40;
+/** Khoảng cách giữa hai khung hình khi chữ đang chạy. */
+export const SCRAMBLE_STEP_MS = 40;
+
+/** Phần tử phải hiện từng này mới bắt đầu chạy. */
+const START_RATIO = 0.4;
 
 /**
- * Gọi onFrame với số mili giây đã trôi từ lúc phần tử vào khung nhìn, tới khi onFrame trả về false.
- * Bật "giảm chuyển động" thì không gọi lần nào. Đổi `key` thì chạy lại từ đầu.
+ * Gọi onFrame với số mili giây đã chạy. onFrame trả về thời gian chờ tới khung kế tiếp, hoặc null khi đã xong.
+ * Phần tử ra khỏi màn hình thì dừng, vào lại thì chạy tiếp từ chỗ cũ. Bật "giảm chuyển động" thì không gọi lần
+ * nào. Đổi `key` thì chạy lại từ đầu.
  */
-export function useScrambleClock(ref: RefObject<HTMLElement | null>, key: string, onFrame: (elapsedMs: number) => boolean) {
+export function useScrambleClock(
+  ref: RefObject<HTMLElement | null>,
+  key: string,
+  onFrame: (elapsedMs: number) => number | null,
+) {
   const advance = useEffectEvent(onFrame);
 
   useEffect(() => {
@@ -15,26 +24,38 @@ export function useScrambleClock(ref: RefObject<HTMLElement | null>, key: string
     if (!element || !window.matchMedia(MOTION_OK).matches) {
       return;
     }
+    let elapsedMs = 0;
     let timer: number | undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) {
-          return;
-        }
+    const stop = () => {
+      window.clearTimeout(timer);
+      timer = undefined;
+    };
+    const run = () => {
+      const waitMs = advance(elapsedMs);
+      if (waitMs === null) {
         observer.disconnect();
-        const startedAt = performance.now();
-        timer = window.setInterval(() => {
-          if (!advance(performance.now() - startedAt)) {
-            window.clearInterval(timer);
-          }
-        }, STEP_MS);
+        return;
+      }
+      timer = window.setTimeout(() => {
+        elapsedMs += waitMs;
+        run();
+      }, waitMs);
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.at(-1);
+        if (!entry?.isIntersecting) {
+          stop();
+        } else if (entry.intersectionRatio >= START_RATIO && timer === undefined) {
+          run();
+        }
       },
-      { threshold: 0.4 },
+      { threshold: [0, START_RATIO] },
     );
     observer.observe(element);
     return () => {
       observer.disconnect();
-      window.clearInterval(timer);
+      stop();
     };
   }, [ref, key]);
 }

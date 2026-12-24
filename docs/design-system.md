@@ -120,7 +120,7 @@ Dấu `>` do CSS thêm và không được đọc lên, nên đừng gõ vào nh
 | `DotTerrain`, `DotMorph`, `DotGlobe` | Đầu trang chủ, câu tuyên bố, cuối trang | Mỗi màn hình một cái |
 | `GlassPanel` | Thẻ trên lưới chấm ở đầu trang chủ | Một tấm mỗi trang: bộ lọc GPU chạy ở mọi khung hình |
 | `TextScramble` | Nhãn `eyebrow` và tiêu đề đầu trang: nhiễu rồi nhả từng chữ một lần | |
-| `TranslatedTitle` | Tiêu đề trang chủ: nhả tiếng Việt, dừng 2,5 giây, thu về, nhả bản tiếng Anh rồi giữ nguyên | Chỉ trang chủ |
+| `TranslatedTitle` | Tiêu đề trang chủ: tiếng Việt và bản tiếng Anh thay phiên nhau, mỗi câu dừng 2,5 giây; ra khỏi màn hình thì tạm dừng | Chỉ trang chủ |
 | `WordReveal` | Tiêu đề phần và câu tuyên bố: từng từ sáng dần theo cuộn | Không dùng cho đoạn văn |
 | `ScrollProgress` | Thanh 3 px trên đỉnh trang giới thiệu | Đã có trong khung, không đặt thêm |
 | `HandoffStack` | Ba tới bốn chặng có thứ tự, tấm sau đè tấm trước | Một lần mỗi trang; màn hẹp hoặc thấp thì cuộn thường |
