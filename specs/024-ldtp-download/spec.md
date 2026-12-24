@@ -51,7 +51,7 @@ Là máy xử lý, tôi nhận được đúng video cần làm mà không cần
 
 ## Assumptions
 
-- Ngoài phạm vi: không làm nối lại sau khi đứt: để Phase 2.
+- Ngoài phạm vi: không làm nối lại sau khi đứt: việc đó thuộc #26.
 - Ngoài phạm vi: không làm chiều gửi lên.
 - Ngoài phạm vi: không bật TLS: Phase 1 hai máy nằm trong cùng mạng Docker nội bộ.
 - Cần xong trước: #23 (Tách và ghép khung của giao thức truyền tệp LDTP).

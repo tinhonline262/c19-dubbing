@@ -8,7 +8,7 @@
 
 **Status**: Draft, chờ owner duyệt
 
-**Input**: Issue #71. Đây là cổng đầu trong hai cổng của Phase 1; cổng sau là #104. Owner đưa bản đầu tiên lên production, chạy thử với video thật và chỉ mời người dùng khi mọi tiêu chí đạt.
+**Input**: Issue #71. Đây là cổng của Phase 1. Phần quản trị và credit có cổng riêng ở #104 và không chặn Phase 2. Owner đưa bản đầu tiên lên production, chạy thử với video thật và chỉ mời người dùng khi mọi tiêu chí đạt.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -67,3 +67,4 @@ Là giảng viên được mời, tôi tự tải video lên và nhận bản ti
 - Cần xong trước: #92 (Cho biết hệ thống còn nhận việc được hay không).
 - Cần xong trước: #91 (Dừng dịch khi chạm trần chi phí LLM của tháng).
 - Cần xong trước: #50 (Sửa nội dung trang web cho khớp Phase 1).
+- Cần xong trước: #98 (Xem video đã lồng tiếng, phụ đề và độ lệch ngay trên dashboard).

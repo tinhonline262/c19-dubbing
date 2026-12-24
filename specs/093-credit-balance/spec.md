@@ -49,7 +49,7 @@ Là giảng viên, tôi biết còn bao nhiêu credit và video này tốn bao n
 
 ## Assumptions
 
-- Ngoài phạm vi: không làm nút mua credit: việc đó thuộc #99.
+- Ngoài phạm vi: không làm nút mua credit: việc đó thuộc #138.
 - Ngoài phạm vi: không dùng độ dài do trình duyệt gửi để trừ: số trừ thật tính từ video đã tách.
 - Cần xong trước: #89 (Trừ credit theo phút video và tự hoàn khi job không xong).
 - Cần xong trước: #38 (Cho dashboard dùng dữ liệu thật và màn hình đăng nhập).

@@ -54,4 +54,4 @@ Là người xem, tôi nghe câu tiếng Anh bắt đầu gần đúng lúc gi�
 ## Assumptions
 
 - Ngoài phạm vi: không gọi FFmpeg hay mô hình giọng đọc.
-- Ngoài phạm vi: không xin LLM viết ngắn lại câu dài: để Phase 2.
+- Ngoài phạm vi: không xin LLM viết ngắn lại câu dài: việc đó thuộc #118.

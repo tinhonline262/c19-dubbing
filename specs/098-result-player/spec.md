@@ -50,7 +50,7 @@ Là giảng viên, tôi xem ngay bản tiếng Anh và biết câu nào bị l�
 
 ## Assumptions
 
-- Ngoài phạm vi: không cho sửa lời: để Phase 3.
-- Ngoài phạm vi: không phát khi video đang xử lý dở: để Phase 3.
+- Ngoài phạm vi: không cho sửa lời: việc đó thuộc #142.
+- Ngoài phạm vi: không phát khi video đang xử lý dở: việc đó thuộc #147.
 - Ngoài phạm vi: không thêm thư viện trình phát.
 - Cần xong trước: #64 (Tải kết quả về, dịch lại khi lỗi và xóa hẳn video).

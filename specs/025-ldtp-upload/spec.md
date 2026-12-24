@@ -49,6 +49,6 @@ Là máy điều phối, tôi chỉ nhận kết quả nguyên vẹn từ máy x
 
 ## Assumptions
 
-- Ngoài phạm vi: không làm nối lại sau khi đứt: để Phase 2, nhưng `UPLOAD_READY` vẫn trả `offset` bằng 0 đúng như hợp đồng.
+- Ngoài phạm vi: không làm nối lại sau khi đứt: việc đó thuộc #26, nhưng `UPLOAD_READY` vẫn trả `offset` bằng 0 đúng như hợp đồng.
 - Ngoài phạm vi: không thêm thông điệp ngoài bảng trong `docs/design.md`.
 - Cần xong trước: #24 (Cho máy xử lý tải tệp từ máy điều phối qua LDTP).

@@ -37,7 +37,7 @@ Là giảng viên, tôi tự xóa được mọi thứ hệ thống biết về 
 ### Functional Requirements
 
 - **FR-001**: Sau khi xóa, database và kho tệp MUST NOT còn `sub`, email, tên, video, phụ đề hay lời giảng của người đó.
-- **FR-002**: Tổng số dư của sổ credit MUST NOT đổi vì một tài khoản bị xóa.
+- **FR-002**: Xóa tài khoản MUST NOT sửa hay xóa bút toán cũ; chỉ được thêm `REFUND` cho job chưa `DONE`, như mọi lần xóa job.
 - **FR-003**: Xóa tài khoản MUST hỏi lại trước khi làm.
 
 ## Success Criteria *(mandatory)*

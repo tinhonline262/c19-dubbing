@@ -8,7 +8,7 @@
 
 **Status**: Draft, chờ owner duyệt
 
-**Input**: Issue #107. Khi có tiền thật, mất tài khoản Google của một quản trị viên là mất cả hệ thống. Google cho ứng dụng biết người dùng có đăng nhập bằng xác minh 2 bước hay không, nhưng chỉ sau khi ứng dụng đã được Google xác minh, nên Phase 1 chưa làm được.
+**Input**: Issue #107. Khi có tiền thật, mất tài khoản Google của một quản trị viên là mất cả hệ thống. Google cho ứng dụng biết người dùng có đăng nhập bằng xác minh 2 bước hay không, nhưng chỉ sau khi ứng dụng đã được Google xác minh, nên trước đây chưa làm được.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -24,7 +24,7 @@ Là owner, tôi yên tâm là lộ một mật khẩu chưa đủ để ai vào 
 
 1. **Given** quản trị viên đăng nhập bằng 2 bước, **When** mở khu quản trị, **Then** vào được.
 2. **Given** quản trị viên chỉ dùng mật khẩu, **When** mở khu quản trị, **Then** bị từ chối kèm hướng dẫn, dashboard thường vẫn dùng được.
-3. **Given** công tắc đang tắt, **When** mở khu quản trị, **Then** như Phase 1.
+3. **Given** công tắc đang tắt, **When** mở khu quản trị, **Then** vào được như trước.
 
 ### Edge Cases
 

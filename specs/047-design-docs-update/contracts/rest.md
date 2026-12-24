@@ -1,4 +1,4 @@
-# Hợp đồng REST, Phase 1
+# Hợp đồng REST
 
 Tiền tố `/api/v1`. JSON dùng `lowerCamelCase`, thời gian theo ISO 8601 UTC. Chỉ thêm trường mới, không
 đổi nghĩa trường cũ.
@@ -11,7 +11,7 @@ Tiền tố `/api/v1`. JSON dùng `lowerCamelCase`, thời gian theo ISO 8601 UT
 - Người không phải quản trị viên gọi `/admin/…` cũng nhận đúng 404 `NOT_FOUND` đó.
 - Lỗi luôn có dạng `{"error": "MÃ"}`; giao diện tự đổi mã thành câu tiếng Việt.
 - Danh sách dài trả theo trang, mỗi trang tối đa 50 mục: gửi lại `nextCursor` ở tham số `cursor`; `null` là hết.
-- Ba nhóm: **công khai** (`/status`, `/auth/login/…`, `/auth/callback/…`, `/payments/stripe/webhook`), **quản trị**
+- Ba nhóm: **công khai** (`/status`, `/auth/login/…`, `/auth/callback/…`, `/payments/paddle/webhook`), **quản trị**
   (`/admin/…`), còn lại là **của người dùng**.
 
 ## Đăng nhập và tài khoản
@@ -82,13 +82,13 @@ Câu chưa dịch hoặc chưa đọc thì các trường tương ứng là `nul
 | Lời gọi | Kết quả |
 | --- | --- |
 | `GET /credits?cursor=` | 200 `{"balance": 45, "entries": [Entry], "nextCursor"}`, mới nhất trước |
-| `GET /credits/packs` | 200 `{"mode": "test", "packs": [{"id", "credits", "amountCents", "currency"}]}`; người gọi không mua được thì `packs` rỗng |
-| `POST /orders` `{"packId"}` | 201 `{"id", "status": "PENDING", "checkoutUrl"}`; đang tắt hoặc cổng thanh toán lỗi: 503 `PAYMENT_UNAVAILABLE` |
+| `GET /credits/packs` | 200 `{"mode": "sandbox", "clientToken": "test_...", "packs": [{"id", "credits", "amountCents", "currency"}]}`; người gọi không mua được thì `packs` rỗng và không có `clientToken` |
+| `POST /orders` `{"packId"}` | 201 `{"id", "status": "PENDING", "checkoutUrl"}`; đang tắt, người gọi không được mua, hoặc Paddle lỗi: 503 `PAYMENT_UNAVAILABLE`. `checkoutUrl` là trang Credit của C19 kèm `?_ptxn=<mã giao dịch>`; Paddle.js thấy tham số này thì tự mở khung thanh toán |
 | `GET /orders?cursor=`, `GET /orders/{id}` | 200 `{"id", "status", "credits", "amountCents", "currency", "createdAt"}` |
-| `POST /payments/stripe/webhook` | chỉ Stripe gọi: 200; sai chữ ký: 400 `INVALID_SIGNATURE` |
+| `POST /payments/paddle/webhook` | chỉ Paddle gọi: 200; sai chữ ký: 400 `INVALID_SIGNATURE` |
 
 `Entry` là `{"id", "kind", "amount", "jobId", "jobTitle", "orderId", "reason", "createdAt"}`; job đã xóa thì `jobTitle`
-là `null`. Luật credit, đơn mua và Stripe ở [`billing.md`](../../../specs/089-credit-ledger/contracts/billing.md).
+là `null`. Luật credit, đơn mua và Paddle ở [`billing.md`](../../../specs/089-credit-ledger/contracts/billing.md).
 
 ## Quản trị
 
@@ -108,7 +108,7 @@ Chỉ vai trò `ADMIN`. Đăng nhập quá lâu: 401 `REAUTH_REQUIRED`. Mọi l�
 | `POST /admin/jobs/{id}/cancel`, `POST /admin/jobs/{id}/retry` | 202; sai trạng thái: 409 `INVALID_STATE` |
 | `GET /admin/workers` | 200, mỗi mục có `name`, `capabilities`, `cpuThreads`, `lastSeenAt`, `currentTaskKind`, `completedCount` |
 | `GET /admin/orders?status=&cursor=` | 200, đơn mua kèm `accountEmail`, `gatewayUrl`, `warning` |
-| `POST /admin/orders/{id}/reconcile` | 200, đơn sau khi hỏi lại Stripe |
+| `POST /admin/orders/{id}/reconcile` | 200, đơn sau khi hỏi lại Paddle |
 
 ## Tình trạng hệ thống
 
@@ -130,3 +130,45 @@ Chỉ vai trò `ADMIN`. Đăng nhập quá lâu: 401 `REAUTH_REQUIRED`. Mọi l�
 
 `failureCode` của job: `NOT_A_VIDEO`, `NO_AUDIO`, `TOO_LONG`, `TRANSLATION_FAILED`, `TRANSLATION_BUDGET`,
 `INSUFFICIENT_CREDIT`, `CANCELLED`, `PROCESSING_FAILED`.
+
+## Thêm ở phase sau
+
+Các dòng dưới đây là hợp đồng dự kiến. Issue nào làm phần nào thì chốt lại phần đó trong PR của mình trước khi viết mã.
+
+| Phase | Lời gọi | Kết quả | Issue |
+| --- | --- | --- | --- |
+| 2 | `GET /voices` | 200 `{"voices": [{"id", "name", "lang", "relativeCost"}], "defaultVoiceId"}` | #120 |
+| 2 | `POST /uploads` thêm `voiceId` | bỏ trống thì dùng giọng mặc định; giọng lạ: 400 `INVALID_REQUEST` | #120 |
+| 2 | `GET /jobs/{id}/timings` | 200 `{"timings": [{"stage", "segmentIndex", "attempt", "workerName", "startedAt", "endedAt", "computeMs", "outcome"}]}`; giờ theo đồng hồ máy điều phối, `outcome` là `DONE`, `EXPIRED` hoặc `FAILED` | #119 |
+| 3 | `PATCH /jobs/{id}/utterances` `{"edits": [{"id", "targetText"}]}`, tối đa 50 câu | 202, job sang `REVISING`; đang sửa dở: 409 `INVALID_STATE`. `Utterance` có thêm `machineText` (bản máy dịch) và `isEdited` | #139 |
+| 3 | như trên, mỗi mục là `{"id", "sourceText"}` | 202, dịch lại câu đó rồi đọc lại | #148 |
+| 3 | `POST /jobs/{id}/revoice` `{"voiceId"}` | 201 `{"jobId"}`, job mới dùng lại phần chép lời và bản dịch; không đủ credit: 402 `INSUFFICIENT_CREDIT` | #145 |
+| 3 | `POST /uploads/{id}/complete` khi đã có bản xong của đúng tệp đó | 201 `{"jobId", "reused": true}`, không trừ credit | #150 |
+| 3 | `POST /uploads` thêm `originalVolumePercent`, từ 0 tới 30 | giữ tiếng gốc nhỏ bên dưới | #146 |
+| 3 | `GET /glossary`, `PUT /glossary` | 200 `{"terms": [{"source", "target"}]}`, tối đa 200 mục | #144 |
+| 3 | `GET /jobs/{id}/hls/master.m3u8` và các tệp cùng thư mục | 200; chưa có đoạn nào phát được: 404 | #141 |
+| 3 | `POST /jobs/{id}/shares` `{"allowDownload"}`, `GET /jobs/{id}/shares`, `DELETE /shares/{id}` | 201 `{"id", "url", "expiresAt"}`; 200; 204. `allowDownload` là `false` thì tệp chỉ trả dạng `inline`, còn `?download=1` trả 404 | #140 |
+| 3 | `GET /shared/{token}`, `/shared/{token}/files/{name}`, `/shared/{token}/utterances` | công khai; hết hạn hoặc bị thu hồi: 404 | #140 |
+| 3 | `POST /shared/{token}/reports` `{"reason", "contact"}` | công khai, 202 | #149 |
+| 3 | `GET /admin/reports`, `POST /admin/shares/{id}/revoke` | 200; 204 | #149 |
+| 4 | `GET /api-keys`, `POST /api-keys` `{"name"}`, `DELETE /api-keys/{id}` | 200; 201 kèm khóa, chỉ hiện một lần; 204 | #152 |
+| 4 | `POST /jobs` `{"artifactId", "title", "voiceId", "rightsConfirmed"}` | 201 `{"jobId"}`, cho tệp đã gửi qua LDTP | #153 |
+| 5 | `GET /subscription`, `POST /subscription` `{"planId"}`, `DELETE /subscription` | 200; 201 `{"checkoutUrl"}`; 202, hủy vào cuối kỳ | #108 |
+| 5 | `PATCH /subscription` `{"planId"}` | 202, gói mới tính từ kỳ sau | #110 |
+| 5 | `POST /billing/portal` | 201 `{"url"}` | #110 |
+| 5 | `GET /me/consents`, `POST /me/consents` `{"kind", "documentVersion", "granted"}` | 200; 204. `kind` là `TERMS` hoặc `TRANSLATION_ABROAD`. Chưa đồng ý mà gọi `POST /uploads`: 403 `CONSENT_REQUIRED` | #163 |
+| 5 | `POST /me/export`, `GET /me/export` | 202; 200 kèm liên kết tải khi xong | #171 |
+| 5 | `GET /me/notifications`, `PUT /me/notifications` | 200 | #167 |
+| 5 | `POST /notifications/unsubscribe` `{"token"}` | công khai, không đòi mã CSRF: 204; mã sai: 404 | #167 |
+| 5 | mọi `/admin/…` khi phiên không qua xác minh 2 bước | 403 `MFA_REQUIRED` | #107 |
+| 6 | `GET /jobs/{id}/files/dub.en.m4a`, `GET /shared/{token}/files/dub.en.m4a` | 200, riêng dải tiếng Anh, dài bằng video gốc | #174 |
+| 6 | `GET /shared/{token}/hls/audio.m3u8` và các mảnh tiếng | công khai, cho video còn đang xử lý; chưa có đoạn nào: 404 | #174 |
+| 6 | `PUT /jobs/{id}/youtube` `{"videoId"}`, `GET /admin/youtube-links`, `POST /admin/youtube-links/{id}/approve` | 202, chờ quản trị viên duyệt; 200; 204 | #178 |
+| 6 | `GET /dubs?source=youtube&id={videoId}` | công khai: 200 `{"dubId", "durationMs", "audioUrl", "subtitles"}`, chỉ với video đã duyệt; khác thì 404. `audioUrl` trỏ tới `GET /dubs/{dubId}/audio`, cũng công khai và có `Range` | #178 |
+| 6 | `GET /admin/worker-keys`, `POST /admin/worker-keys` `{"name"}`, `DELETE /admin/worker-keys/{id}` | 200; 201 kèm khóa, chỉ hiện một lần; 204 | #185 |
+
+Mã lỗi job thêm sau: `VOICE_UNAVAILABLE` (Phase 2, #120) và `WRONG_LANGUAGE` (Phase 6, #188).
+
+Yêu cầu dùng khóa API (Phase 4) gửi header `Authorization: Bearer <khóa>` và không cần mã CSRF. Khóa không gọi được nhóm
+quản trị (404), và nhận 403 `KEY_NOT_ALLOWED` với `/api-keys`, `/auth/…`, `DELETE /me`, mua credit và gói tháng: lộ khóa thì
+không mất tài khoản hay tiền.

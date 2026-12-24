@@ -34,7 +34,7 @@ Không khóa và không xóa được tài khoản `ADMIN`: muốn vậy thì b�
 | Khu quản trị, tính từ lúc đăng nhập | 8 giờ | `c19.admin.max-login-age` |
 
 - Phiên lưu trong database, nên deploy không làm ai bị đăng xuất.
-- Phiên chỉ giữ mã tài khoản và giờ đăng nhập. Không giữ token của Google, vì database được sao lưu sang máy khác.
+- Phiên chỉ giữ mã tài khoản và giờ đăng nhập; Phase 5 thêm một cờ cho biết đã qua xác minh 2 bước (#107). Không giữ token của Google, vì database được sao lưu sang máy khác.
 - Vai trò và trạng thái tính lại ở mỗi yêu cầu, không giữ trong phiên: phiên sống qua khởi động lại, nên giữ vai trò
   cũ thì người vừa bị bỏ khỏi `C19_ADMIN_EMAILS` vẫn vào được khu quản trị.
 - Khu quản trị để yên tính từ lần gọi API quản trị gần nhất. Trang quản trị không tự gọi lại theo chu kỳ, nếu không thì
@@ -61,6 +61,9 @@ sửa hay xóa.
 | `CREDIT_ADJUSTED` | tài khoản, kèm số credit và lý do |
 | `JOB_CANCELLED`, `JOB_RETRIED` | job |
 | `ORDER_RECONCILED` | đơn mua |
+
+Phase sau thêm: `SHARE_REVOKED` (#149), `SIGNUP_CHANGED` (#166), `YOUTUBE_LINK_APPROVED` (#178),
+`WORKER_KEY_CREATED` và `WORKER_KEY_REVOKED` (#185).
 
 Nhật ký chỉ ghi mã của đối tượng, không ghi email. Trang quản trị tra email lúc hiển thị, nên người đã xóa tài khoản
 hiện là "Đã xóa".

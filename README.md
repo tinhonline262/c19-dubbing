@@ -141,11 +141,14 @@ curl http://localhost:8080/actuator/health
 
 ## Lộ trình
 
-- [ ] Phase 1: End-to-End Dubbing MVP. Tải video trên web, nhận bản tiếng Anh; quản trị, credit, mua thử qua Stripe
+- [ ] Phase 1: End-to-End Dubbing MVP. Đăng nhập, tải video trên web, nhận bản tiếng Anh
 - [ ] Phase 2: nhiều máy, khớp hình
+- [ ] Đồ án: đo kiểm, báo cáo, nộp bài (18/2/2027)
+- [ ] Phase 1B: quản trị, credit, mua thử qua Paddle
 - [ ] Phase 3: sửa lời và chia sẻ
-- [ ] Phase 4: CLI và khóa API (song song)
-- [ ] Phase 5: go-live, thu tiền thật (sau khi nộp đồ án)
+- [ ] Phase 4: CLI và khóa API
+- [ ] Phase 5: go-live, thu tiền thật
+- [ ] Phase 6: tiện ích Chrome, thêm ngôn ngữ, nhiều máy điều phối
 
 Cổng của từng phase ở [docs/phases.md](docs/phases.md), việc đang mở ở
 [milestone](https://github.com/tinhonline262/c19-dubbing/milestones).

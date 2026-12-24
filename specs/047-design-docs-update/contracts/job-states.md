@@ -1,4 +1,4 @@
-# Trạng thái job và dữ liệu, Phase 1
+# Trạng thái job và dữ liệu
 
 ## Chuyển trạng thái
 
@@ -17,8 +17,22 @@
 | mọi trạng thái trừ `DONE`, `FAILED` | `FAILED` | tệp hỏng; một việc hỏng quá số lần cho phép; quản trị viên hủy, mã `CANCELLED` |
 
 `DONE` và `FAILED` là trạng thái cuối. `DEGRADED` có video gốc và phụ đề Việt. Mọi chuyển khác bị từ chối.
-Trạng thái `PLAYABLE` trong bản mẫu của web thuộc Phase 3. Trừ và hoàn credit theo trạng thái
-xem [`billing.md`](../../../specs/089-credit-ledger/contracts/billing.md); phần này làm ở #89, trước đó chuỗi xử lý bỏ qua bước trừ.
+Trừ và hoàn credit theo trạng thái xem [`billing.md`](../../../specs/089-credit-ledger/contracts/billing.md); phần này làm ở #89, trước đó chuỗi xử
+lý bỏ qua bước trừ.
+
+## Thêm ở phase sau
+
+| Phase | Từ | Sang | Khi nào |
+| --- | --- | --- | --- |
+| 3 | `DONE` | `REVISING` | người dùng sửa lời; bản đang có vẫn xem và tải được |
+| 3 | `REVISING` | `DONE` | bản mới xong thì thay bản cũ; đọc lại hỏng, hỏng quá số lần hoặc quản trị viên hủy thì giữ bản cũ và báo lỗi ở câu vừa sửa |
+| 3 | tạo mới | `SYNTHESIZING` | bản giọng khác của một job đã `DONE` (#145): chép sang danh sách đoạn, lời và bản dịch |
+
+- `REVISING` không bao giờ sang `FAILED`: bản đã xong vẫn dùng được. Đây là ngoại lệ của dòng cuối bảng trên.
+- Viết ngắn lại câu dài (Phase 2, #118) diễn ra trong `SYNTHESIZING`, theo từng đoạn, không thêm trạng thái.
+- Xem khi đang xử lý (Phase 3, #141) không thêm trạng thái: `Job` có thêm trường `readyMs`, số mili giây đầu
+  video đã nghe được tiếng Anh. Trạng thái `PLAYABLE` trong bản mẫu của web được bỏ.
+- Sửa lời không trừ thêm credit.
 
 ## Dữ liệu
 

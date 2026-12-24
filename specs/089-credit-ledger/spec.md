@@ -8,7 +8,7 @@
 
 **Status**: Draft, chờ owner duyệt
 
-**Input**: Issue #89. Mỗi video tốn máy và tốn tiền dịch, nên mỗi người chỉ được dùng một lượng nhất định. Hệ thống tính bằng credit: 1 credit là 1 phút video. Phase 1 tặng credit chứ không bán, nhưng sổ credit phải đúng ngay từ đầu vì sau này nó là tiền thật.
+**Input**: Issue #89. Mỗi video tốn máy và tốn tiền dịch, nên mỗi người chỉ được dùng một lượng nhất định. Hệ thống tính bằng credit: 1 credit là 1 phút video. Giai đoạn này tặng credit chứ không bán, nhưng sổ credit phải đúng ngay từ đầu vì sau này nó là tiền thật.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -54,12 +54,13 @@ Là người dùng, tôi chỉ mất credit cho video đã xong.
 ### Measurable Outcomes
 
 - **SC-001**: 50 lần cùng trừ 5 credit từ số dư 20: đúng 4 lần được, số dư về 0, trên cả H2 và PostgreSQL.
-- **SC-002**: Chạy 1.000 job giả xong, hỏng, xóa ngẫu nhiên: tổng đã trừ khớp với tổng credit của các job `DONE`.
+- **SC-002**: Chạy 1.000 job giả xong, hỏng, xóa ngẫu nhiên: tổng `CHARGE` cộng `REFUND` đúng bằng tổng credit của mọi job từng tới `DONE`, kể cả job đã xóa; job hỏng hoặc bị xóa trước khi `DONE` có tổng bằng 0.
 
 ## Assumptions
 
 - Ngoài phạm vi: không làm API hay giao diện: việc đó thuộc #93.
-- Ngoài phạm vi: không đụng tới tiền hay Stripe.
+- Ngoài phạm vi: không đụng tới tiền hay Paddle.
 - Ngoài phạm vi: không làm credit hết hạn: để #111; lúc đó chỉ thêm một loại bút toán mới.
 - Cần xong trước: #88 (Lưu tài khoản, lời mời và phiên đăng nhập trong database).
 - Cần xong trước: #59 (Chạy một job từ đầu tới cuối bằng động cơ giả).
+- Cần xong trước: #64 (Tải kết quả về, dịch lại khi lỗi và xóa hẳn video).

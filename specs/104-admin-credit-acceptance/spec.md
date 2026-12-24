@@ -8,7 +8,7 @@
 
 **Status**: Draft, chờ owner duyệt
 
-**Input**: Issue #104. Đây là cổng thứ hai và là cổng cuối của Phase 1. Luồng lồng tiếng đã chạy; giờ kiểm phần vận hành: owner tự quản được người dùng và credit, và luồng mua chạy đúng với thẻ thử.
+**Input**: Issue #104. Đây là cổng của Phase 1B. Luồng lồng tiếng đã chạy; giờ kiểm phần vận hành: owner tự quản được người dùng và credit, và luồng mua chạy đúng với thẻ thử.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -24,7 +24,7 @@ Là owner, tôi vận hành được sản phẩm từ trình duyệt mà không
 
 1. **Given** tài khoản thường, **When** gọi mọi API quản trị, **Then** luôn nhận 404.
 2. **Given** có 20 job đã xong, hỏng và bị xóa, **When** cộng sổ credit bằng tay, **Then** khớp với số dư từng người.
-3. **Given** mua thử rồi hoàn tiền, **When** đối chiếu Stripe với sổ credit, **Then** khớp từng đơn.
+3. **Given** mua thử rồi hoàn tiền, **When** đối chiếu Paddle với sổ credit, **Then** khớp từng đơn.
 
 ### Edge Cases
 
@@ -35,7 +35,7 @@ Là owner, tôi vận hành được sản phẩm từ trình duyệt mà không
 ### Functional Requirements
 
 - **FR-001**: Mọi tiêu chí MUST có bằng chứng là số liệu hoặc ảnh chụp.
-- **FR-002**: Tiêu chí không đạt MUST có issue sửa trước khi đóng Phase 1.
+- **FR-002**: Tiêu chí không đạt MUST có issue sửa trước khi đóng Phase 1B.
 
 ## Success Criteria *(mandatory)*
 
@@ -52,9 +52,9 @@ Là owner, tôi vận hành được sản phẩm từ trình duyệt mà không
 - Cần xong trước: #71 (Nghiệm thu luồng lồng tiếng trên production).
 - Cần xong trước: #95 (Cho quản trị viên xem job, máy xử lý và sức khỏe hệ thống).
 - Cần xong trước: #100 (Cho quản trị viên cộng, trừ credit kèm lý do).
-- Cần xong trước: #102 (Cho quản trị viên xem đơn mua và hỏi lại Stripe).
+- Cần xong trước: #102 (Cho quản trị viên xem đơn mua và hỏi lại Paddle).
 - Cần xong trước: #97 (Cho người dùng đăng xuất mọi thiết bị và tự xóa tài khoản).
-- Cần xong trước: #103 (Nối Stripe chế độ thử vào staging và production).
+- Cần xong trước: #103 (Nối Paddle sandbox vào staging và production).
 - Cần xong trước: #98 (Xem video đã lồng tiếng, phụ đề và độ lệch ngay trên dashboard).
 - Cần xong trước: #87 (Chặn mã lạ và chặn nhúng khung trên trang web).
 - Cần xong trước: #86 (Chặn vi phạm kiến trúc ngay trong CI).
