@@ -13,7 +13,10 @@ import https from 'node:https';
 
 const CC_VERSION = process.env.OCR_CLAUDE_CC_VERSION || '2.1.352.b90';
 const BILLING_TEXT = `x-anthropic-billing-header: cc_version=${CC_VERSION}; cc_entrypoint=sdk-cli;`;
-const PORT = 8787;
+const PORT = Number(process.env.OCR_PROXY_PORT || 8787);
+const MAX_BODY = 10 * 1024 * 1024;
+// Header hop-by-hop không được chuyển tiếp nguyên vẹn giữa hai kết nối.
+const HOP = new Set(['connection', 'keep-alive', 'proxy-authenticate', 'proxy-authorization', 'te', 'trailer', 'transfer-encoding', 'upgrade']);
 const agent = new https.Agent({ keepAlive: true });
 
 const server = http.createServer((req, res) => {
@@ -24,10 +27,23 @@ const server = http.createServer((req, res) => {
     return;
   }
   const chunks = [];
-  req.on('data', (chunk) => chunks.push(chunk));
+  let size = 0;
+  req.on('data', (chunk) => {
+    size += chunk.length;
+    if (size > MAX_BODY) {
+      res.writeHead(413, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ type: 'error', error: { type: 'invalid_request_error', message: 'proxy: body quá lớn' } }));
+      req.destroy();
+      return;
+    }
+    chunks.push(chunk);
+  });
   req.on('end', () => {
     let body = Buffer.concat(chunks);
     const headers = { ...req.headers, host: 'api.anthropic.com' };
+    for (const h of HOP) delete headers[h];
+    delete headers['content-length']; // đặt lại sau khi sửa body
+    let bodyChanged = false;
     if (req.method === 'POST' && body.length > 0) {
       try {
         const json = JSON.parse(body.toString('utf8'));
@@ -44,6 +60,7 @@ const server = http.createServer((req, res) => {
             json.system = [billing];
           }
           body = Buffer.from(JSON.stringify(json));
+          bodyChanged = true;
         }
       } catch {
         // Không phải JSON thì chuyển tiếp nguyên vẹn.
@@ -61,7 +78,14 @@ const server = http.createServer((req, res) => {
     }, (upstreamRes) => {
       console.log(`${req.method} ${req.url} -> ${upstreamRes.statusCode}`);
       upstreamRes.on('error', () => res.destroy());
-      res.writeHead(upstreamRes.statusCode ?? 502, upstreamRes.headers);
+      if (res.destroyed) {
+        upstreamRes.destroy();
+        return;
+      }
+      const outHeaders = { ...upstreamRes.headers };
+      for (const h of HOP) delete outHeaders[h];
+      if (bodyChanged) delete outHeaders['content-encoding']; // body đã giải nén khi parse JSON
+      res.writeHead(upstreamRes.statusCode ?? 502, outHeaders);
       upstreamRes.pipe(res);
     });
     upstream.on('error', (err) => {

@@ -2,9 +2,9 @@ name: ai-review
 # Duyệt PR bằng action chính thức alibaba/open-code-review, kích hoạt bằng workflow_run:
 # khi workflow `ci` hoàn thành trên nhánh PR, GitHub chạy bản sao của tệp này trên nhánh
 # đích (main) — nên PR không sửa được logic duyệt chính nó và secret
-# CLAUDE_CODE_OAUTH_TOKEN chỉ nằm trong mã tin cậy của nhánh đích. Action checkout nền
+# CLAUDE_CODE_OAUTH_TOKEN chỉ nằm trong mã tin cậy của nhánh mặc định. Action checkout nền
 # tin cậy và chỉ tải các blob của head, không thực thi mã của PR; rule
-# (.opencodereview/rule.json) và proxy LLM cũng lấy từ nhánh đích.
+# (.opencodereview/rule.json) và proxy LLM cũng lấy từ nhánh mặc định.
 # Mô hình LLM: Claude qua token OAuth (gói Pro) gửi theo header Authorization: Bearer.
 # Haiku 5.5 cần block x-anthropic-billing-header của Claude Code ở đầu `system`; proxy
 # cục bộ thêm block đó mà không đổi system prompt của OCR.
@@ -19,7 +19,8 @@ on:
     types: [completed]
 permissions: {}
 concurrency:
-  group: ai-review-${{ github.event.workflow_run.pull_requests[0].number }}
+  # Payload thiếu PR (push nhánh) thì mỗi lượt một group, không hủy lẫn nhau
+  group: ai-review-${{ github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.id }}
   cancel-in-progress: true
 
 jobs:
@@ -57,7 +58,12 @@ jobs:
           fi
           # gh api trả .user.type; `gh pr view --json author` không có trường này
           info=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" \
-            --jq '{draft: .draft, userType: .user.type, state: .state, baseRef: .base.ref}')
+            --jq '{draft: .draft, userType: .user.type, state: .state, baseRef: .base.ref, headSha: .head.sha}')
+          # CI của commit cũ có thể xong sau commit mới: bỏ qua nếu head đã đổi
+          if [[ $(jq -r '.headSha' <<<"$info") != "$HEAD_SHA" ]]; then
+            echo "ai-review: PR #$PR_NUMBER đã có head mới hơn $HEAD_SHA — bỏ qua"
+            exit 0
+          fi
           if [[ $(jq -r '.draft' <<<"$info") == "true" ]]; then
             echo "ai-review: PR #$PR_NUMBER đang là nháp — bỏ qua"
           elif [[ $(jq -r '.userType' <<<"$info") == "Bot" ]]; then
@@ -71,7 +77,7 @@ jobs:
               echo "head_sha=$HEAD_SHA"
             } >> "$GITHUB_OUTPUT"
           fi
-      - name: Lấy proxy LLM từ nhánh đích
+      - name: Lấy proxy LLM từ nhánh mặc định
         if: steps.guard.outputs.review == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -80,7 +86,7 @@ jobs:
           proxy="$RUNNER_TEMP/ocr-llm-proxy.mjs"
           err="$RUNNER_TEMP/gh-proxy-err.txt"
           # Không truyền ref: API trả bản ở nhánh mặc định (main) — mã tin cậy, không
-          # phải bản trong PR. Nhánh đích thiếu proxy thì chặn, không fallback.
+          # phải bản trong PR. Nhánh mặc định thiếu proxy thì chặn, không fallback.
           if ! gh api "repos/$GITHUB_REPOSITORY/contents/.github/scripts/ocr-llm-proxy.mjs" \
               -H "Accept: application/vnd.github.raw" > "$proxy" 2>"$err"; then
             cat "$err" >&2
@@ -89,13 +95,15 @@ jobs:
           fi
       - name: Khởi động proxy LLM
         if: steps.guard.outputs.review == 'true'
+        env:
+          OCR_PROXY_PORT: '8787'
         run: |
           set -euo pipefail
           nohup node "$RUNNER_TEMP/ocr-llm-proxy.mjs" \
             >"$RUNNER_TEMP/ocr-proxy.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/ocr-proxy.pid"
           for _ in {1..50}; do
-            if curl -fsS http://127.0.0.1:8787/health >/dev/null; then
+            if curl -fsS "http://127.0.0.1:${OCR_PROXY_PORT}/health" >/dev/null; then
               exit 0
             fi
             sleep 0.1
@@ -103,8 +111,8 @@ jobs:
           cat "$RUNNER_TEMP/ocr-proxy.log" >&2
           echo "::error::Proxy LLM không khởi động được"
           exit 1
-      # Action tự checkout nền tin cậy của nhánh đích; rule.json trên đĩa vì vậy là bản
-      # của nhánh đích, PR không tự nới luật duyệt chính nó được.
+      # Action tự checkout nền tin cậy của nhánh mặc định; rule.json trên đĩa vì vậy là
+      # bản của nhánh mặc định, PR không tự nới luật duyệt chính nó được.
       - uses: alibaba/open-code-review@a4057fb8d401866eeb54b7317802fcff27d78b5c # v1.15.1
         if: steps.guard.outputs.review == 'true'
         with:
