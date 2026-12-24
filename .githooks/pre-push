@@ -12,7 +12,7 @@ schema='{"type":"object","required":["findings"],"properties":{"findings":{"type
 
 review() {
   local head=$1 tool count out findings
-  for tool in ocr claude jq; do
+  for tool in ocr claude jq timeout; do
     command -v "$tool" >/dev/null || { echo "pre-push: thiếu $tool, bỏ qua lượt duyệt của Claude"; return 0; }
   done
   local preview range
@@ -60,11 +60,14 @@ fi
 
 [[ -n $heads ]] || { echo "pre-push: không có ref nào cần duyệt"; exit 0; }
 for head in $heads; do
-  if git diff --quiet "$base...$head"; then continue; fi
+  # Quét trước khi xét diff rỗng: khóa thêm rồi xóa vẫn nằm trong lịch sử
   if command -v gitleaks >/dev/null; then
     gitleaks git --log-opts="$base..$head" --redact --no-banner \
       || { echo "pre-push: gitleaks phát hiện khóa hoặc gặp lỗi, đã chặn"; exit 1; }
+  else
+    echo "pre-push: CẢNH BÁO: thiếu gitleaks, chưa quét khóa bị lộ; CI vẫn quét khi mở PR"
   fi
+  if git diff --quiet "$base...$head"; then continue; fi
   if ! git diff --quiet "$base...$head" -- web; then
     [[ -d web/node_modules ]] || { echo "pre-push: chạy cd web && npm ci trước"; exit 1; }
     if ! (cd web && npm run --silent typecheck && npm run --silent lint --if-present); then
