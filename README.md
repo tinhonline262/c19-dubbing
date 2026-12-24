@@ -200,3 +200,5 @@ phép riêng; mô hình chép lời dự kiến (Zipformer 30M) theo CC BY-NC-ND
 [issues-url]: https://github.com/tinhonline262/c19-dubbing/issues
 [bug-url]: https://github.com/tinhonline262/c19-dubbing/issues/new?template=bug.yml
 [feature-url]: https://github.com/tinhonline262/c19-dubbing/issues/new?template=feature.yml
+
+Dòng thử ai-review, không merge.
