@@ -74,7 +74,7 @@ Thang của trang giới thiệu:
 | `text-figure` | 44 px, −0,045em, 700 | Inter Tight | Số liệu lớn, giá |
 | `text-title` | 20 px, −0,02em, 600 | Inter Tight | Tiêu đề phần |
 | `text-heading` | 15 px, −0,01em, 600 | Inter Tight | Tiêu đề nhỏ |
-| `serif-accent` | 21 px nghiêng | Instrument Serif | **Chỉ câu tiếng Anh**, kèm `lang="en"` |
+| `serif-accent` | 21 px nghiêng, 36–46 px ở tiêu đề trang chủ | Instrument Serif | **Chỉ câu tiếng Anh**, kèm `lang="en"` |
 | `eyebrow` | 10 px, 0,16em, in hoa | Geist Mono | Nhãn trên mỗi khối |
 | `text-lead`, `text-base`, `text-sm`, `text-xs` | 15, 13, 12, 11 px | Inter | Câu dẫn, nội dung, nhãn, nhật ký |
 
@@ -119,8 +119,9 @@ Dấu `>` do CSS thêm và không được đọc lên, nên đừng gõ vào nh
 | --- | --- | --- |
 | `DotTerrain`, `DotMorph`, `DotGlobe` | Đầu trang chủ, câu tuyên bố, cuối trang | Mỗi màn hình một cái |
 | `GlassPanel` | Thẻ trên lưới chấm ở đầu trang chủ | Một tấm mỗi trang: bộ lọc GPU chạy ở mọi khung hình |
-| `TextScramble` | Nhãn `eyebrow` | |
-| `WordReveal` | Tiêu đề và câu tuyên bố: từng từ sáng dần theo cuộn | Không dùng cho đoạn văn |
+| `TextScramble` | Nhãn `eyebrow` và tiêu đề đầu trang: nhiễu rồi nhả từng chữ một lần | |
+| `TranslatedTitle` | Tiêu đề trang chủ: nhả tiếng Việt, dừng 2,5 giây, thu về, nhả bản tiếng Anh rồi giữ nguyên | Chỉ trang chủ |
+| `WordReveal` | Tiêu đề phần và câu tuyên bố: từng từ sáng dần theo cuộn | Không dùng cho đoạn văn |
 | `ScrollProgress` | Thanh 3 px trên đỉnh trang giới thiệu | Đã có trong khung, không đặt thêm |
 | `HandoffStack` | Ba tới bốn chặng có thứ tự, tấm sau đè tấm trước | Một lần mỗi trang; màn hẹp hoặc thấp thì cuộn thường |
 | `PointerMotion` | `tilt` cho thẻ minh họa, `magnetic` cho nút chính lớn | Không bọc biểu mẫu |

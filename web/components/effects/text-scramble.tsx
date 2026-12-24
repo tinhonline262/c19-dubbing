@@ -1,76 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { MOTION_OK } from "@/lib/gsap";
-
-// Phỏng theo TextScramble của motion-primitives-website (MIT).
-const CHARSET = "ABCDEFGHKLMNOPRSTUVXYabcdeghiklmnopqrstuvxy0123456789";
-const STEP_MS = 40;
+import { useRef, useState } from "react";
+import { ScrambledWords } from "@/components/effects/scrambled-words";
+import { useScrambleClock } from "@/components/effects/use-scramble-clock";
+import { scrambleWords, type ScrambledWord } from "@/lib/scramble";
 
 interface TextScrambleProps {
   text: string;
+  /** Cụm từ trong text được phát sáng. */
+  highlight?: string;
   durationMs?: number;
 }
 
 /**
- * Chữ nhiễu rồi hiện dần từ trái sang khi vào khung nhìn. Chữ thật luôn nằm trong trang và giữ
- * chỗ, nên trình đọc màn hình đọc đúng và dòng không nhảy.
+ * Chữ nhiễu rồi hiện dần từ trái sang khi vào khung nhìn. Phỏng theo TextScramble của
+ * motion-primitives-website (MIT).
  */
-export function TextScramble({ text, durationMs = 900 }: TextScrambleProps) {
+export function TextScramble({ text, highlight, durationMs = 900 }: TextScrambleProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [scrambled, setScrambled] = useState<string[] | null>(null);
-  const words = text.split(" ");
+  const [frame, setFrame] = useState<ScrambledWord[] | null>(null);
 
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || !window.matchMedia(MOTION_OK).matches) {
-      return;
-    }
-    let timer: number | undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) {
-          return;
-        }
-        observer.disconnect();
-        const startedAt = performance.now();
-        timer = window.setInterval(() => {
-          const resolved = ((performance.now() - startedAt) / durationMs) * text.length;
-          if (resolved >= text.length) {
-            window.clearInterval(timer);
-            setScrambled(null);
-            return;
-          }
-          const noisy = Array.from(text, (char, index) =>
-            char === " " || index < resolved ? char : CHARSET[Math.floor(Math.random() * CHARSET.length)],
-          );
-          setScrambled(noisy.join("").split(" "));
-        }, STEP_MS);
-      },
-      { threshold: 0.4 },
-    );
-    observer.observe(element);
-    return () => {
-      observer.disconnect();
-      window.clearInterval(timer);
-    };
-  }, [text, durationMs]);
+  useScrambleClock(ref, text, (elapsedMs) => {
+    const isRunning = elapsedMs < durationMs;
+    setFrame(isRunning ? scrambleWords(text, (elapsedMs / durationMs) * text.length, text.length) : null);
+    return isRunning;
+  });
 
   return (
     <span ref={ref}>
-      {words.map((word, index) => (
-        <span key={index}>
-          {index > 0 && " "}
-          <span className="relative inline-block">
-            <span className={scrambled ? "opacity-0" : undefined}>{word}</span>
-            {scrambled && (
-              <span aria-hidden="true" className="absolute inset-0 text-accent-fg">
-                {scrambled[index]}
-              </span>
-            )}
-          </span>
-        </span>
-      ))}
+      <ScrambledWords text={text} highlight={highlight} frame={frame} />
     </span>
   );
 }
