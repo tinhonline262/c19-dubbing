@@ -1,0 +1,34 @@
+{
+  "exclude": [
+    "specs/**",
+    ".claude/skills/**",
+    "**/package-lock.json"
+  ],
+  "rules": [
+    {
+      "path": "core/src/main/**/*.java",
+      "rule": "Lõi là Java thuần. Báo lỗi khi mã dùng thư viện ngoài `java.*` và `vn.c19.core`, khi `core/model` dùng `usecase` hoặc `port`, khi lấy giờ bằng `Instant.now()` hay `System.currentTimeMillis()` thay vì `Clock` truyền vào, khi rẽ nhánh theo mã ngôn ngữ hay tên động cơ. Trừ và hoàn credit: bút toán chỉ được thêm, mỗi bút toán có khóa chống lặp, tiền là số nguyên. Hết hạn mượn việc: kiểm hai máy cùng giữ một việc và kết quả nộp muộn.",
+      "merge_system_rule": true
+    },
+    {
+      "path": "coordinator/src/main/**/*.java",
+      "rule": "Mọi API phải kiểm chủ sở hữu hoặc vai trò ở máy chủ. SQL chỉ nằm trong gói `persistence`; các gói ngoài `config` không gọi lẫn nhau. FFmpeg chạy bằng `ProcessBuilder` với danh sách tham số, không qua shell. Tên tệp, phụ đề và phản hồi LLM là dữ liệu không tin cậy: kiểm định dạng, độ dài, đường dẫn trước khi dùng. Giới hạn và thời hạn đọc từ cấu hình. Không log token, khóa, lời giảng hay prompt.",
+      "merge_system_rule": true
+    },
+    {
+      "path": "{protocol,dispatch-api,worker,client-cli,loadtest}/**/*.{java,proto}",
+      "rule": "Không dùng Spring. Độ dài đọc từ mạng phải bị chặn trên trước khi cấp phát bộ nhớ; khung bị cắt, sai CRC hoặc đứt giữa chừng phải có đường xử lý và đóng tài nguyên. LDTP và `.proto` chỉ được thêm: đổi nghĩa trường cũ, đổi kiểu hay dùng lại số trường là lỗi high. Máy xử lý và client không truy cập kho tệp trực tiếp.",
+      "merge_system_rule": true
+    },
+    {
+      "path": "web/**/*.{ts,tsx}",
+      "rule": "Web xuất ra tệp tĩnh: báo lỗi khi thêm API route, server action, `cookies()`/`headers()`, khóa bí mật hoặc nghiệp vụ. Hiệu ứng phải dọn listener, timer, canvas khi gỡ thành phần và tôn trọng `prefers-reduced-motion`. Số liệu giả lập phải ghi rõ là giả lập.",
+      "merge_system_rule": true
+    },
+    {
+      "path": "{.github,.githooks,deploy}/**",
+      "rule": "Action bên thứ ba ghim theo SHA. Không dùng `pull_request_target`, không nối `${{ github.event.* }}` do người ngoài nhập thẳng vào `run`, quyền của job ở mức thấp nhất. Cổng Docker phải gắn `127.0.0.1`. Không để khóa trong ảnh, trong log hay trong tham số lệnh. Script shell bắt đầu bằng `set -euo pipefail`. Action `alibaba/open-code-review` v1.15.1 được kích hoạt bằng workflow_run nên chạy bản sao trên nhánh đích; nó tự checkout nền tin cậy và tải lên artifact tên `ocr-review-result-<run_id>-<run_attempt>`; `incremental` chỉ bỏ qua nhận xét trùng chứ vẫn duyệt toàn bộ diff.",
+      "merge_system_rule": true
+    }
+  ]
+}
