@@ -71,7 +71,7 @@ export function PageHero({ eyebrow, title, highlight, children }: HeadingProps) 
         <div className="frame-pad grid gap-4 pt-20 pb-14 md:pt-28 md:pb-16">
           <Eyebrow text={eyebrow} />
           <h1 className="max-w-[24ch] text-display">
-            <WordReveal text={title} highlight={highlight} />
+            <TextScramble text={title} highlight={highlight} />
           </h1>
           <div className="max-w-[62ch] text-lead text-white/80">{children}</div>
         </div>

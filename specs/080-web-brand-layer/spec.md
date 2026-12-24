@@ -22,14 +22,15 @@ Là người mới mở trang, tôi thấy ngay sản phẩm làm gì và nút n
 
 **Acceptance Scenarios**:
 
-1. **Given** khách mở trang chủ, **When** trang hiện xong, **Then** tiêu đề có từ khóa phát sáng, câu tiếng Anh in nghiêng có chân, một cặp nút và một tấm kính trên lưới chấm.
+1. **Given** khách mở trang chủ, **When** trang hiện xong, **Then** tiêu đề tiếng Việt nhả từng chữ, sau 2,5 giây thu về và nhả bản tiếng Anh in nghiêng có chân tại chỗ, có từ khóa phát sáng, một cặp nút và một tấm kính trên lưới chấm.
 2. **Given** khách dùng điện thoại rộng 375 px, **When** mở từng trang, **Then** không trang nào tràn ngang.
+3. **Given** khách mở trang giới thiệu khác trang chủ, **When** trang hiện xong, **Then** tiêu đề nhả từng chữ một lần rồi giữ nguyên.
 
 ### Edge Cases
 
 - Chữ tiếng Việt có dấu trong phông không có dấu: không được xảy ra.
 - Trình duyệt không khúc xạ được nền: tấm kính vẫn đọc được.
-- Bật "giảm chuyển động": đủ nội dung, câu mẫu đứng yên tới khi bấm chạy.
+- Bật "giảm chuyển động": đủ nội dung, tiêu đề hai thứ tiếng đứng yên câu dưới câu trên, câu mẫu đứng yên tới khi bấm chạy.
 
 ## Requirements *(mandatory)*
 

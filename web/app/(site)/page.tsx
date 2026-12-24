@@ -9,6 +9,7 @@ import { HandoffStack } from "@/components/effects/handoff-stack";
 import { Marquee } from "@/components/effects/marquee";
 import { PointerMotion } from "@/components/effects/pointer-motion";
 import { Spotlight } from "@/components/effects/spotlight";
+import { TranslatedTitle } from "@/components/effects/translated-title";
 import { WordReveal } from "@/components/effects/word-reveal";
 import { SynthesisSample, TranscriptSample } from "@/components/handoff-samples";
 import { HeroSample } from "@/components/hero-sample";
@@ -102,13 +103,10 @@ export default function HomePage() {
                 <StatusDot active /> Đang phát triển, xem lộ trình <ArrowRight aria-hidden="true" className="size-3.5" />
               </Link>
               <h1 className="text-display">
-                <span className="block">Bài giảng tiếng Việt,</span>
-                <span className="block">
-                  nghe bằng <span className="text-glow">tiếng Anh</span>
-                </span>
-                <span lang="en" className="mt-3 block serif-accent text-white/85">
-                  heard in English, in time with every picture
-                </span>
+                <TranslatedTitle
+                  vietnamese={[{ text: "Bài giảng tiếng Việt," }, { text: "nghe bằng tiếng Anh", highlight: "tiếng Anh" }]}
+                  english={[{ text: "Vietnamese lectures," }, { text: "heard in English", highlight: "in English" }]}
+                />
               </h1>
               <p className="max-w-[54ch] text-lead text-white/80">
                 Tải video lên một lần. C19 chép lời, dịch và đọc tiếng Anh khớp với từng câu trên hình.

@@ -22,3 +22,4 @@
 
 - [x] T008 [US1] Bỏ `DotButton`, trả nút và nhãn về kiểu cũ, chỉ giữ màu mới
 - [x] T009 [US1] Trả dashboard về kiểu cũ, kiểu mới chỉ bật trên trang giới thiệu
+- [x] T010 [US1] Tiêu đề đầu trang nhả từng chữ như bản đầu; trang chủ thu tiếng Việt về rồi nhả bản tiếng Anh
