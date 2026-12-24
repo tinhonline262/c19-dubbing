@@ -4,9 +4,10 @@
 //
 // Quyết định của owner (2026-12-24): giữ cơ chế này thay vì API key. Đã kiểm chứng trên
 // máy: thiếu block thì 5.5 trả 429, thêm block thì 200. Rủi ro được chấp nhận: Anthropic
-// siết chính sách có thể từ chối hoặc khóa token subscription. Dự phòng đã kiểm: đổi
-// llm_model sang claude-haiku-4-5-20251001 (chạy không cần proxy, đã thử 200) hoặc dùng
-// API key chính thức.
+// siết chính sách có thể từ chối hoặc khóa token subscription.
+// Điều kiện kích hoạt dự phòng: khi job ai-review fail vì lỗi 429/xác thực hai lượt chạy
+// liên tiếp, hoặc token bị thu hồi — đổi llm_model sang claude-haiku-4-5-20251001 (chạy
+// không cần proxy, đã thử 200) hoặc dùng API key chính thức.
 import http from 'node:http';
 import https from 'node:https';
 

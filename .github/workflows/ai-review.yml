@@ -72,7 +72,7 @@ jobs:
             # hiện proxy bị đổi mà quên cập nhật hash; cố ý đổi proxy thì phải sửa cả hash,
             # nên thay đổi hiện rõ trong diff khi người duyệt xem PR.
             src="$GITHUB_WORKSPACE/.github/scripts/ocr-llm-proxy.mjs"
-            pinned=926f6a7be0ca285b836cadfcf74bc5694e50f589bcabe581c967035dde35a569
+            pinned=395e74e295e618a46ad5d2e78b35e0667661ea933cd0fd0b83390b2658bc80fc
             actual=$(sha256sum "$src" | cut -d' ' -f1)
             if [[ "$actual" != "$pinned" ]]; then
               echo "::error::Proxy trong PR khác bản bootstrap đã duyệt (thực tế ${actual}, mong đợi ${pinned}). Nếu cố ý đổi proxy thì cập nhật pinned trong workflow cùng PR."
@@ -101,6 +101,12 @@ jobs:
           exit 1
       # Action checkout lại merge ref, nên rule.json của PR có trên đĩa. Tệp truyền qua `rule`
       # được ưu tiên: exclude và rule của nhánh đích thắng bản trong PR.
+      # Rủi ro tồn dư (OCR round 3 trên PR #194): PR cùng repo có thể sửa chính workflow
+      # này để in CLAUDE_CODE_OAUTH_TOKEN ra ngoài. Các lớp bù trừ (chỉ PR cùng repo, quyền
+      # tối thiểu, token subscription xoay vòng được) hạn chế hậu quả chứ không chặn được
+      # lộ token. Owner chấp nhận bằng văn bản và phê duyệt khi merge PR này (CODEOWNERS
+      # /.github/ bắt chủ sở hữu duyệt). Cứng hóa sau: chuyển lượt duyệt sang workflow_run
+      # trên nhánh đích (action OCR hỗ trợ) để logic duyệt không do PR sửa.
       - uses: alibaba/open-code-review@a4057fb8d401866eeb54b7317802fcff27d78b5c # v1.15.1
         with:
           llm_url: http://127.0.0.1:8787
