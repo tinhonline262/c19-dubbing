@@ -8,7 +8,7 @@
 
 **Status**: Draft, chờ owner duyệt
 
-**Input**: Issue #144. Mô hình chép lời chỉ nhận đúng khoảng 29% từ tiếng Anh nằm trong câu tiếng Việt, theo bài đo của VietNote ASR. Người dạy cùng một môn dùng lại đúng các thuật ngữ đó ở mọi bài, nên khai một lần sẽ đỡ sửa tay nhiều lần.
+**Input**: Issue #144. Mô hình chép lời chỉ nhận đúng khoảng 29% từ tiếng Anh nằm trong câu tiếng Việt, và bản được phép thương mại sẽ thay vào ở #106 chỉ khoảng 14%, theo bài đo của VietNote ASR. Người dạy cùng một môn dùng lại đúng các thuật ngữ đó ở mọi bài, nên khai một lần sẽ đỡ sửa tay nhiều lần.
 
 ## User Scenarios & Testing *(mandatory)*
 

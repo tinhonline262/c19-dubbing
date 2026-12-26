@@ -43,7 +43,7 @@ Là người dùng, tôi tải video thật lên và nhận lại video thật.
 
 ### Measurable Outcomes
 
-- **SC-001**: Video mẫu 5 phút qua tách và ghép trong 60 giây trên laptop.
+- **SC-001**: Video mẫu 5 phút qua tách và ghép trong 20 giây trên laptop, kể cả lúc tải và gửi tệp.
 - **SC-002**: Sau 20 việc, thư mục tạm trống.
 
 ## Assumptions

@@ -37,8 +37,9 @@ Là sinh viên quốc tế, tôi nghe đủ mọi thuật ngữ và con số tro
 ### Functional Requirements
 
 - **FR-001**: Hệ thống MUST NOT bỏ từ nào mà không ghi nhận.
-- **FR-002**: Hệ thống MUST đọc được số nguyên tới một tỷ và số thập phân.
-- **FR-003**: Từ điển bổ sung MUST là tệp dữ liệu, thêm từ không phải sửa mã.
+- **FR-002**: Mọi từ đưa vào mô hình MUST có trong từ điển: gặp từ lạ, thư viện ghi nguyên từ đó ra stderr, tức là lời giảng lọt vào log.
+- **FR-003**: Hệ thống MUST đọc được số nguyên tới một tỷ và số thập phân.
+- **FR-004**: Từ điển bổ sung MUST là tệp dữ liệu, thêm từ không phải sửa mã.
 
 ## Success Criteria *(mandatory)*
 
@@ -52,3 +53,4 @@ Là sinh viên quốc tế, tôi nghe đủ mọi thuật ngữ và con số tro
 - Ngoài phạm vi: không dùng thư viện `piper-phonemize`: giấy phép GPL-3.0 không hợp với dự án MIT.
 - Ngoài phạm vi: không ghi nội dung câu vào log, chỉ ghi số lượng.
 - Ngoài phạm vi: không gọi mô hình.
+- Cần xong trước: #39 (Tải đủ mô hình AI bằng một lệnh).

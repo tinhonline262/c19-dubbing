@@ -25,13 +25,14 @@ Là người dùng, video của tôi tự đi qua mọi bước tới lúc xong.
 1. **Given** job mới có 4 đoạn, **When** chạy với động cơ giả, **Then** job tới `DONE`, có video và hai phụ đề.
 2. **Given** bộ dịch luôn lỗi, **When** chạy, **Then** job dừng ở `DEGRADED`, tải được phụ đề Việt.
 3. **Given** job ở `DEGRADED`, bộ dịch chạy lại được, **When** bấm dịch lại, **Then** job tới `DONE`, không chép lời lại, không dịch lại câu đã có.
-4. **Given** bộ dịch giả mới trả câu của đoạn 1 trên 4 đoạn, **When** chờ, **Then** đoạn 1 đã được giao đi đọc trong khi job còn ở `TRANSLATING`.
+4. **Given** bộ dịch giả mới trả câu của nhóm 1 trên 12 nhóm, **When** chờ, **Then** nhóm 1 đã được giao đi đọc trong khi job còn ở `TRANSLATING`.
 5. **Given** một việc hỏng quá 3 lần, **When** chạy, **Then** job vào `FAILED` kèm mã lý do.
 
 ### Edge Cases
 
-- Các đoạn xong không theo thứ tự, kể cả đoạn đã đọc xong trước khi dịch hết bài.
-- Đoạn không có câu nào: không tạo việc đọc.
+- Các nhóm xong không theo thứ tự, kể cả nhóm đã đọc xong trước khi dịch hết bài.
+- Câu dài hơn 8 giây: tự thành một nhóm. Đoạn không có câu nào: không sinh nhóm nào.
+- Có đủ bản tiếng Anh nhưng thiếu bản tiếng Việt đã thêm dấu câu: job vẫn xong, phụ đề Việt dùng lời chép gốc.
 - Video không có tiếng nói: job xong với phụ đề rỗng hoặc báo lỗi rõ, theo hợp đồng.
 - Xóa job khi đang chạy: việc còn lại bị hủy.
 
@@ -40,10 +41,11 @@ Là người dùng, video của tôi tự đi qua mọi bước tới lúc xong.
 ### Functional Requirements
 
 - **FR-001**: Job MUST chỉ đổi trạng thái theo hợp đồng.
-- **FR-002**: Kết quả mỗi bước MUST được lưu trước khi tạo việc cho bước sau; bản dịch lưu theo từng đoạn.
-- **FR-003**: Việc đọc của một đoạn MUST NOT chờ bản dịch của đoạn khác.
-- **FR-004**: Lỗi của một job MUST NOT ảnh hưởng job khác.
-- **FR-005**: Chế độ `dev` MUST chạy được cả chuỗi bằng động cơ giả; chế độ `prod` MUST NOT bật được chúng.
+- **FR-002**: Kết quả mỗi bước MUST được lưu trước khi tạo việc cho bước sau; bản dịch lưu theo từng nhóm.
+- **FR-003**: Việc đọc của một nhóm MUST NOT chờ bản dịch của nhóm khác.
+- **FR-004**: Lần chia nhóm đầu MUST chỉ phụ thuộc danh sách câu và cấu hình. Số nhóm đã lưu MUST NOT tính lại; nhóm đọc lại về sau lấy số kế tiếp.
+- **FR-005**: Lỗi của một job MUST NOT ảnh hưởng job khác.
+- **FR-006**: Chế độ `dev` MUST chạy được cả chuỗi bằng động cơ giả; chế độ `prod` MUST NOT bật được chúng.
 
 ## Success Criteria *(mandatory)*
 

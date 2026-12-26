@@ -6,7 +6,7 @@ option java_package = "vn.c19.dispatch.v1";
 
 service Dispatch {
   rpc Register(RegisterRequest) returns (RegisterReply);
-  rpc LeaseTask(LeaseRequest) returns (LeaseReply);  // chờ tối đa 20 giây nếu chưa có việc
+  rpc LeaseTask(LeaseRequest) returns (LeaseReply);  // chờ tối đa 20 giây, có việc là trả về ngay
   rpc Heartbeat(HeartbeatRequest) returns (HeartbeatReply);
   rpc CompleteTask(CompleteRequest) returns (CompleteReply);
   rpc FailTask(FailRequest) returns (FailReply);
@@ -37,6 +37,7 @@ message RegisterReply {
   int32 heartbeat_seconds = 2;
 }
 
+// Máy chạy nhiều việc cùng lúc thì gọi nhiều LeaseTask song song với cùng worker_id.
 message LeaseRequest { string worker_id = 1; }
 message LeaseReply { optional Task task = 1; }  // trống nghĩa là hỏi lại
 
@@ -46,9 +47,10 @@ message Task {
   Capability needs = 3;
   string input_artifact_id = 4;  // tải qua LDTP; SPLIT và MUX: video gốc
   int64 segment_start_ms = 5;
-  repeated Utterance utterances = 6;  // SYNTHESIZE và MUX
-  repeated Segment segments = 7;      // MUX: WAV đã đọc của từng đoạn
+  repeated Utterance utterances = 6;  // SYNTHESIZE: các câu của một nhóm; MUX: mọi câu
+  repeated Segment segments = 7;      // MUX: WAV đã đọc của từng nhóm, index là group_index
   int64 segment_target_ms = 8;        // SPLIT: cỡ đoạn mong muốn, từ c19.jobs.segment-seconds
+  double max_speed = 9;               // SYNTHESIZE: hệ số co tối đa, từ c19.timing.max-speed; 1 là không co
 }
 
 message Segment {
@@ -65,11 +67,12 @@ message Utterance {
   int64 slot_ms = 4;
   string source_text = 5;
   string target_text = 6;
-  int64 audio_offset_ms = 7;  // vị trí và độ dài câu trong WAV của đoạn
+  int64 audio_offset_ms = 7;  // vị trí và độ dài câu trong WAV của nhóm, đo sau khi co
   int64 audio_ms = 8;
   int32 segment_index = 9;
-  double speed = 10;
+  double speed = 10;  // hệ số máy xử lý đã co; máy điều phối không tính lại
   int64 dub_start_ms = 11;  // MUX: nơi đặt câu trong video
+  int32 group_index = 12;  // SYNTHESIZE và MUX: nhóm đọc chứa câu này
 }
 
 message HeartbeatRequest {
@@ -84,7 +87,7 @@ message CompleteRequest {
   string task_id = 2;
   int32 attempt = 3;
   repeated Utterance utterances = 4;  // TRANSCRIBE: lời gốc; SYNTHESIZE: vị trí tiếng
-  string output_artifact_id = 5;      // SYNTHESIZE: WAV của đoạn; MUX: video kết quả
+  string output_artifact_id = 5;      // SYNTHESIZE: WAV của nhóm; MUX: video kết quả
   int64 compute_ms = 6;
   repeated Segment segments = 7;      // SPLIT
   int64 media_duration_ms = 8;        // SPLIT

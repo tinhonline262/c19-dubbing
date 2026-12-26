@@ -65,11 +65,11 @@ sequenceDiagram
         C->>X: TRANSCRIBE
         X-->>C: các câu tiếng Việt có mốc thời gian
     end
-    C->>L: cả danh sách câu, một lượt gọi
+    C->>L: cả danh sách câu, hai lời gọi song song: tiếng Anh, tiếng Việt
     loop bản dịch về dần
         L-->>C: thêm vài câu tiếng Anh
-        C->>X: SYNTHESIZE, ngay khi một đoạn đủ câu
-        X-->>C: WAV của đoạn, vị trí từng câu
+        C->>X: SYNTHESIZE, ngay khi một nhóm câu đủ bản dịch
+        X-->>C: WAV của nhóm, vị trí từng câu
     end
     C->>X: MUX: thay dải tiếng, chép nguyên hình
     X-->>C: dubbed.mp4
@@ -81,19 +81,26 @@ Trước mỗi việc, máy xử lý tải tệp đầu vào qua LDTP; hình b�
 **Chỗ nào phải chờ, chỗ nào không**
 
 - **Dịch chờ chép lời xong cả bài.** Chép lời chỉ mất vài giây, đổi lại LLM thấy cả bài nên thuật ngữ nhất quán.
-- **Đọc không chờ dịch xong cả bài.** Chỗ trống của một câu phụ thuộc mốc bắt đầu của câu kế tiếp, và mốc đó có từ VAD, trước cả bước dịch. Đoạn nào đủ câu dịch thì đọc ngay.
-- **Ghép chờ mọi đoạn,** vì câu tràn ở đoạn trước đẩy lùi câu đầu của đoạn sau.
+- **Đọc không chờ dịch xong cả bài.** Chỗ trống của một câu phụ thuộc mốc bắt đầu của câu kế tiếp, và mốc đó có từ VAD, trước cả bước dịch. Nhóm câu nào đủ bản dịch thì đọc ngay.
+- **Ghép chờ mọi nhóm,** vì câu tràn ở nhóm trước đẩy lùi câu đầu của nhóm sau.
 
 **Vì sao nhận bản dịch dần mà không dịch riêng từng đoạn.** Thời gian ước tính cho cả job, 3 máy, giọng Piper, cùng cách tính ở phần sức tải:
 
 | Cách dịch | Video 5 phút | Video 30 phút | Nhận xét |
 | --- | --- | --- | --- |
-| Cả bài một lượt, chờ nhận đủ rồi mới đọc | 36 giây | 150 giây | Chờ lâu dần theo độ dài bài |
-| Từng đoạn nối tiếp, kèm hai câu đã dịch của đoạn trước | 70 giây | 343 giây | Mỗi đoạn phải chờ đoạn trước dịch xong |
-| Từng đoạn song song, kèm bảng thuật ngữ | 37 giây | 119 giây | Thêm một lượt gọi để dựng bảng, và bảng chỉ dựng được khi đã chép lời xong |
-| **Cả bài một lượt, nhận dần** | **30 giây** | **114 giây** | **Chọn.** LLM thấy cả bài nên không cần bảng thuật ngữ |
+| Cả bài, chờ nhận đủ rồi mới đọc | 38 giây | 210 giây | Chờ lâu dần theo độ dài bài |
+| Cả bài, nhận dần, tiếng Việt và tiếng Anh trong một lời gọi | 28 giây | 144 giây | LLM viết chậm hơn ba máy đọc, vì hơn nửa số chữ là tiếng Việt |
+| Từng đoạn nối tiếp, kèm hai câu đã dịch của đoạn trước | 23 giây | 118 giây | Mỗi đoạn chỉ thấy vài câu trước nó |
+| Từng đoạn song song, kèm bảng thuật ngữ | 24 giây | 108 giây | Thêm một lượt gọi để dựng bảng, và bảng chỉ dựng được khi đã chép lời xong |
+| **Cả bài, nhận dần, tiếng Anh riêng một lời gọi** | **21 giây** | **105 giây** | **Chọn.** LLM thấy cả bài nên không cần bảng thuật ngữ |
+
+Bảng này tính với Gemini viết 143 token mỗi giây. Lời gọi tiếng Việt chạy song song và chỉ dùng cho phụ đề, nên nó chậm hay hỏng cũng không giữ bước đọc lại.
 
 Kết nối đứt giữa chừng thì câu đã nhận được giữ, lần gọi lại chỉ xin câu còn thiếu ([#53](https://github.com/tinhonline262/c19-dubbing/issues/53), [#59](https://github.com/tinhonline262/c19-dubbing/issues/59)).
+
+**Gửi tiếng trước, hình sau** (Phase 5, [#201](https://github.com/tinhonline262/c19-dubbing/issues/201), [#202](https://github.com/tinhonline262/c19-dubbing/issues/202))
+
+Chép lời, dịch và đọc chỉ cần tiếng, mà tiếng chỉ chiếm khoảng 5% dung lượng. Trình duyệt tách dải tiếng ra (khoảng 2 giây cho video 97 MB), gửi trước, và máy chủ xử lý trong lúc hình còn đang tới. Với mạng 20 Mbps và video 5 phút, từ lúc bấm tải tới lúc xem được giảm từ khoảng 57 xuống 43 giây, trong đó 38 giây là gửi hình. Lúc ghép, máy xử lý giải mã cả hai dải tiếng rồi so từng mẫu; khác nhau thì job hỏng và được hoàn credit. Không phần kết quả nào lấy được trước khi hình tới đủ.
 
 ## Xem trong khi xử lý và bộ nhớ đệm
 
@@ -104,13 +111,13 @@ Cả hai phần này làm ở Phase 3, sau khi nộp đồ án.
 Người dùng bấm xem được khi đoạn đầu xong, không phải chờ cả video. Hình gốc và tiếng Anh là hai danh sách phát HLS riêng, kiểu Event (`#EXT-X-PLAYLIST-TYPE:EVENT`), cùng trục thời gian.
 
 1. Tách video xong thì cắt hình gốc thành các mảnh fMP4 bằng `-c:v copy`, ở đúng keyframe có sẵn. Video 5 phút mất khoảng 0,5 giây.
-2. Đoạn nào đọc xong, và mọi đoạn trước nó cũng xong, thì mã hóa tiếng của nó thành mảnh AAC rồi nối vào danh sách tiếng.
-3. Job xong thì thêm `#EXT-X-ENDLIST`; người xem vẫn tua lại được từ đầu.
+2. Nhóm câu nào đọc xong, và mọi nhóm trước nó cũng xong, thì mã hóa tiếng của nó thành mảnh AAC rồi nối vào danh sách tiếng.
+3. Job xong thì thêm `#EXT-X-ENDLIST`; người xem vẫn tua lại được từ đầu. `dubbed.mp4` ghép bằng cách chép nguyên các mảnh tiếng đó, nên bước ghép còn khoảng 0,3 giây thay vì 1,6 giây.
 
 - **Không mã hóa lại hình.** Chỗ cắt để chép lời không trùng keyframe, nhưng điều đó không sao: đoạn chỉ dùng cho tiếng, hình không bị cắt theo đoạn.
 - **Không thêm trạng thái job:** `Job` có thêm `readyMs`, số mili giây đầu video đã nghe được.
 - **Điều kiện không giật:** chuỗi xử lý phải nhanh hơn thời gian thực. Tính cả chép lời, một luồng Piper dùng khoảng 0,15 giây cho mỗi giây video, một máy là đủ. Kokoro cần khoảng 1,1 giây, nên phải có từ hai máy.
-- **Nghe được đoạn đầu, tính từ lúc tách video xong, video 5 phút:** Piper khoảng 25 giây với một máy và 18 giây với ba máy; Kokoro khoảng 53 và 46 giây. Đây là ước tính, đo thật ở TN7.
+- **Nghe được đoạn đầu, tính từ lúc tách video xong, video 5 phút:** Piper khoảng 16 giây với một máy và 9 giây với ba máy; Kokoro khoảng 27 và 20 giây. Đây là ước tính, đo thật ở TN7.
 
 **Bộ nhớ đệm**
 
@@ -119,13 +126,13 @@ Khóa là băm nội dung, không phải tên tệp, và luôn có mã chủ s�
 | Tầng | Khóa, ngoài mã chủ sở hữu | Tiết kiệm | Trạng thái |
 | --- | --- | --- | --- |
 | Kết quả cuối | `sha256(video)`, giọng, mức tiếng gốc, bảng thuật ngữ, phiên bản chuỗi xử lý | cả job | [#150](https://github.com/tinhonline262/c19-dubbing/issues/150) |
-| Âm thanh từng câu | `sha256(câu đọc)`, giọng, tốc độ, phiên bản mô hình và bộ chuẩn hóa | thời gian đọc, nặng nhất với Kokoro | có thiết kế, chưa có issue |
+| Âm thanh từng câu | `sha256(câu đọc)`, giọng, phiên bản mô hình, từ điển và bộ chuẩn hóa | thời gian đọc, nặng nhất với Kokoro | có thiết kế, chưa có issue |
 | Bản dịch | `sha256(cả bài)`, mô hình LLM, phiên bản lời dặn, bảng thuật ngữ | thời gian chờ LLM | có thiết kế, chưa có issue |
 | Chép lời | `sha256(video)`, mô hình | thời gian chép lời, vốn đã nhỏ | có thiết kế, chưa có issue |
 
-- **Tầng âm thanh chỉ trúng khi câu dịch giống hệt lần trước.** LLM dịch lại thì chữ thường khác đi, nên tầng này có ích nhất khi sửa vài câu rồi đọc lại đoạn, hoặc khi chạy lại với bản dịch đã ghi ([#124](https://github.com/tinhonline262/c19-dubbing/issues/124)).
+- **Tầng âm thanh chỉ trúng khi câu dịch giống hệt lần trước.** LLM dịch lại thì chữ thường khác đi, nên tầng này có ích nhất khi chạy lại với bản dịch đã ghi ([#124](https://github.com/tinhonline262/c19-dubbing/issues/124)).
 - **Đo trước khi làm ba tầng dưới.** Khi đã có vài chục job thật, đếm trong bảng câu xem bao nhiêu câu trùng cả chữ, giọng và chủ với một câu trước đó. Dưới 10% thì không làm.
-- **Thiếu tốc độ hoặc phiên bản mô hình trong khóa là lỗi:** hệ thống sẽ trả âm thanh cũ, sai độ dài, và làm hỏng phần khớp thời gian.
+- **Thiếu phiên bản mô hình hoặc từ điển trong khóa là lỗi:** hệ thống sẽ trả âm thanh cũ, sai độ dài, và làm hỏng phần khớp thời gian. Tốc độ không nằm trong khóa, vì câu luôn đọc ở tốc độ gốc rồi mới co lại.
 - **Tắt bộ nhớ đệm khi đo,** nếu không lượt hai và ba chỉ đo tốc độ đọc tệp.
 - **Vị trí lưu:** tiền tố `cache/` trong kho tệp, qua `ArtifactStore`; máy xử lý không giữ bộ nhớ đệm riêng. Hết hạn cùng thời hạn lưu của job.
 - **Lỗi LLM:** job ở `DEGRADED` thì không ghi bản dịch dở vào bộ nhớ đệm.
@@ -148,7 +155,7 @@ stateDiagram-v2
     DONE --> [*]
 ```
 
-Đoạn đầu có thể đã được đọc khi job còn ở `TRANSLATING`. Mọi trạng thái chưa xong đều có thể sang `FAILED`. `DEGRADED` vẫn có video gốc và phụ đề Việt. Điều kiện của từng bước chuyển: [job-states.md](../specs/047-design-docs-update/contracts/job-states.md).
+Nhóm câu đầu có thể đã được đọc khi job còn ở `TRANSLATING`. Mọi trạng thái chưa xong đều có thể sang `FAILED`. `DEGRADED` vẫn có video gốc và phụ đề Việt. Điều kiện của từng bước chuyển: [job-states.md](../specs/047-design-docs-update/contracts/job-states.md).
 
 ## Quyết định thiết kế
 
@@ -161,9 +168,12 @@ Hai kênh mạng tách vai trò: TCP tự viết chở tệp lớn, gRPC chỉ c
 | Báo tiến độ | SSE | Chỉ cần một chiều từ máy chủ về trình duyệt, tự nối lại | WebSocket: hai chiều, thừa so với nhu cầu |
 | Tải video từ trình duyệt | HTTP, từng phần 8 MB | Trình duyệt không mở được TCP thô; lớp proxy phía trước giới hạn cỡ mỗi yêu cầu | Bắt người dùng cài CLI: khó cho người mới |
 | Nơi chạy FFmpeg | Máy xử lý | Tệp lạ được mở ở nơi không có khóa; máy điều phối không thành chỗ nghẽn | Máy điều phối: gọn hơn, nhưng cả ba thứ quý nằm cùng chỗ với tệp lạ |
-| Ghép video | Chép nguyên hình, chỉ thay dải tiếng | Video 5 phút mất 1,6 giây | Mã hóa lại hình: 27–56 giây trên cùng máy, và giảm chất lượng |
+| Ghép video | Chép nguyên hình, kể cả HEVC của điện thoại; chỉ thay dải tiếng | Video 5 phút mất 1,6 giây | Mã hóa lại hình: 27–107 giây, chiếm trọn 4 nhân, và giảm chất lượng |
 | Nơi gọi LLM | Máy điều phối | Khóa API nằm ở một chỗ; LLM thấy cả bài nên thuật ngữ nhất quán | Mỗi máy xử lý tự gọi: phải chép khóa ra 3 máy |
-| Nhận bản dịch | Dần từng câu, trong một lượt gọi | Đoạn đầu được đọc sớm, không mất ngữ cảnh | Chờ cả bài; dịch riêng từng đoạn |
+| Nhận bản dịch | Dần từng câu, tiếng Anh và tiếng Việt là hai lời gọi song song | Câu đầu được đọc sớm, LLM vẫn thấy cả bài | Chờ cả bài; dịch riêng từng đoạn; gộp hai thứ tiếng một lời gọi |
+| Chia việc | Chép lời theo đoạn 30 giây, đọc theo nhóm câu khoảng 8 giây | Chép lời cần ít chỗ cắt; đọc thì chia nhỏ để vòng cuối không có máy ngồi không | Cùng một cỡ cho cả hai |
+| Chạy song song trong một máy | Nhiều việc cùng lúc, chung một bản mô hình | 4 việc nhanh gấp khoảng 3 lần 1 việc, tốn 2,5 GB bộ nhớ | Bốn tiến trình riêng: khoảng 5 GB. Một việc 4 luồng: chỉ nhanh gấp đôi |
+| Tăng tốc câu dài | Đọc một lần, co lại bằng `atempo` | Mỗi câu khoảng 0,1 giây, đúng hệ số đã tính | Tham số `speed` của Piper: đặt 1,25 chỉ nhanh hơn 1,13 lần, và phải đọc lại cả câu |
 | Đăng nhập | Google, phiên trong cookie | Dự án không phải lưu mật khẩu; khóa tài khoản có hiệu lực ngay | Mật khẩu và token tự ký: phải tự lo quên mật khẩu và thu hồi |
 | Chép lời, đọc tiếng Anh | sherpa-onnx trên máy xử lý | Có API Java, chạy không cần Internet, dùng được CPU của cả 3 laptop | Dịch vụ đám mây: chia việc cho nhiều máy sẽ không còn ý nghĩa |
 | Dữ liệu | H2 chế độ tệp | Chỉ một tiến trình ghi là máy điều phối; không phải cài thêm gì | PostgreSQL: thêm một dịch vụ phải dựng khi demo; chuyển ở Phase 5 |
@@ -228,17 +238,19 @@ Mỗi việc được cho mượn có thời hạn 30 giây, máy xử lý phả
 | --- | --- | --- | --- |
 | `SPLIT` | job | video gốc | các đoạn WAV và mốc bắt đầu |
 | `TRANSCRIBE` | đoạn | WAV của đoạn | các câu tiếng Việt có mốc |
-| `SYNTHESIZE` | đoạn | các câu tiếng Anh | một WAV chứa các câu nối tiếp, kèm vị trí từng câu |
+| `SYNTHESIZE` | nhóm câu khoảng 8 giây | các câu tiếng Anh | một WAV chứa các câu nối tiếp, kèm vị trí từng câu |
 | `MUX` | job | video gốc, mọi WAV đã đọc | `dubbed.mp4` |
 
 - **Giao đúng việc:** máy xử lý khai khả năng lúc đăng ký, ví dụ chép lời `vi`, đọc giọng `en-ljspeech`, và chỉ nhận việc nằm trong danh sách đó.
 - **Kết quả muộn bị từ chối:** máy điều phối chỉ nhận kết quả khi `attempt` trùng lần giao hiện tại, nên máy chậm không ghi đè lên kết quả mới.
 - **Lỗi tạm thời** được thử lại, quá 3 lần thì job vào `FAILED`. Tệp hỏng thì `FAILED` ngay, không thử lại.
-- **Mô hình AI nạp một lần lúc máy xử lý khởi động** rồi dùng lại cho mọi việc. Nạp lại cho từng việc tốn 1,8 giây CPU cho bộ chép lời và 2,5 giây cho Piper, gần bằng thời gian đọc cả một đoạn 30 giây.
+- **Có việc là giao ngay:** máy đang chờ nhận việc mới trong vòng 100 ms. Mỗi job qua ít nhất năm bước, chờ ở bước nào cũng cộng dồn.
+- **Một máy chạy được nhiều việc cùng lúc** (`parallel-tasks`), mỗi việc mượn và gia hạn riêng.
+- **Mô hình AI nạp một lần lúc máy xử lý khởi động,** mọi việc chạy cùng lúc dùng chung một bản. Nạp lại cho từng việc tốn 1,8 giây CPU cho bộ chép lời và 2,5 giây cho Piper, gần bằng thời gian đọc cả một đoạn 30 giây.
 
 ## So sánh công nghệ: ngôn ngữ, mô hình, kho tệp
 
-Giữ Java cho cả hệ thống, dùng mô hình chép lời Zipformer 30M, và thay MinIO bằng SeaweedFS. Ba lựa chọn này dựa trên hai phép đo, ngày 19 và 24/12/2026, và tình trạng của từng dự án lúc đó.
+Giữ Java cho cả hệ thống, dùng mô hình chép lời Zipformer 30M cho tới lúc mở bán, và thay MinIO bằng SeaweedFS. Ba lựa chọn này dựa trên các phép đo từ ngày 19 tới 26/12/2026 và tình trạng của từng dự án lúc đó.
 
 **Ngôn ngữ: không cần đổi vì tốc độ**
 
@@ -262,14 +274,20 @@ Riêng tiện ích Chrome phải viết bằng TypeScript, dù chọn phương �
 
 **Chép lời tiếng Việt**
 
-| Mô hình | RTF đo được, 1 luồng | RAM | Độ chính xác công bố (WER) | Ghi chú |
-| --- | --- | --- | --- | --- |
-| [Zipformer 30M](https://huggingface.co/hynt/Zipformer-30M-RNNT-6000h) | 0,026–0,029 | 0,5 GB | 7,97% trên VLSP2025 (bộ công khai) | **Chọn.** Giấy phép CC BY-NC-ND: chỉ phi thương mại |
-| Zipformer 68M | 0,035 | 0,6 GB | Chưa tra | Dự phòng, huấn luyện trên khoảng 70.000 giờ |
-| Whisper large-v3-turbo | 0,94 | 2,7 GB | Chưa đo | Có dấu câu và chữ hoa, nhưng chậm hơn khoảng 33 lần |
-| [Whisper turbo trên Groq](https://console.groq.com/docs/speech-to-text) | Nhanh gấp 216 lần thời gian thực (công bố) | Không tốn | 12% (đa ngữ) | 0,04 USD mỗi giờ âm thanh. Không dùng: mất luôn phần chia việc cho nhiều máy |
+Đo ngày 25/12/2026 trên máy 4 vCPU Xeon Platinum 8163 2,5 GHz, 1 luồng, 150 câu tiếng Việt của bộ FLEURS (32 phút). Cột cuối lấy từ [bài đo của VietNote ASR](https://github.com/kaisye/vietnote-asr).
 
-Trang mô hình 30M công bố PhoWhisper-Large sai 16,14% trên cùng bộ VLSP2025. Zipformer trả về chữ in hoa, không dấu câu, nên phải nhờ LLM thêm dấu câu ngay trong bước dịch.
+| Mô hình | RTF | RAM | Từ sai (WER) | Từ tiếng Anh nhận đúng | Ghi chú |
+| --- | --- | --- | --- | --- | --- |
+| [Zipformer 30M](https://huggingface.co/hynt/Zipformer-30M-RNNT-6000h) | 0,039 | 0,5 GB | 5,6% | 29% | **Dùng tới lúc mở bán.** Giấy phép CC BY-NC-ND: chỉ phi thương mại |
+| [Zipformer 68M](https://huggingface.co/zzasdf/viet_iter3_pseudo_label) | 0,047 | 0,6 GB | 6,5% | 14% | **Ứng viên chính khi bán,** Apache-2.0 ([#106](https://github.com/tinhonline262/c19-dubbing/issues/106)) |
+| [viet-asr 86M](https://github.com/dangvansam/viet-asr) | 0,053 | 0,6 GB | 16,1% | 5% | Apache-2.0, sai quá nhiều |
+| Omnilingual 300M | 0,52 | 1,4 GB | 28,1% (40 câu) | Chưa có | Loại |
+| Whisper large-v3-turbo | 0,94 | 2,7 GB | Chưa đo | Chưa có | MIT; có dấu câu và chữ hoa, nhưng chậm hơn khoảng 24 lần |
+| [Whisper turbo trên Groq](https://console.groq.com/docs/speech-to-text) | Nhanh gấp 216 lần thời gian thực (công bố) | Không tốn | 12% (đa ngữ) | Chưa có | 0,04 USD mỗi giờ âm thanh. Không dùng: mất luôn phần chia việc cho nhiều máy |
+
+- **Đổi sang bản 68M không làm chậm đáng kể:** thêm khoảng 2 giây CPU cho video 5 phút. Cái giá là thuật ngữ tiếng Anh bị nghe sai nhiều hơn, nên [#22](https://github.com/tinhonline262/c19-dubbing/issues/22) đo cả hai bản trên giọng giảng bài thật, và #106 thử kéo lại bằng danh sách từ ưu tiên.
+- **FLEURS là giọng đọc,** không phải giọng giảng. Bản 30M còn học từ chính bộ này nên số của nó đẹp hơn thực tế.
+- Zipformer trả về chữ in hoa, không dấu câu, nên phải nhờ LLM thêm dấu câu.
 
 **Đọc tiếng Anh**
 
@@ -277,25 +295,31 @@ Trang mô hình 30M công bố PhoWhisper-Large sai 16,14% trên cùng bộ VLSP
 
 | Mô hình | RTF | Ký tự mỗi giây | RAM | Điểm nghe tự nhiên (MOS) | Dùng khi |
 | --- | --- | --- | --- | --- | --- |
-| Piper `en_US-ljspeech-medium` | 0,14 | 16 | 0,4 GB | Chưa có nguồn so cùng bộ | **Mặc định:** sản phẩm, demo và mọi phép đo chính |
-| Kokoro 82M, bản fp32 | 1,3 | 17 | 0,65 GB | 4,44 | Video trong báo cáo, và phần so giọng nặng với giọng nhẹ của TN1 |
+| Piper `en_US-ljspeech-medium` | 0,14 | 16 | 0,4 GB | 4,20 | **Mặc định:** sản phẩm, demo và mọi phép đo chính |
+| Kokoro 82M, bản fp32 | 1,3 | 17 | 0,7 GB | 4,48 | Video trong báo cáo, và phần so giọng nặng với giọng nhẹ của TN1 |
 | Kokoro 82M, bản int8 | 3,5 | 17 | 0,45 GB | Chưa đo | Chỉ khi nó nhanh hơn fp32 trên máy đang dùng |
 
 - **Bản int8 không chắc nhanh hơn.** Máy đo ở trên không có lệnh VNNI và int8 chậm hơn fp32 gần ba lần. [#115](https://github.com/tinhonline262/c19-dubbing/issues/115) đo cả hai bản trên laptop thật rồi mới chọn.
 - **Bốn tiến trình Kokoro fp32 cùng lúc** trên máy đó vẫn chạy, mỗi tiến trình chậm hơn khoảng 15%.
-- Supertonic 3 đã xem ngày 19/12 rồi loại: RTF 0,26 nhưng chỉ đọc 14 ký tự mỗi giây, dễ tràn chỗ trống.
+- **Từ điển phải đúng kiểu phát âm của giọng.** `ljspeech` học bằng âm vị Anh-Anh. Ghép với từ điển Anh-Mỹ của sherpa-onnx thì máy nghe lại sai 13,7% số từ ("data", "protocol", "order" đều hỏng); ghép với từ điển Anh-Anh thì chỉ sai 0,4%, tốc độ như nhau ([#39](https://github.com/tinhonline262/c19-dubbing/issues/39)). Kokoro thì dùng bản Anh-Mỹ.
+- **Piper int8 không dùng:** RTF 0,56, chậm hơn bản fp32 bốn lần.
+- **Đã đo và chưa dùng:** Inflect-nano v2 (Apache-2.0) RTF 0,21, điểm tự nhiên 4,45, gần bằng Kokoro mà nhẹ hơn sáu lần; đáng nghe thử nếu cần giọng thứ ba. Supertonic 3 chỉ đọc 14 ký tự mỗi giây, dễ tràn chỗ trống.
 - Giọng lessac dùng trong bản thử đầu đã thay bằng ljspeech; số 0,09–0,11 và 19 ký tự mỗi giây là của giọng cũ.
 
-Điểm MOS do máy chấm, lấy từ [một bài đo trên CPU](https://heyneo.com/blog/kokoro-supertonic-inflect-nano-pocket-tts-cpu-benchmark).
+Điểm tự nhiên do máy chấm (UTMOS, trung bình 20 câu), chỉ để so các giọng với nhau; vẫn phải nghe bằng tai trước khi đổi.
 
 **Dịch bằng LLM**
 
 | Mô hình | Tốc độ công bố | Giá mỗi triệu token (vào / ra) | Nhận xét |
 | --- | --- | --- | --- |
-| Gemini 3.1 Flash-Lite | [376 token/giây](https://benchlm.ai/llm-speed), chờ 4,25 giây | [0,25 / 1,50 USD](https://aistudio.google.com/docs/pricing), có bậc miễn phí | **Chọn** |
-| GPT-OSS 20B trên Groq | [1.000 token/giây](https://console.groq.com/docs/models) | 0,17 / 0,36 USD | Nhanh nhất, nhưng [giới hạn 8.000 token mỗi phút](https://console.groq.com/docs/rate-limits) dễ chạm khi dịch video dài |
+| Gemini 3.5 Flash-Lite, mức suy nghĩ `minimal` | [143 token/giây, chữ đầu sau 0,6 giây](https://www.benchleader.com/models/gemini-3-5-flash-lite) | [0,30 / 2,50 USD](https://ai.google.dev/gemini-api/docs/pricing), có bậc miễn phí | **Chọn** |
+| Cùng mô hình, mức `high` | [313 token/giây, chữ đầu sau 4,6 giây](https://artificialanalysis.ai/models/gemini-3-5-flash-lite) | như trên | Nghĩ lâu trước khi viết, không cần cho việc dịch |
+| Gemini 3.1 Flash-Lite | 376 token/giây, chờ 4,25 giây | 0,25 / 1,50 USD | Loại: [có thể bị tắt từ 7/5/2027](https://ai.google.dev/gemini-api/docs/deprecations), ngay sau khi mở bán |
+| GPT-OSS 20B trên Groq | [1.000 token/giây](https://console.groq.com/docs/models) | 0,17 / 0,36 USD | Nhanh nhất; [giới hạn 8.000 token mỗi phút](https://console.groq.com/docs/rate-limits) ở bậc miễn phí. Để dành nếu Gemini quá chậm |
 
-Chưa có số liệu chất lượng dịch Việt–Anh cho hai mô hình này. Bản đầu dùng Gemini ([#53](https://github.com/tinhonline262/c19-dubbing/issues/53)). Đổi nhà cung cấp chỉ cần viết thêm một bản `Translator`.
+- **Tiếng Anh và tiếng Việt là hai lời gọi song song.** Bốn việc đọc cùng lúc tiêu thụ khoảng 100 token tiếng Anh mỗi giây. Gộp cả tiếng Việt vào thì cần khoảng 270 token mỗi giây, Gemini viết không kịp và máy đọc phải ngồi chờ. Tách ra thì video 5 phút xong sớm hơn khoảng 8 giây trên production.
+- **Cái giá:** tiếng Anh dịch từ lời chép thô, chưa có dấu câu. Chưa đo ảnh hưởng tới chất lượng; [#53](https://github.com/tinhonline262/c19-dubbing/issues/53) phải đọc tay 20 câu và có đường lùi về cách gộp.
+- Chưa có số liệu chất lượng dịch Việt–Anh cho các mô hình này, và mọi con số tốc độ ở trên là số công bố, chưa đo bằng khóa thật. Đổi nhà cung cấp chỉ cần viết thêm một bản `Translator`.
 
 **Kho tệp: không dùng MinIO mới**
 
@@ -318,24 +342,24 @@ Thời gian của từng câu lấy từ bộ phát hiện tiếng nói (VAD), k
 
 1. **Tách và chia đoạn** (máy xử lý): kiểm tệp bằng ffprobe, tách tiếng ra WAV mono 16 kHz, cắt thành đoạn khoảng 30 giây tại chỗ im lặng, ghi lại mốc bắt đầu của mỗi đoạn. Hình không bị cắt.
 2. **Chép lời** (máy xử lý, song song): VAD chia đoạn thành câu có mốc đầu và cuối, rồi sherpa-onnx chép từng câu ra tiếng Việt.
-3. **Dịch** (máy điều phối): gửi cả danh sách câu dạng JSON cho LLM, mỗi câu kèm số ký tự tối đa. Bản dịch về dần; câu nào về thì kiểm mã câu và độ dài ngay, sai thì ngắt và chỉ xin lại câu còn thiếu.
-4. **Đọc tiếng Anh** (máy xử lý, song song): đoạn nào đủ câu dịch thì đọc ngay. Câu dài hơn chỗ trống thì tăng tốc tối đa 1,25 lần.
-5. **Viết ngắn** (máy điều phối, Phase 2): câu nào vẫn quá dài thì xin LLM viết ngắn lại đúng một lần, theo từng đoạn, rồi đọc lại đoạn đó ([#118](https://github.com/tinhonline262/c19-dubbing/issues/118)).
+3. **Dịch** (máy điều phối): gửi cả danh sách câu dạng JSON cho LLM, mỗi câu kèm số ký tự tối đa; một lời gọi lấy tiếng Anh, một lời gọi song song lấy tiếng Việt đã thêm dấu câu. Bản dịch về dần; câu nào về thì kiểm mã câu và độ dài ngay, sai thì ngắt và chỉ xin lại câu còn thiếu.
+4. **Đọc tiếng Anh** (máy xử lý, song song): các câu liền nhau gom thành nhóm vừa đủ 8 giây tiếng nói gốc; nhóm nào đủ bản dịch thì đọc ngay, ở tốc độ gốc. Câu dài hơn chỗ trống thì co lại bằng `atempo`, tối đa 1,25 lần.
+5. **Viết ngắn** (máy điều phối, Phase 2): câu nào vẫn quá dài thì xin LLM viết ngắn lại đúng một lần, rồi chỉ đọc lại câu đó ([#118](https://github.com/tinhonline262/c19-dubbing/issues/118)).
 6. **Ghép** (máy xử lý): đặt từng câu vào đúng mốc trên một dải tiếng liền mạch, rồi thay vào video.
 
 ```bash
 ffmpeg -nostdin -i source.mp4 -i dub.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -movflags +faststart dubbed.mp4
 ```
 
-**Hình H.264 luôn được chép nguyên.** Video quay bằng điện thoại hay dùng HEVC, nhiều trình duyệt không phát được, nên chỉ những video đó mới bị mã hóa lại. Với chúng, bước ghép lâu hơn hàng chục lần.
+**Hình luôn được chép nguyên,** cả H.264 lẫn HEVC của điện thoại (gắn thẻ `hvc1` để Safari phát được). Mã hóa lại một video HEVC 1080p 5 phút sang H.264 mất 61 tới 107 giây và chiếm trọn 4 nhân, lâu hơn cả phần còn lại cộng lại. [Khoảng 13% thiết bị](https://webcodecsfundamentals.org/codecs/hevc.html) không phát được HEVC: trước Phase 5 họ tải tệp về để xem, từ Phase 5 có bản H.264 tạo khi có người cần ([#203](https://github.com/tinhonline262/c19-dubbing/issues/203)). Chỉ bộ mã mà không trình duyệt nào phát được, ví dụ MPEG-4 Part 2, mới bị mã hóa lại ngay.
 
 **Cách tính chỗ trống cho một câu**
 
 ```text
 slot_ms      = start_ms(câu kế tiếp) − start_ms(câu này) − 100
 max_chars    = slot_ms / 1000 × cps         // ký tự mỗi giây của giọng: Piper 16, Kokoro 17
-speed        = clamp(duration_ms / slot_ms, 1.0, 1.25)
-actual_start = max(start_ms, actual_end(câu trước) + 50)
+speed        = clamp(duration_ms / slot_ms, 1.0, 1.25)   // duration_ms: đọc ở tốc độ gốc
+actual_start = max(start_ms, actual_end(câu trước) + 50)  // actual_end tính theo độ dài sau khi co
 drift_ms     = actual_start − start_ms
 ```
 
@@ -343,7 +367,7 @@ drift_ms     = actual_start − start_ms
 
 Câu tràn sẽ đẩy câu sau, nhưng độ lệch tự hết khi gặp khoảng im lặng. `drift_ms` ghi lại cho mọi câu, đây là số liệu trọng tâm của đề tài.
 
-**Đoạn dài 30 giây.** Đoạn 15 giây chia đều hơn cho các máy, nhưng thêm chỗ cắt là thêm chỗ dễ chép sai khi người nói không nghỉ. Với video 5 phút và 3 máy, đoạn 15 giây chỉ nhanh hơn khoảng 2 giây với Piper và 16 giây với Kokoro. TN1 vẫn đo 15 và 60 giây để có số thật.
+**Đoạn 30 giây để chép lời, nhóm 8 giây để đọc.** Đoạn chép lời ngắn hơn thì thêm chỗ cắt, tức thêm chỗ dễ chép sai, mà chỉ nhanh hơn chưa tới 1 giây. Bước đọc thì không có rủi ro đó: chia theo đoạn 30 giây, vòng cuối của video 5 phút chỉ một trong ba máy làm việc, mất thêm khoảng 2 giây với Piper và 21 giây với Kokoro. TN1 đo cả hai cỡ để có số thật.
 
 **Khi AI lỗi:** 60 giây LLM không gửi thêm chữ nào thì ngắt, gọi lại tối đa 2 lần. Vẫn lỗi thì job vào `DEGRADED`, giữ các câu đã dịch. Số token vào và ra của mỗi lượt gọi được ghi lại, và có trần chi phí theo tháng ([#91](https://github.com/tinhonline262/c19-dubbing/issues/91)).
 
@@ -351,7 +375,7 @@ Câu tràn sẽ đẩy câu sau, nhưng độ lệch tự hết khi gặp khoả
 
 Với giọng Piper, một máy đã đủ nhanh; chia cho 3 máy đáng giá nhất khi dùng giọng nặng hoặc video dài.
 
-Số đo ngày 24/12/2026 trên máy 4 vCPU Xeon Platinum 8163 2,5 GHz, không phải laptop của nhóm. Video thử: 720p, H.264, 2,5 Mbps. Laptop thật đo ở buổi chuẩn bị phòng đo.
+Số đo ngày 24 tới 26/12/2026 trên máy 4 vCPU Xeon Platinum 8163 2,5 GHz, không phải laptop của nhóm. Video thử: 720p, H.264, 2,5 Mbps. Laptop thật đo ở buổi chuẩn bị phòng đo.
 
 | Việc | Video 5 phút | Video 30 phút |
 | --- | --- | --- |
@@ -359,38 +383,59 @@ Số đo ngày 24/12/2026 trên máy 4 vCPU Xeon Platinum 8163 2,5 GHz, không p
 | Ghép, chép nguyên hình | 1,6 giây | 8,6 giây |
 | Trong đó chỉ chép hình, không mã hóa tiếng | 0,4 giây | chưa đo |
 | Ghép, mã hóa lại hình (`ultrafast` tới `veryfast`) | 27–56 giây | chưa đo |
+| Mã hóa lại HEVC 1080p 8 Mbps sang H.264 (`ultrafast` tới `veryfast`) | 61–107 giây | chưa đo |
 
 Phần lớn 1,6 giây là mã hóa tiếng AAC. Tỷ lệ giữa chép nguyên và mã hóa lại tùy nội dung hình: slide tĩnh mã hóa nhanh hơn video thử này.
 
 **Cách tính thời gian một job**
 
 ```text
-RTF     = thời gian xử lý / thời lượng âm thanh
-vòng    = làm_tròn_lên(số đoạn / số tiến trình xử lý)
-T(n)    = S + vòng × 30 × (RTF_chép + 0,8 × RTF_đọc)
-0,8     = tỷ lệ thời gian có tiếng nói trong video (giả định)
-RTF     : chép lời 0,04; Piper 0,14; Kokoro 1,3
+RTF        = thời gian xử lý / thời lượng âm thanh
+chép lời   = làm_tròn_lên(số đoạn / n) × 30 × 0,04
+đọc        = làm_tròn_lên(số nhóm / n) × 10 × RTF_đọc     // Piper 0,14; Kokoro 1,3
+T(n)       = S + chép lời + đọc                           // n: số việc chạy cùng lúc trên mọi máy
 
-S, video 5 phút  = tách 0,6 + chờ LLM 4,9 + viết ngắn 5 + ghép 1,6 = 12 giây
-S, video 30 phút = tách 2,9 + chờ LLM 4,9 + viết ngắn 5 + ghép 8,6 = 21 giây
+số nhóm    = 0,8 × thời lượng / 10      // 0,8: tỷ lệ có tiếng nói (giả định); nhóm đủ 8 giây trung bình dài 10
+S, 5 phút  = tách 0,6 + chờ LLM 0,9 + viết ngắn 1,5 + ghép 1,6 = 4,6 giây
+S, 30 phút = tách 2,9 + chờ LLM 0,9 + viết ngắn 1,5 + ghép 8,6 = 13,9 giây
 ```
 
-- **Chờ LLM** là lúc chờ bản dịch của đoạn đầu: 4,25 giây tới chữ đầu tiên theo số công bố của Gemini Flash-Lite, cộng 0,65 giây để viết. Các đoạn sau về nhanh hơn tốc độ đọc nên không phải chờ thêm. Chưa đo với khóa thật.
-- **Viết ngắn** là một lượt gọi LLM cho đoạn cuối, số giả định.
-- Mỗi máy chạy một tiến trình một luồng, các máy nhanh như nhau. Chưa tính thời gian tải tệp, xem bảng mạng bên dưới.
+- **Chờ LLM** là lúc chờ bản tiếng Anh của nhóm đầu: 0,6 giây tới chữ đầu tiên theo số công bố, cộng 0,3 giây để viết. Các nhóm sau về nhanh hơn tốc độ đọc nên không phải chờ thêm. Chưa đo với khóa thật.
+- **Viết ngắn** là một lượt gọi LLM cho nhóm cuối, số giả định.
+
+**Phòng đo:** mỗi máy chạy một việc cùng lúc, một luồng, các máy nhanh như nhau. Chưa tính thời gian tải tệp, xem bảng mạng bên dưới.
 
 | | RTF đọc | 1 máy | 2 máy | 3 máy | Nhanh hơn 1 máy | Phần không chia được, 3 máy |
 | --- | --- | --- | --- | --- | --- | --- |
-| Piper, video 5 phút | 0,14 | 58 giây | 35 giây | 30 giây | 1,9 lần | 40% |
-| Kokoro, video 5 phút | 1,3 | 336 giây | 174 giây | 142 giây | 2,4 lần | 9% |
-| Piper, video 30 phút | 0,14 | 295 giây | 158 giây | 113 giây | 2,6 lần | 19% |
-| Kokoro, video 30 phút | 1,3 | 33 phút | 17 phút | 11 phút | 2,9 lần | 3% |
+| Piper, video 5 phút | 0,14 | 50 giây | 27 giây | 21 giây | 2,4 lần | 22% |
+| Kokoro, video 5 phút | 1,3 | 329 giây | 167 giây | 113 giây | 2,9 lần | 4% |
+| Piper, video 30 phút | 0,14 | 288 giây | 151 giây | 105 giây | 2,7 lần | 13% |
+| Kokoro, video 30 phút | 1,3 | 33 phút | 16 phút | 11 phút | 3,0 lần | 2% |
 
-Đây là luận điểm cho báo cáo: thêm máy có lợi bao nhiêu tùy phần không chia được lớn tới đâu. Ghép không mã hóa lại và nhận bản dịch dần làm phần đó nhỏ đi, nên ngay cả giọng nhẹ cũng lợi hơn khi thêm máy.
+Đây là luận điểm cho báo cáo: thêm máy có lợi bao nhiêu tùy phần không chia được lớn tới đâu. Chép nguyên hình, nhận bản dịch dần và chia nhỏ việc đọc làm phần đó nhỏ đi, nên ngay cả giọng nhẹ cũng lợi hơn khi thêm máy.
 
-- **Nhiều tiến trình hơn nhiều luồng:** với câu ngắn, Zipformer chạy 2 luồng còn chậm hơn 1 luồng (RTF 0,031 so với 0,015, đo ngày 19/12). Vì vậy mỗi container dùng 1 luồng, rồi tăng số container.
-- **Phần dư:** 10 đoạn chia cho 3 máy phải chạy 4 vòng, vòng cuối chỉ một máy làm. Phần dư này mất 3 giây với Piper và 22 giây với Kokoro.
-- **50 job cùng lúc:** với Kokoro trên 3 tiến trình, job cuối chờ khoảng 90 phút. Vì vậy 50 client dùng để thử kênh tải tệp, không phải thử lồng tiếng.
+**Production:** một máy 4 vCPU, Piper, mô hình chép lời 68M, thời gian tính từ khi video đã tới đủ. Mô phỏng từ số đo từng khâu; số thật do [#204](https://github.com/tinhonline262/c19-dubbing/issues/204) đo trước khi mở bán.
+
+| Cấu hình | Video 5 phút | Video 15 phút |
+| --- | --- | --- |
+| Một việc cùng lúc, đọc theo đoạn, gộp một lời gọi LLM (cấu hình trước 26/12) | 58 giây | 153 giây |
+| Bốn việc cùng lúc, đọc theo nhóm, vẫn gộp một lời gọi LLM | 28 giây | 75 giây |
+| Thêm: tiếng Anh riêng một lời gọi | 20 giây | 51 giây |
+| Thêm: ghép từ mảnh AAC đã có (Phase 3) | 18 giây | 47 giây |
+
+- **Một bản mô hình, nhiều việc:** đo bằng Java, bài 5 phút, chạy 1 việc thì chép 14,4 giây và đọc 35,3 giây; chạy 4 việc thì 5,0 và 11,6 giây, tức nhanh gấp 3 lần. Bài đo chia 10 đoạn cho 4 chỗ nên vòng cuối có hai chỗ trống; khi mọi chỗ đều bận thì nhanh gấp 3,5 lần, và bảng trên tính bằng số đó. Bộ nhớ chững ở khoảng 1,1 GB và 2,5 GB, nên container chạy 4 việc cần giới hạn 3 GB, với `/tmp` nằm trên đĩa chứ không phải trong bộ nhớ.
+- **Nhiều việc hơn nhiều luồng:** cùng 4 nhân, một việc đọc dùng 4 luồng chỉ nhanh gấp đôi, bốn việc mỗi việc 1 luồng nhanh gấp 3,5 lần.
+- **50 job cùng lúc:** với Kokoro trên 3 máy, job cuối chờ khoảng 90 phút. Vì vậy 50 client dùng để thử kênh tải tệp, không phải thử lồng tiếng.
+
+**Đã thử và không dùng**
+
+| Cách | Kết quả đo |
+| --- | --- |
+| OpenVINO thay ONNX Runtime cho Piper | Bằng nhau khi chạy 1 việc, chậm hơn 16% khi chạy 4 việc |
+| Chép lời nhiều câu một lô | Chậm hơn 6–38%, kể cả khi xếp câu theo độ dài |
+| Chép lời bằng bản fp32 | Chậm hơn 17%, độ chính xác như nhau |
+| Đoán trước độ dài câu để đọc một lần cho vừa | Sai số trung vị 6–7%, câu tệ nhất trên 20%: vẫn phải co lại sau |
+| Máy 8 nhân thay 4 nhân | Một video chỉ nhanh hơn khoảng 3 giây; chỉ đáng khi nhiều người dùng cùng lúc |
 
 **Mạng, bộ nhớ và ổ đĩa**
 
@@ -463,7 +508,8 @@ c19:
     access-key: ${C19_STORE_ACCESS_KEY}
     secret-key: ${C19_STORE_SECRET_KEY}
   jobs:
-    segment-seconds: 30           # gửi cho máy xử lý trong segment_target_ms
+    segment-seconds: 30           # đoạn chép lời; gửi cho máy xử lý trong segment_target_ms
+    speech-group-seconds: 8       # nhóm câu cho một việc đọc
     max-file-mb: 300
     max-duration: 15m
     max-active-per-user: 1
@@ -476,7 +522,9 @@ c19:
     shorten: true                 # Phase 2
   llm:
     api-key: ${C19_LLM_API_KEY}
-    max-parallel: 4               # số bài dịch cùng lúc
+    model: gemini-3.5-flash-lite
+    thinking-level: minimal
+    max-parallel: 4               # số bài dịch cùng lúc, mỗi bài hai lời gọi
     idle-timeout: 60s             # không nhận thêm chữ nào thì ngắt
     total-timeout: 5m
     retries: 2
@@ -489,12 +537,12 @@ worker:
   name: laptop-2
   coordinator-host: 192.168.1.10
   token: ${C19_WORKER_TOKEN}
-  parallel-tasks: 1               # muốn nhanh hơn thì thêm container
+  parallel-tasks: 1               # phòng đo: 1, để số máy là thứ duy nhất đổi; production: bằng số nhân
   recognizers: [vi]               # tra trong languages.yml
   voices: [en-ljspeech]           # thêm en-kokoro từ Phase 2
   asr-threads: 1
   tts-threads: 1
-  ffmpeg-timeout: 10m            # đủ cho video phải mã hóa lại hình
+  ffmpeg-timeout: 10m             # đủ cho video hiếm hoi phải mã hóa lại hình
 ```
 
 - **Bộ nhớ Java:** bắt đầu với `-Xmx1g` cho điều phối và `-Xmx512m` cho xử lý. Mô hình sherpa-onnx chạy bằng mã gốc, nằm ngoài giới hạn `-Xmx`, nên phải theo dõi bộ nhớ của cả tiến trình.
@@ -535,7 +583,7 @@ TN1 và TN2 là trọng tâm của đề tài, phải có đủ số liệu trư
 
 | Mã | Câu hỏi | Thay đổi | Đo |
 | --- | --- | --- | --- |
-| TN1 | Thêm máy thì nhanh hơn bao nhiêu? ([#127](https://github.com/tinhonline262/c19-dubbing/issues/127)) | Video 30 phút, Piper, 1, 2, 3 máy; thêm đoạn 15 và 60 giây với 3 máy. Video 5 phút, Piper và Kokoro, 1 và 3 máy | Tổng thời gian, hệ số tăng tốc T1/Tn, thời gian từng khâu |
+| TN1 | Thêm máy thì nhanh hơn bao nhiêu? ([#127](https://github.com/tinhonline262/c19-dubbing/issues/127)) | Video 30 phút, Piper, 1, 2, 3 máy; thêm đoạn 15 và 60 giây với 3 máy. Video 5 phút, Piper và Kokoro, 1 và 3 máy; thêm nhóm đọc 30 giây với Kokoro, 3 máy | Tổng thời gian, hệ số tăng tốc T1/Tn, thời gian từng khâu |
 | TN2 | Lời lệch hình bao nhiêu? ([#129](https://github.com/tinhonline262/c19-dubbing/issues/129)) | Video 5 phút, Piper: không chỉnh; có tăng tốc; có tăng tốc và viết ngắn | `drift_ms` p50, p95, lớn nhất; tỷ lệ câu lệch quá 500 ms |
 | TN3 | Kênh TCP chịu được 50 client không? | 1, 10, 50 client, mỗi client tệp 5 MB | Thông lượng, thời gian tải p95, số lỗi |
 | TN4 | Mất một máy thì sao? | Tắt tiến trình máy xử lý giữa khâu chép lời | Thời gian giao lại, số đoạn mất (phải bằng 0) |
@@ -571,7 +619,7 @@ Giữ giao thức, phân việc và số liệu đo tới cùng, vì đó là ph
 | Rủi ro | Dấu hiệu | Cách xử lý |
 | --- | --- | --- |
 | Chép lời tiếng Việt sai nhiều | Phép đo ở [#22](https://github.com/tinhonline262/c19-dubbing/issues/22) đọc không hiểu được | Đổi mô hình; chọn video thu âm rõ; cho sửa phụ đề Việt trước khi dịch |
-| Laptop quá chậm | Video 3 phút mất hơn 15 phút trên một máy | Kiểm trước xem video có phải HEVC không, vì khi đó hình bị mã hóa lại; rút video mẫu còn 3 phút; nới mốc F2 |
+| Laptop quá chậm | Video 3 phút mất hơn 15 phút trên một máy | Xem thời gian từng khâu để biết khâu nào chậm; rút video mẫu còn 3 phút; nới mốc F2 |
 | Tiếng Anh dài hơn chỗ trống | p95 vượt 800 ms | Giảm `max_chars`; chọn giọng đọc nhanh hơn; chấp nhận và giải thích trong báo cáo |
 | Kokoro quá chậm trên laptop | Đo riêng từng máy trước TN1: RTF trên 2 | Đổi giữa bản fp32 và int8; vẫn chậm thì giảm phần Kokoro của TN1 còn một lượt mỗi cấu hình và ghi rõ |
 | Không đủ 4 laptop cùng lúc | Chưa hẹn được ngày đo | Chốt sớm hai buổi đo 1/2 và 3/2; thiếu máy thì đo 1 và 2 máy |
@@ -582,12 +630,13 @@ Trễ thì cắt gì trước: [phases.md](phases.md#khi-trễ-thì-cắt-gì).
 
 ## Khả năng mở rộng
 
-Chỗ nghẽn là máy xử lý: máy điều phối chỉ chở tệp, chờ LLM và ghi database. Số video mỗi giờ tính cho video 5 phút, theo phần sức tải, mỗi máy một tiến trình.
+Chỗ nghẽn là máy xử lý: máy điều phối chỉ chở tệp, chờ LLM và ghi database. Số video mỗi giờ tính cho video 5 phút, theo phần sức tải, mỗi tiến trình một việc cùng lúc trừ khi ghi khác.
 
 | Mức | Sức làm (video mỗi giờ) | Chỗ nghẽn | Việc phải đổi |
 | --- | --- | --- | --- |
 | 3 tiến trình, Kokoro | 33 | Đọc tiếng Anh | Không đổi gì |
 | 3 tiến trình, Piper | 237 | Đọc tiếng Anh | Không đổi gì |
+| Production: 1 tiến trình, 4 việc cùng lúc, Piper | khoảng 200 | Đọc tiếng Anh | Không đổi gì |
 | Thêm tiến trình | tăng đều theo số tiến trình | Đọc tiếng Anh, rồi tới mạng | Chỉ chạy thêm container xử lý |
 | Rất nhiều tiến trình | khoảng 1.500 | Dây 1 Gbps của máy điều phối, vì mỗi video đi qua nó ba lần | Nhiều máy điều phối, kho tệp tách riêng |
 | Tải lên xuống thất thường | Theo số máy thuê | Thời gian chờ trong hàng đợi | Tự thêm bớt máy theo độ dài hàng đợi ([#187](https://github.com/tinhonline262/c19-dubbing/issues/187)) |

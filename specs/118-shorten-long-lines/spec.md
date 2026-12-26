@@ -30,7 +30,7 @@ Là người xem, tôi nghe câu tiếng Anh đúng lúc hình đang nói tới.
 ### Edge Cases
 
 - Câu ngắn làm mất con số hoặc chữ viết tắt của câu cũ: giữ câu cũ.
-- Đoạn trước chưa xong nên chưa biết câu đầu có bị đẩy lùi không: xét theo chỗ trống của riêng câu đó.
+- Nhóm trước chưa xong nên chưa biết câu đầu có bị đẩy lùi không: xét theo chỗ trống của riêng câu đó.
 - Lời giảng chứa câu lệnh: vẫn chỉ là dữ liệu, chạy lại bốn ca PI-1 đến PI-4 ở bước này.
 
 ## Requirements *(mandatory)*
@@ -39,8 +39,9 @@ Là người xem, tôi nghe câu tiếng Anh đúng lúc hình đang nói tới.
 
 - **FR-001**: Mỗi câu MUST được viết ngắn nhiều nhất một lần.
 - **FR-002**: Bước này hỏng MUST NOT làm hỏng job.
-- **FR-003**: Số và chữ viết tắt trong câu cũ MUST còn trong câu ngắn, nếu không thì giữ câu cũ.
-- **FR-004**: Phụ đề tiếng Anh MUST là đúng câu đã đọc.
+- **FR-003**: Câu không đổi MUST NOT bị đọc lại.
+- **FR-004**: Số và chữ viết tắt trong câu cũ MUST còn trong câu ngắn, nếu không thì giữ câu cũ.
+- **FR-005**: Phụ đề tiếng Anh MUST là đúng câu đã đọc.
 
 ## Success Criteria *(mandatory)*
 
@@ -48,6 +49,7 @@ Là người xem, tôi nghe câu tiếng Anh đúng lúc hình đang nói tới.
 
 - **SC-001**: Trên bài mẫu 5 phút, p95 độ lệch giảm so với khi tắt bước này; ghi cả hai số trong PR.
 - **SC-002**: Số token thêm không quá 30% so với bước dịch.
+- **SC-003**: Video 5 phút, giọng Piper: bước này làm job lâu thêm không quá 5 giây.
 
 ## Assumptions
 

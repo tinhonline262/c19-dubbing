@@ -5,14 +5,14 @@ nghiệm thu trên hệ thống thật. Mỗi issue có một spec trong `specs/
 
 | Phase, theo thứ tự làm | Người dùng nhận được gì | Số issue | Ngày công | Cổng dự kiến |
 | --- | --- | --- | --- | --- |
-| **Phase 1.** End-to-End Dubbing MVP | Đăng nhập, tải video trên web, nhận bản tiếng Anh | 52 | 68 | 19/1/2027 |
-| **Phase 2.** Nhiều máy, khớp hình | Nhanh hơn nhờ nhiều máy, lời khớp hình hơn, đứt mạng không phải gửi lại từ đầu | 13 | 18 | 27/1/2027 |
+| **Phase 1.** End-to-End Dubbing MVP | Đăng nhập, tải video trên web, nhận bản tiếng Anh | 51 | 67 | 22/1/2027 |
+| **Phase 2.** Nhiều máy, khớp hình | Nhanh hơn nhờ nhiều máy, lời khớp hình hơn, đứt mạng không phải gửi lại từ đầu | 13 | 18 | 30/1/2027 |
 | **Đồ án.** Đo kiểm, báo cáo, nộp bài | Số liệu, báo cáo, slide và gói nộp | 12 | 14,5 | 18/2/2027 |
-| **Phase 1B.** Quản trị, credit, mua thử | Owner tự quản người dùng; người dùng xem, dùng và mua thử credit | 15 | 22 | 2/2/2027 |
-| **Phase 3.** Sửa lời và chia sẻ | Sửa từng câu, xem khi đang xử lý, gửi link cho người khác | 13 | 19,5 | 8/3/2027 |
-| **Phase 4.** CLI và khóa API | Tải lên và lấy kết quả bằng dòng lệnh | 10 | 12,5 | 23/3/2027 |
-| **Phase 5.** Go-live | Ai cũng đăng ký được, mua gói thật qua Paddle | 21 | 29 | 6/4/2027 |
-| **Phase 6.** Mở rộng | Tiện ích Chrome, thêm ngôn ngữ, mất một máy chủ vẫn chạy | 18 | 25,5 | 22/4/2027 |
+| **Phase 1B.** Quản trị, credit, mua thử | Owner tự quản người dùng; người dùng xem, dùng và mua thử credit | 15 | 22 | 27/2/2027 |
+| **Phase 3.** Sửa lời và chia sẻ | Sửa từng câu, xem khi đang xử lý, gửi link cho người khác | 13 | 19,5 | 13/3/2027 |
+| **Phase 4.** CLI và khóa API | Tải lên và lấy kết quả bằng dòng lệnh | 10 | 12,5 | 27/3/2027 |
+| **Phase 5.** Go-live | Ai cũng đăng ký được, mua gói thật qua Paddle | 25 | 35 | 14/4/2027 |
+| **Phase 6.** Mở rộng | Tiện ích Chrome, thêm ngôn ngữ, mất một máy chủ vẫn chạy | 18 | 25,5 | 6/5/2027 |
 
 Đồ án đứng trước Phase 1B vì có hạn nộp cứng 19/2/2027. Buổi đo chỉ mở từ 30/1, nên trước ngày đó mọi người làm Phase 1B.
 Riêng [sổ credit](https://github.com/tinhonline262/c19-dubbing/issues/89) và [quyền và nhật ký](https://github.com/tinhonline262/c19-dubbing/issues/90) xếp trước Phase 2: chuỗi sau chúng dài, bắt đầu muộn thì cổng 1B trượt qua Tết.
@@ -35,11 +35,11 @@ Bốn người tới khi nộp đồ án, hai người sau đó, mỗi tuần 6 
 
 | Số người tới 3/2 | Cổng 1 | Cổng 2 | Cổng 1B | Nộp đồ án |
 | --- | --- | --- | --- | --- |
-| 5 | 14/1 | 22/1 | 26/1 | 18/2 |
-| 4 | 19/1 | 27/1 | 2/2 | 18/2 |
-| 3 (làm production sau Phase 2) | 27/2 | 27/1 | 13/3 | 18/2 |
+| 5 | 18/1 | 23/1 | 29/1 | 18/2 |
+| 4 | 22/1 | 30/1 | 27/2 | 18/2 |
+| 3 (làm production sau Phase 2) | 1/3 | 29/1 | 15/3 | 18/2 |
 
-Mảng điều phối chiếm 45 trên 122,5 ngày công tới khi nộp, nên cần ít nhất hai người viết được Java và Spring.
+Mảng điều phối chiếm 45 trên 121,5 ngày công tới khi nộp, nên cần ít nhất hai người viết được Java và Spring.
 
 **Mốc xem lại: 16/1.** Hôm đó mà video thật chưa chạy trọn chuỗi ([tách và ghép trong chuỗi](https://github.com/tinhonline262/c19-dubbing/issues/65), [chép và đọc trong chuỗi](https://github.com/tinhonline262/c19-dubbing/issues/66)) thì chuyển
 15 việc production của Phase 1, 17,5 ngày công, ra sau Phase 2. Đồ án không cần các việc đó:
@@ -57,7 +57,7 @@ Mảng điều phối chiếm 45 trên 122,5 ngày công tới khi nộp, nên c
 | An toàn và giới hạn | [tách dữ liệu từng người](https://github.com/tinhonline262/c19-dubbing/issues/70), [giới hạn và tự xóa](https://github.com/tinhonline262/c19-dubbing/issues/69), [trần chi phí dịch](https://github.com/tinhonline262/c19-dubbing/issues/91), [điều khoản, quyền riêng tư](https://github.com/tinhonline262/c19-dubbing/issues/85), [nội dung trang web](https://github.com/tinhonline262/c19-dubbing/issues/50) |
 | Vận hành | [build ảnh trong CI](https://github.com/tinhonline262/c19-dubbing/issues/40), [staging tự động](https://github.com/tinhonline262/c19-dubbing/issues/21), [sao lưu](https://github.com/tinhonline262/c19-dubbing/issues/63), [sao lưu sang máy khác](https://github.com/tinhonline262/c19-dubbing/issues/67), [sức khỏe hệ thống](https://github.com/tinhonline262/c19-dubbing/issues/92), [báo lỗi](https://github.com/tinhonline262/c19-dubbing/issues/46) |
 
-**Chuỗi dài nhất:** [kiểu dữ liệu chung](https://github.com/tinhonline262/c19-dubbing/issues/31) → [dịch bằng Gemini](https://github.com/tinhonline262/c19-dubbing/issues/53) → [chuỗi job](https://github.com/tinhonline262/c19-dubbing/issues/59) → [tải và xóa kết quả](https://github.com/tinhonline262/c19-dubbing/issues/64) → [giới hạn và tự xóa](https://github.com/tinhonline262/c19-dubbing/issues/69) → [nghiệm thu](https://github.com/tinhonline262/c19-dubbing/issues/71).
+**Chuỗi dài nhất:** [khung LDTP](https://github.com/tinhonline262/c19-dubbing/issues/23) → [tải tệp về máy xử lý](https://github.com/tinhonline262/c19-dubbing/issues/24) → [gửi kết quả về](https://github.com/tinhonline262/c19-dubbing/issues/25) → [tách và ghép trong chuỗi](https://github.com/tinhonline262/c19-dubbing/issues/65) → [chép và đọc trong chuỗi](https://github.com/tinhonline262/c19-dubbing/issues/66) → [nghiệm thu](https://github.com/tinhonline262/c19-dubbing/issues/71).
 
 **Cổng** ([nghiệm thu](https://github.com/tinhonline262/c19-dubbing/issues/71)):
 
@@ -147,6 +147,7 @@ Chỉ [bật thu tiền thật](https://github.com/tinhonline262/c19-dubbing/iss
 | Điều kiện | Vì sao | Issue |
 | --- | --- | --- |
 | Paddle duyệt tài khoản và website | Paddle xét trước khi cho bán, thời gian chờ lâu | [trang bán hàng](https://github.com/tinhonline262/c19-dubbing/issues/161), [tài khoản thật](https://github.com/tinhonline262/c19-dubbing/issues/105) |
+| Nhanh như đã hứa, đo trên server thật | Người dùng bỏ đi trước khi xem kết quả | [nhận tiếng trước](https://github.com/tinhonline262/c19-dubbing/issues/201), [gửi tiếng trước từ trình duyệt](https://github.com/tinhonline262/c19-dubbing/issues/202), [bản cho máy không phát HEVC](https://github.com/tinhonline262/c19-dubbing/issues/203), [cổng đo tốc độ](https://github.com/tinhonline262/c19-dubbing/issues/204) |
 | Mọi mô hình AI được phép dùng thương mại | Mô hình chép lời đang dùng cấm thương mại | [thay mô hình chép lời](https://github.com/tinhonline262/c19-dubbing/issues/106) |
 | Hỏng một máy không mất dữ liệu | Credit lúc này là tiền thật, video là của khách | [PostgreSQL](https://github.com/tinhonline262/c19-dubbing/issues/109), [kho tệp trên cloud](https://github.com/tinhonline262/c19-dubbing/issues/164) |
 | Mua, đổi, hủy gói được, có hóa đơn; khiếu nại thì trừ đúng | Khách tự làm, không phải nhờ | [gói tháng](https://github.com/tinhonline262/c19-dubbing/issues/108), [credit hết hạn](https://github.com/tinhonline262/c19-dubbing/issues/111), [trang khách hàng](https://github.com/tinhonline262/c19-dubbing/issues/110), [khiếu nại](https://github.com/tinhonline262/c19-dubbing/issues/170) |
@@ -195,6 +196,7 @@ Chỉ thêm khi tới lúc cần, vì mỗi công cụ đều tốn công bảo 
 | [hls.js](https://github.com/video-dev/hls.js) | Xem video khi đang xử lý | 3 |
 | [picocli](https://github.com/remkop/picocli) | Đọc tham số dòng lệnh | 4 |
 | [k6](https://github.com/grafana/k6) | Tải REST, không dùng cho LDTP | 5 |
+| [Mediabunny](https://github.com/Vanilagy/mediabunny) | Tách tiếng khỏi video ngay trong trình duyệt | 5 |
 | Grafana, Loki, Alloy | Gom log và cảnh báo | 5 |
 
 Không dùng jqwik (tác giả không muốn agent AI dùng), JMeter và Gatling (trùng k6).

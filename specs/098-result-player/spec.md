@@ -31,6 +31,7 @@ Là giảng viên, tôi xem ngay bản tiếng Anh và biết câu nào bị l�
 
 - Video không có câu nào.
 - Định dạng gốc mà trình duyệt không phát được, ví dụ MKV: nói rõ và cho tải về.
+- Video điện thoại dùng HEVC trên máy không có bộ giải mã: trình duyệt có thể chỉ phát tiếng, `videoWidth` bằng 0. Coi như không phát được.
 - Lời có ký tự `<`: hiện nguyên chữ, không thành thẻ HTML.
 
 ## Requirements *(mandatory)*
@@ -39,7 +40,8 @@ Là giảng viên, tôi xem ngay bản tiếng Anh và biết câu nào bị l�
 
 - **FR-001**: Chỉ chủ của job MUST xem được lời và video.
 - **FR-002**: Trang MUST hiện độ lệch của mọi câu đã đọc.
-- **FR-003**: Lời giảng MUST NOT vào log hay bộ nhớ đệm dùng chung.
+- **FR-003**: Trang MUST NOT để khung đen khi trình duyệt không giải mã được hình: nói rõ lý do và cho tải về.
+- **FR-004**: Lời giảng MUST NOT vào log hay bộ nhớ đệm dùng chung.
 
 ## Success Criteria *(mandatory)*
 

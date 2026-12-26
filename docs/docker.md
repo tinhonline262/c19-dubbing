@@ -7,7 +7,7 @@ Laptop 1 chạy hai container: máy điều phối và SeaweedFS. Laptop 2, 3, 4
 ## Vì sao nên dùng Docker ở đề tài này
 
 - **Đo công bằng:** `cpus: 1` giới hạn mỗi container đúng một nhân, nên so 1, 2, 3 container không bị lệch vì laptop nhiều nhân hay ít nhân.
-- **Tăng số tiến trình dễ:** thêm container bằng `--scale`. Riêng khi đo TN1 thì mỗi laptop chạy đúng một container.
+- **Tăng sức làm dễ:** trong phòng đo thì thêm container bằng `--scale`, mỗi container một việc cùng lúc. Trên production thì một container chạy nhiều việc cùng lúc (`C19_WORKER_PARALLEL_TASKS`), vì chúng dùng chung một bản mô hình nên tốn ít bộ nhớ hơn. Riêng khi đo TN1 thì mỗi laptop chạy đúng một container.
 - **Chấm bài dễ:** giảng viên chạy một lệnh, không phải cài Java, FFmpeg hay mô hình.
 - **Demo chịu lỗi gọn:** `docker kill` một container giữa chừng rồi xem việc được giao lại.
 

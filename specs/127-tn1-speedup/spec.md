@@ -8,7 +8,7 @@
 
 **Status**: Draft, chờ owner duyệt
 
-**Input**: Issue #127. Câu hỏi chính của đề tài: chia một video cho nhiều máy có nhanh hơn không, và khi nào thì đáng chia. Theo ước tính với video 5 phút và 3 máy, giọng nhẹ Piper nhanh hơn khoảng 1,9 lần, giọng nặng Kokoro khoảng 2,4 lần. Issue này đo thật.
+**Input**: Issue #127. Câu hỏi chính của đề tài: chia một video cho nhiều máy có nhanh hơn không, và khi nào thì đáng chia. Theo ước tính với video 5 phút và 3 máy, giọng nhẹ Piper nhanh hơn khoảng 2,4 lần, giọng nặng Kokoro khoảng 2,9 lần. Issue này đo thật.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -25,6 +25,7 @@ Là người viết báo cáo, tôi trả lời được câu hỏi nên chia ba
 1. **Given** giọng Piper, video 30 phút, 1 rồi 2 rồi 3 máy, **When** đo, **Then** có hệ số tăng tốc và phần không chia được.
 2. **Given** cùng video 5 phút, giọng Piper rồi Kokoro, **When** đo với 1 và 3 máy, **Then** thấy giọng nặng lợi hơn khi thêm máy, có giải thích.
 3. **Given** đoạn 15, 30, 60 giây, **When** đo với 3 máy, **Then** biết cỡ đoạn nào nhanh nhất.
+4. **Given** nhóm đọc 8 và 30 giây, video 5 phút, giọng Kokoro, **When** đo với 3 máy, **Then** biết phần thời gian mất vì máy rảnh ở vòng cuối.
 
 ### Edge Cases
 
@@ -43,7 +44,7 @@ Là người viết báo cáo, tôi trả lời được câu hỏi nên chia ba
 
 ### Measurable Outcomes
 
-- **SC-001**: Đủ 27 lượt đo: 9 lượt video 30 phút, 6 lượt đổi cỡ đoạn, 12 lượt so hai giọng.
+- **SC-001**: Đủ 30 lượt đo: 9 lượt video 30 phút, 6 lượt đổi cỡ đoạn, 3 lượt đổi cỡ nhóm đọc, 12 lượt so hai giọng.
 - **SC-002**: Nhận xét nêu được khi nào nên thêm máy và khi nào không.
 
 ## Assumptions

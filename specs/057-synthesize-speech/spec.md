@@ -23,13 +23,14 @@ Là sinh viên quốc tế, tôi nghe giọng tiếng Anh rõ ràng thay cho ti�
 **Acceptance Scenarios**:
 
 1. **Given** câu 80 ký tự, tốc độ 1,0, **When** đọc, **Then** có tệp WAV dài từ 3 tới 8 giây.
-2. **Given** cùng câu, tốc độ 1,25, **When** đọc, **Then** ngắn hơn bản đầu từ 10% tới 25%.
+2. **Given** tệp WAV đó, hệ số 1,25, **When** co lại, **Then** ngắn hơn bản đầu từ 19% tới 21%, cao độ không đổi.
 3. **Given** câu rỗng, **When** đọc, **Then** báo lỗi rõ, không tạo tệp.
 
 ### Edge Cases
 
 - Câu rất dài, trên 500 ký tự.
-- Hai lần đọc cùng lúc từ hai luồng.
+- Bốn luồng cùng đọc bằng một bản mô hình.
+- Hệ số bằng 1: không gọi FFmpeg.
 
 ## Requirements *(mandatory)*
 
@@ -37,7 +38,9 @@ Là sinh viên quốc tế, tôi nghe giọng tiếng Anh rõ ràng thay cho ti�
 
 - **FR-001**: Hệ thống MUST trả về độ dài thật của âm thanh để tính độ lệch.
 - **FR-002**: Hệ thống MUST NOT tăng tốc quá 1,25 lần.
-- **FR-003**: Thêm giọng cùng loại mô hình MUST NOT phải sửa mã.
+- **FR-003**: Mỗi câu MUST chỉ phải đọc một lần, kể cả khi cần tăng tốc.
+- **FR-004**: Từ điển MUST khai theo từng giọng, đúng kiểu âm vị mà giọng đó đã học.
+- **FR-005**: Thêm giọng cùng loại mô hình MUST NOT phải sửa mã.
 
 ## Success Criteria *(mandatory)*
 
@@ -50,5 +53,6 @@ Là sinh viên quốc tế, tôi nghe giọng tiếng Anh rõ ràng thay cho ti�
 
 - Ngoài phạm vi: không chuẩn hóa số và chữ viết tắt: việc đó thuộc #42.
 - Ngoài phạm vi: không thêm Kokoro.
+- Ngoài phạm vi: không dùng tham số `speed` của mô hình: đo ngày 26/12/2026, đặt 1,25 thì Piper chỉ nhanh hơn 1,13 lần, và phải đọc lại cả câu mới biết cần nhanh bao nhiêu.
 - Ngoài phạm vi: không rẽ nhánh theo tên giọng hay mã ngôn ngữ trong mã.
 - Cần xong trước: #39 (Tải đủ mô hình AI bằng một lệnh).

@@ -51,3 +51,4 @@ Là người xem, tôi vẫn nghe được không khí lớp học dưới giọ
 - Ngoài phạm vi: không đổi mặc định của người đang dùng.
 - Cần xong trước: #65 (Tách và ghép video thật trong chuỗi job).
 - Cần xong trước: #45 (Tải video lên ngay trên dashboard, có tiến độ và gửi tiếp khi rớt mạng).
+- Cần xong trước: #141 (Phát được phần đã lồng xong khi job còn đang chạy).

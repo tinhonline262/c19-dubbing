@@ -41,7 +41,8 @@ Là người viết mã, tôi dùng cùng một kiểu dữ liệu ở máy đi�
 ### Key Entities
 
 - **Job**: một lần lồng tiếng một video cho một người dùng.
-- **Đoạn**: khoảng 30 giây tiếng, đơn vị giao việc.
+- **Đoạn**: khoảng 30 giây tiếng, đơn vị giao việc chép lời.
+- **Nhóm đọc**: vài câu liền nhau, đơn vị giao việc đọc.
 - **Câu**: mốc bắt đầu, mốc kết thúc, lời Việt, lời Anh.
 
 ## Success Criteria *(mandatory)*

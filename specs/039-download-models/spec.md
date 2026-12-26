@@ -8,7 +8,7 @@
 
 **Status**: Draft, chờ owner duyệt
 
-**Input**: Issue #39. Máy xử lý dùng ba mô hình chạy trên CPU: phát hiện tiếng nói, chép lời tiếng Việt và đọc tiếng Anh. Mô hình nặng khoảng 100 MB nên không nằm trong repo; người mới cần cách tải đúng phiên bản.
+**Input**: Issue #39. Máy xử lý dùng ba mô hình chạy trên CPU: phát hiện tiếng nói, chép lời tiếng Việt và đọc tiếng Anh. Mô hình nặng khoảng 100 MB nên không nằm trong repo; người mới cần cách tải đúng phiên bản. Giọng đọc còn cần một từ điển phát âm đúng kiểu: `ljspeech` học bằng âm vị Anh-Anh, ghép với từ điển Anh-Mỹ có sẵn thì máy nghe lại sai 13,7% số từ, ghép đúng chỉ sai 0,4%.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -22,7 +22,7 @@ Là người viết mã, tôi chạy một lệnh và có đúng mô hình mà s
 
 **Acceptance Scenarios**:
 
-1. **Given** thư mục `models/` trống, **When** chạy script, **Then** có đủ bốn mô hình đã giải nén.
+1. **Given** thư mục `models/` trống, **When** chạy script, **Then** có đủ ba mô hình đã giải nén và từ điển.
 2. **Given** đã tải đủ, **When** chạy lại, **Then** xong ngay, không tải lại.
 3. **Given** một tệp tải về sai nội dung, **When** script kiểm mã, **Then** báo lỗi, xóa tệp sai và thoát khác 0.
 
@@ -38,15 +38,19 @@ Là người viết mã, tôi chạy một lệnh và có đúng mô hình mà s
 - **FR-001**: Script MUST kiểm mã băm trước khi dùng tệp.
 - **FR-002**: Script MUST chạy lại được nhiều lần.
 - **FR-003**: Tài liệu MUST ghi giấy phép từng mô hình, trong đó mô hình chép lời chỉ cho dùng phi thương mại.
+- **FR-004**: Tài liệu MUST ghi giọng nào đi với từ điển nào.
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
 - **SC-001**: Chạy lần hai xong trong 2 giây.
-- **SC-002**: `docs/models.md` có đủ bốn mô hình kèm đường dẫn tới giấy phép.
+- **SC-002**: `docs/models.md` có đủ ba mô hình và từ điển, kèm đường dẫn tới giấy phép.
+- **SC-003**: Sinh lại từ điển trên máy khác ra đúng mã SHA-256 ở trên.
 
 ## Assumptions
 
 - Ngoài phạm vi: không commit mô hình.
 - Ngoài phạm vi: không tải Kokoro: Phase 1 chưa dùng.
+- Ngoài phạm vi: không dùng `lexicon-en-us.txt` cho giọng `ljspeech`.
+- Ngoài phạm vi: không đưa `espeak-ng` vào sản phẩm: nó theo GPL-3.0, chỉ chạy một lần trên máy người sinh từ điển.

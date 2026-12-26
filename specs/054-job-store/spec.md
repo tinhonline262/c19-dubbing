@@ -41,7 +41,7 @@ Là người dùng, tôi vẫn thấy video của mình sau khi hệ thống kh�
 
 ### Key Entities
 
-- **jobs**, **segments**, **utterances**: theo [`job-states.md`](../../specs/047-design-docs-update/contracts/job-states.md).
+- **jobs**, **segments**, **speech_groups**, **utterances**: theo [`job-states.md`](../../specs/047-design-docs-update/contracts/job-states.md).
 
 ## Success Criteria *(mandatory)*
 

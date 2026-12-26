@@ -62,3 +62,4 @@ Là owner, tôi bắt đầu thu tiền mà không phải lo giấy phép, thu�
 - Cần xong trước: #172 (Đo máy chủ chịu được bao nhiêu người cùng lúc).
 - Cần xong trước: #173 (Viết cách xử lý sự cố và trả lời khách).
 - Cần xong trước: #168 (Rà soát bảo mật trước khi mở bán).
+- Cần xong trước: #204 (Đo tốc độ trên production và chặn mở bán khi chưa đạt).

@@ -56,12 +56,13 @@ Chi tiết ở [`accounts.md`](../../../specs/088-accounts-sessions/contracts/ac
   "id": "0b6f...", "title": "Mạng máy tính, buổi 4", "state": "TRANSCRIBING",
   "sizeBytes": 94371840, "durationMs": 300000, "voiceId": "en-ljspeech",
   "createdAt": "2026-12-24T02:00:00Z", "expiresAt": "2026-12-31T02:00:00Z",
-  "segmentCount": 10, "transcribedCount": 4, "synthesizedCount": 0,
+  "segmentCount": 10, "transcribedCount": 4, "groupCount": null, "synthesizedCount": 0,
   "creditCost": 5, "failureCode": null, "files": []
 }
 ```
 
-`durationMs`, `segmentCount` và `creditCost` là `null` cho tới khi tách xong.
+`durationMs`, `segmentCount` và `creditCost` là `null` cho tới khi tách xong; `groupCount` là `null` cho tới khi chép lời xong.
+`transcribedCount` đếm theo đoạn, `synthesizedCount` đếm theo nhóm đọc.
 
 ```json
 {
@@ -106,7 +107,7 @@ Chỉ vai trò `ADMIN`. Đăng nhập quá lâu: 401 `REAUTH_REQUIRED`. Mọi l�
 | `GET /admin/overview` | 200, số liệu lúc gọi: job theo trạng thái, việc chờ lâu nhất, đĩa trống, lần sao lưu gần nhất, chi phí dịch tháng này, phiên bản đang chạy |
 | `GET /admin/jobs?state=&query=&cursor=` | 200, mỗi mục có `id`, `ownerEmail`, `state`, `sizeBytes`, `durationMs`, `failureCode`, `createdAt`, `updatedAt`; không có tên video |
 | `POST /admin/jobs/{id}/cancel`, `POST /admin/jobs/{id}/retry` | 202; sai trạng thái: 409 `INVALID_STATE` |
-| `GET /admin/workers` | 200, mỗi mục có `name`, `capabilities`, `cpuThreads`, `lastSeenAt`, `currentTaskKind`, `completedCount` |
+| `GET /admin/workers` | 200, mỗi mục có `name`, `capabilities`, `cpuThreads`, `lastSeenAt`, `currentTaskKinds`, `completedCount` |
 | `GET /admin/orders?status=&cursor=` | 200, đơn mua kèm `accountEmail`, `gatewayUrl`, `warning` |
 | `POST /admin/orders/{id}/reconcile` | 200, đơn sau khi hỏi lại Paddle |
 
@@ -139,7 +140,7 @@ Các dòng dưới đây là hợp đồng dự kiến. Issue nào làm phần n
 | --- | --- | --- | --- |
 | 2 | `GET /voices` | 200 `{"voices": [{"id", "name", "lang", "relativeCost"}], "defaultVoiceId"}` | #120 |
 | 2 | `POST /uploads` thêm `voiceId` | bỏ trống thì dùng giọng mặc định; giọng lạ: 400 `INVALID_REQUEST` | #120 |
-| 2 | `GET /jobs/{id}/timings` | 200 `{"timings": [{"stage", "segmentIndex", "attempt", "workerName", "startedAt", "endedAt", "computeMs", "outcome"}]}`; giờ theo đồng hồ máy điều phối, `outcome` là `DONE`, `EXPIRED` hoặc `FAILED` | #119 |
+| 2 | `GET /jobs/{id}/timings` | 200 `{"timings": [{"stage", "segmentIndex", "groupIndex", "attempt", "workerName", "startedAt", "endedAt", "computeMs", "outcome"}]}`; giờ theo đồng hồ máy điều phối, `outcome` là `DONE`, `EXPIRED` hoặc `FAILED` | #119 |
 | 3 | `PATCH /jobs/{id}/utterances` `{"edits": [{"id", "targetText"}]}`, tối đa 50 câu | 202, job sang `REVISING`; đang sửa dở: 409 `INVALID_STATE`. `Utterance` có thêm `machineText` (bản máy dịch) và `isEdited` | #139 |
 | 3 | như trên, mỗi mục là `{"id", "sourceText"}` | 202, dịch lại câu đó rồi đọc lại | #148 |
 | 3 | `POST /jobs/{id}/revoice` `{"voiceId"}` | 201 `{"jobId"}`, job mới dùng lại phần chép lời và bản dịch; không đủ credit: 402 `INSUFFICIENT_CREDIT` | #145 |
@@ -161,13 +162,16 @@ Các dòng dưới đây là hợp đồng dự kiến. Issue nào làm phần n
 | 5 | `GET /me/notifications`, `PUT /me/notifications` | 200 | #167 |
 | 5 | `POST /notifications/unsubscribe` `{"token"}` | công khai, không đòi mã CSRF: 204; mã sai: 404 | #167 |
 | 5 | mọi `/admin/…` khi phiên không qua xác minh 2 bước | 403 `MFA_REQUIRED` | #107 |
+| 5 | `POST /uploads` thêm `audioSizeBytes`; `PATCH /uploads/{id}/audio`; `POST /uploads/{id}/audio/complete` | 201; 200 `{"offset"}`; 201 `{"jobId"}`, job chạy ngay khi hình còn đang gửi. `POST /uploads/{id}/complete` sau đó trả 200 với cùng `jobId`, hoặc 201 `{"jobId", "reused": true}` khi trùng bản đã xong. `Job` có thêm `sourceReady`; còn `false` thì mọi đường trả kết quả đều 409 `INVALID_STATE` | #201 |
+| 5 | `POST /jobs/{id}/h264`, `POST /shared/{token}/h264` | 202, tạo bản cho máy không phát được HEVC, gọi lại không tạo thêm; hình vốn là H.264: 409 `INVALID_STATE`; xong thì có tệp `dubbed.h264.mp4` | #203 |
 | 6 | `GET /jobs/{id}/files/dub.en.m4a`, `GET /shared/{token}/files/dub.en.m4a` | 200, riêng dải tiếng Anh, dài bằng video gốc | #174 |
 | 6 | `GET /shared/{token}/hls/audio.m3u8` và các mảnh tiếng | công khai, cho video còn đang xử lý; chưa có đoạn nào: 404 | #174 |
 | 6 | `PUT /jobs/{id}/youtube` `{"videoId"}`, `GET /admin/youtube-links`, `POST /admin/youtube-links/{id}/approve` | 202, chờ quản trị viên duyệt; 200; 204 | #178 |
 | 6 | `GET /dubs?source=youtube&id={videoId}` | công khai: 200 `{"dubId", "durationMs", "audioUrl", "subtitles"}`, chỉ với video đã duyệt; khác thì 404. `audioUrl` trỏ tới `GET /dubs/{dubId}/audio`, cũng công khai và có `Range` | #178 |
 | 6 | `GET /admin/worker-keys`, `POST /admin/worker-keys` `{"name"}`, `DELETE /admin/worker-keys/{id}` | 200; 201 kèm khóa, chỉ hiện một lần; 204 | #185 |
 
-Mã lỗi job thêm sau: `VOICE_UNAVAILABLE` (Phase 2, #120) và `WRONG_LANGUAGE` (Phase 6, #188).
+Mã lỗi job thêm sau: `VOICE_UNAVAILABLE` (Phase 2, #120), `SOURCE_MISSING` và `AUDIO_MISMATCH` (Phase 5, #201) và `WRONG_LANGUAGE`
+(Phase 6, #188).
 
 Yêu cầu dùng khóa API (Phase 4) gửi header `Authorization: Bearer <khóa>` và không cần mã CSRF. Khóa không gọi được nhóm
 quản trị (404), và nhận 403 `KEY_NOT_ALLOWED` với `/api-keys`, `/auth/…`, `DELETE /me`, mua credit và gói tháng: lộ khóa thì
