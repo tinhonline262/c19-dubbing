@@ -82,7 +82,7 @@ Claude duyệt bằng skill `open-code-review-delegate`. Hook chặn push khi c�
 - Cần cho lượt duyệt: git 2.41 trở lên, `jq`, `npm install -g @alibaba-group/open-code-review`, và `claude` đã đăng nhập
   bằng subscription. Thiếu thì hook báo rồi bỏ qua lượt duyệt.
 - So với nhánh khác: `OCR_BASE=origin/ten-nhanh git push`.
-- Bỏ qua hook: `git push --no-verify`. CI vẫn duyệt lại trong PR.
+- Bỏ qua hook: `git push --no-verify`. CI không có lượt duyệt AI.
 
 ## Nhật ký AI
 
