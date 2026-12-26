@@ -8,6 +8,8 @@
 
 **Status**: Draft, chờ owner duyệt
 
+**Cập nhật 2026-12-26**: owner bỏ lượt duyệt AI trên CI. User Story 2 và các yêu cầu về workflow `ai-review` không còn hiệu lực; chỉ còn hook `pre-push` (User Story 1).
+
 **Input**: Issue #193. Workflow `ai-review` cũ cần API key và chưa từng chạy thật. Owner muốn OpenCodeReview (OCR) chọn tệp và khớp rule, còn Claude phân tích bằng tài khoản subscription.
 
 ## User Scenarios & Testing *(mandatory)*
