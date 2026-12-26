@@ -3,7 +3,7 @@ WORKDIR /src
 COPY . .
 RUN mvn -B -q -pl coordinator -am package -DskipTests
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 ENV LANG=C.UTF-8 JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=60 -Dstdout.encoding=UTF-8"
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
 RUN useradd --uid 10001 --no-create-home app && install -d -o app /app/data
