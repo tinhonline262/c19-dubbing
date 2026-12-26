@@ -18,19 +18,20 @@ Là giảng viên, tôi nghe thử được đoạn đầu trong lúc phần cò
 
 **Why this priority**: Rút ngắn thời gian chờ mà người dùng cảm nhận được, không cần thêm máy.
 
-**Independent Test**: Cho các đoạn xong lệch thứ tự và kiểm danh sách phát chỉ dài ra đúng thứ tự.
+**Independent Test**: Cho các nhóm xong lệch thứ tự và kiểm danh sách phát chỉ dài ra đúng thứ tự.
 
 **Acceptance Scenarios**:
 
-1. **Given** đoạn 1 đã đọc xong, đoạn 2 chưa, **When** mở danh sách phát, **Then** có đúng phần của đoạn 1.
-2. **Given** đoạn 3 xong trước đoạn 2, **When** mở danh sách phát, **Then** chưa có đoạn 3.
+1. **Given** nhóm 1 đã đọc xong, nhóm 2 chưa, **When** mở danh sách phát, **Then** có đúng phần của nhóm 1.
+2. **Given** nhóm 3 xong trước nhóm 2, **When** mở danh sách phát, **Then** chưa có nhóm 3.
 3. **Given** job xong, **When** mở danh sách phát, **Then** có đủ bài và dấu kết thúc.
 4. **Given** job bị xóa giữa chừng, **When** mở mảnh bất kỳ, **Then** 404.
 
 ### Edge Cases
 
-- Câu cuối của đoạn tràn sang đoạn sau: chỉ phát tới chỗ chắc chắn không đổi nữa.
-- Hình gốc không chép nguyên được vào HLS: mã hóa lại, hoặc bỏ tính năng này cho video đó và nói rõ.
+- Câu cuối của nhóm tràn sang nhóm sau: chỉ phát tới chỗ chắc chắn không đổi nữa.
+- Hình gốc HEVC: chép nguyên với thẻ `hvc1`. Bộ mã không đưa vào HLS được: bỏ tính năng này cho video đó và nói rõ, không mã hóa lại.
+- Chuỗi mảnh tiếng hỏng giữa chừng: ghép lại từ các WAV như cũ.
 - Đoạn đầu dài quá 10 giây mới có câu nói.
 
 ## Requirements *(mandatory)*
@@ -46,8 +47,9 @@ Là giảng viên, tôi nghe thử được đoạn đầu trong lúc phần cò
 
 ### Measurable Outcomes
 
-- **SC-001**: Video 5 phút, giọng Piper, một máy: nghe được đoạn đầu trong 30 giây sau khi chép lời xong.
-- **SC-002**: Cuối video 15 phút, tiếng lệch hình không quá 50 ms so với `dubbed.mp4`.
+- **SC-001**: Video 5 phút, giọng Piper, một máy: nghe được đoạn đầu trong 10 giây sau khi chép lời xong.
+- **SC-002**: Bước ghép của video 5 phút xong trong 1 giây.
+- **SC-003**: Cuối video 15 phút, tiếng lệch hình không quá 50 ms so với `dubbed.mp4`.
 
 ## Assumptions
 

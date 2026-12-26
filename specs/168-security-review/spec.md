@@ -51,3 +51,5 @@ Là khách hàng, tôi đưa thẻ và bài giảng cho một hệ thống đã 
 - Cần xong trước: #107 (Bắt buộc quản trị viên đăng nhập bằng xác minh 2 bước).
 - Cần xong trước: #109 (Chuyển database sang PostgreSQL, khôi phục được tới từng phút).
 - Cần xong trước: #164 (Chuyển kho tệp sang S3 trên cloud, quay lui được).
+- Cần xong trước: #201 (Nhận tiếng trước, xử lý trong lúc hình còn đang tải lên).
+- Cần xong trước: #203 (Tạo thêm bản H.264 cho thiết bị không phát được HEVC).

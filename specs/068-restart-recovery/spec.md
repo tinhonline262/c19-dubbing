@@ -23,7 +23,7 @@ Là người dùng, video của tôi vẫn xong dù hệ thống vừa được 
 **Acceptance Scenarios**:
 
 1. **Given** job đang chép lời, xong 3 trên 5 đoạn, **When** khởi động lại, **Then** chỉ 2 đoạn còn lại được làm, job tới `DONE`.
-2. **Given** job đang dịch, đã lưu câu của 2 trên 5 đoạn, **When** khởi động lại, **Then** chỉ dịch 3 đoạn còn thiếu rồi đi tiếp.
+2. **Given** job đang dịch, đã lưu bản dịch của 5 trên 12 nhóm, **When** khởi động lại, **Then** chỉ dịch các câu còn thiếu rồi đi tiếp, nhóm đã đọc không đọc lại.
 3. **Given** kết quả của lần giao trước khi khởi động lại, **When** gửi tới sau đó, **Then** bị từ chối.
 
 ### Edge Cases

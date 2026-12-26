@@ -4,8 +4,8 @@ import { estimateJob } from "./capacity.ts";
 
 test("khớp bảng thời gian video 5 phút trong docs/design.md", () => {
   const table: [rtf: number, seconds: number[]][] = [
-    [0.14, [58, 35, 30]],
-    [1.3, [336, 174, 142]],
+    [0.14, [50, 27, 21]],
+    [1.3, [329, 167, 113]],
   ];
   for (const [rtf, seconds] of table) {
     seconds.forEach((expected, index) => {
@@ -16,8 +16,8 @@ test("khớp bảng thời gian video 5 phút trong docs/design.md", () => {
 });
 
 test("khớp bảng thời gian video 30 phút trong docs/design.md", () => {
-  assert.equal(Math.round(estimateJob(30, 0.14, 1).totalSeconds), 295);
-  assert.equal(Math.round(estimateJob(30, 0.14, 3).totalSeconds), 113);
+  assert.equal(Math.round(estimateJob(30, 0.14, 1).totalSeconds), 288);
+  assert.equal(Math.round(estimateJob(30, 0.14, 3).totalSeconds), 105);
   assert.equal(Math.round(estimateJob(30, 1.3, 1).totalSeconds / 60), 33);
   assert.equal(Math.round(estimateJob(30, 1.3, 3).totalSeconds / 60), 11);
 });

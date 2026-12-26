@@ -8,7 +8,7 @@
 
 **Status**: Draft, chờ owner duyệt
 
-**Input**: Issue #22. Cả sản phẩm dựa vào việc chép lời đủ đúng và máy đủ nhanh, nhưng mới thử với giọng máy. Issue này đo trên giọng người thật để biết có phải đổi mô hình hay không, trước khi làm tiếp. Theo [bài đo của VietNote ASR](https://github.com/kaisye/vietnote-asr), mô hình đang chọn chỉ nhận đúng khoảng 29% từ tiếng Anh nằm trong câu tiếng Việt, mà bài giảng kỹ thuật thì đầy những từ như vậy.
+**Input**: Issue #22. Cả sản phẩm dựa vào việc chép lời đủ đúng và máy đủ nhanh, nhưng mới thử với giọng máy. Issue này đo trên giọng người thật để biết có phải đổi mô hình hay không, trước khi làm tiếp. Theo [bài đo của VietNote ASR](https://github.com/kaisye/vietnote-asr), mô hình đang chọn chỉ nhận đúng khoảng 29% từ tiếng Anh nằm trong câu tiếng Việt, mà bài giảng kỹ thuật thì đầy những từ như vậy. Bản dự kiến thay vào lúc mở bán, được phép dùng thương mại, còn thấp hơn: khoảng 14%.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -44,7 +44,7 @@ Là owner, tôi có số thật để quyết định giữ hay đổi mô hình
 
 ### Measurable Outcomes
 
-- **SC-001**: Có số đo trên ít nhất 5 phút giọng người thật.
+- **SC-001**: Có số đo của cả hai mô hình trên ít nhất 5 phút giọng người thật.
 - **SC-002**: WER trên 25% thì báo owner ngay trong issue, trước khi làm tiếp.
 
 ## Assumptions
@@ -54,3 +54,4 @@ Là owner, tôi có số thật để quyết định giữ hay đổi mô hình
 - Cần xong trước: #44 (Tạo video bài giảng mẫu bằng giọng tổng hợp).
 - Cần xong trước: #56 (Chép lời một tệp âm thanh tiếng Việt thành các câu có mốc thời gian).
 - Cần xong trước: #57 (Đọc một câu tiếng Anh thành âm thanh).
+- Cần xong trước: #53 (Dịch các câu bằng Gemini và từ chối phản hồi sai).

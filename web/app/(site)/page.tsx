@@ -158,7 +158,7 @@ export default function HomePage() {
               lợi.
             </p>
             <p className="mt-4 text-sm text-white/70">
-              Ước tính từ tốc độ đo ngày 19/12/2026 trên máy ảo 2 vCPU, chưa tính thời gian tải tệp.
+              Ước tính từ tốc độ đo tháng 12/2026 trên máy chủ 4 vCPU, chưa tính thời gian tải tệp.
             </p>
           </SectionHeading>
           <div data-reveal className="frame-pad border-t py-12 lg:border-t-0">

@@ -38,8 +38,8 @@ const FUNCTIONS = [
 ] as const;
 
 const VOICES = [
-  { name: "Piper", rtf: "0,14", score: "Chưa có", use: "Mặc định, xong nhanh" },
-  { name: "Kokoro 82M", rtf: "1,3", score: "4,44", use: "Nghe tự nhiên hơn, cần nhiều máy" },
+  { name: "Piper", rtf: "0,14", score: "4,20", use: "Mặc định, xong nhanh" },
+  { name: "Kokoro 82M", rtf: "1,3", score: "4,48", use: "Nghe tự nhiên hơn, cần nhiều máy" },
 ] as const;
 
 const EXCLUSIONS = [
@@ -111,7 +111,7 @@ export default function PlatformPage() {
             </tbody>
           </Table>
           <p className="frame-pad border-t py-4 text-sm text-faint">
-            Tốc độ đo trên một luồng CPU của máy chủ 4 vCPU, ngày 24/12/2026. Điểm tự nhiên do máy chấm, lấy từ một bài đo của bên thứ ba.
+            Tốc độ đo trên một luồng CPU của máy chủ 4 vCPU, tháng 12/2026. Điểm tự nhiên do máy chấm trên 20 câu bài giảng.
           </p>
         </div>
       </Section>

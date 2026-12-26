@@ -176,7 +176,8 @@ Quy trình và người duyệt ở [CONTRIBUTING.md](CONTRIBUTING.md); hướng
 ## Giấy phép
 
 Mã nguồn theo giấy phép MIT, xem [LICENSE](LICENSE). Mô hình AI không nằm trong repo và có giấy
-phép riêng; mô hình chép lời dự kiến (Zipformer 30M) theo CC BY-NC-ND, chỉ dùng phi thương mại.
+phép riêng; mô hình chép lời dự kiến (Zipformer 30M) theo CC BY-NC-ND, chỉ dùng phi thương mại, và phải thay trước
+khi mở bán ([#106](https://github.com/tinhonline262/c19-dubbing/issues/106)).
 
 <p align="right">(<a href="#readme-top">lên đầu</a>)</p>
 

@@ -72,13 +72,13 @@ Không dùng Singleton tự viết (Spring lo vòng đời), Abstract Factory, C
 
 ```java
 record Lang(String tag) {}                    // BCP 47: vi, en, ja, pt-BR; kiểm tra khi tạo
-record Voice(String id, Lang lang, String engine, String model, double charsPerSecond) {}
+record Voice(String id, Lang lang, String engine, String model, String lexicon, double charsPerSecond) {}
 record DubSpec(Lang source, Lang target, String voiceId) {}
 record Capability(String kind, String key) {} // TRANSCRIBE:vi, SYNTHESIZE:en-ljspeech
 
 interface SpeechRecognizer  { Set<Lang> languages(); List<Line> recognize(Path wav, Lang lang); }
-interface SpeechSynthesizer { String engine(); Path synthesize(String text, Voice voice, double speed); }
-interface Translator        { void translate(List<Line> lines, Lang from, Lang to, Consumer<Line> onLine); }  // gọi onLine cho từng câu đã kiểm, theo thứ tự
+interface SpeechSynthesizer { String engine(); Path synthesize(String text, Voice voice); }  // luôn ở tốc độ gốc; co lại là việc của TempoStretch
+interface Translator        { void translate(List<Line> lines, Lang from, Lang to, Consumer<Line> onTranslated, Consumer<Line> onCleaned); }  // gọi cho từng câu đã kiểm; hai dòng độc lập, mỗi dòng theo thứ tự
 interface LanguageCatalog   { Optional<Voice> voice(String id); Set<Lang> sources(); }
 ```
 
@@ -91,13 +91,14 @@ interface LanguageCatalog   { Optional<Voice> voice(String id); Set<Lang> source
 recognizers:
   vi: {engine: sherpa-zipformer, model: zipformer-vi-30m}
 voices:
-  en-ljspeech: {language: en, engine: piper,  model: en_US-ljspeech-medium, chars-per-second: 16}
-  en-kokoro:   {language: en, engine: kokoro, model: kokoro-en-v0_19,       chars-per-second: 17}   # Phase 2
+  en-ljspeech: {language: en, engine: piper,  model: en_US-ljspeech-medium, lexicon: lexicon-en-gb.txt, chars-per-second: 16}
+  en-kokoro:   {language: en, engine: kokoro, model: kokoro-en-v0_19,       lexicon: lexicon-en-us.txt, chars-per-second: 17}   # Phase 2
 ```
 
 - **Mỗi job là một `DubSpec`:** một bài giảng, một ngôn ngữ đích, một giọng. Thêm tiếng Nhật cho bài đã có bản tiếng Anh là một job mới, chép sang lời Việt đã có nên không chép lời lại.
 - **Giao đúng việc:** worker khai báo `Capability` khi đăng ký và chỉ nhận việc nó có mô hình. Việc không có worker nào làm được thì job báo rõ lý do sau 5 phút.
 - **Tốc độ nói theo từng giọng:** `chars-per-second` là số đo, không suy từ ngôn ngữ khác. Tiếng Nhật và tiếng Trung có số ký tự mỗi giây thấp hơn nhiều.
+- **Từ điển theo từng giọng:** giọng học bằng âm vị kiểu nào thì phải dùng từ điển kiểu đó, nếu không sẽ đọc sai rất nhiều từ.
 - **Prompt dịch:** một mẫu chung nhận tên hai ngôn ngữ, cộng bảng thuật ngữ nếu có. Không viết prompt riêng cho từng cặp.
 - **Tên tệp và bộ nhớ đệm:** tên phụ đề và khóa bộ nhớ đệm có mã ngôn ngữ hoặc mã giọng, và luôn có mã chủ sở hữu.
 - **Giao diện:** API trả mã lỗi, còn câu chữ nằm trong tệp ngôn ngữ của web và tiện ích.

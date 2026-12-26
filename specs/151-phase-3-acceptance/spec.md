@@ -29,6 +29,7 @@ Là owner, tôi biết sinh viên xem được bài mà không phải hỏi gì.
 ### Edge Cases
 
 - Sinh viên dùng máy cũ không phát được: ghi loại máy và trình duyệt.
+- Video HEVC trên máy không có bộ giải mã: ghi riêng, không tính là trượt cổng, vì #203 làm ở Phase 5.
 
 ## Requirements *(mandatory)*
 

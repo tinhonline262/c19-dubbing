@@ -30,6 +30,7 @@ Là sinh viên, tôi bấm link trong nhóm lớp và xem được ngay trên đ
 
 - Trình duyệt trong ứng dụng nhắn tin chặn tự phát: hiện nút phát rõ ràng.
 - Mạng 3G: có hình trong 5 giây hoặc hiện đang tải.
+- Máy không giải mã được HEVC của video quay bằng điện thoại: nói rõ lý do, cho tải về nếu chủ cho phép; bản H.264 tự tạo thì để #203.
 - Địa chỉ không có mã: đưa về trang chủ.
 
 ## Requirements *(mandatory)*

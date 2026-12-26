@@ -29,6 +29,7 @@ Là người xem, tôi nghe câu tiếng Anh bắt đầu gần đúng lúc gi�
 ### Edge Cases
 
 - Hai câu có cùng mốc bắt đầu: chỗ trống không dương, không được chia cho 0.
+- Tốc độ tối đa bằng 1: mọi câu giữ nguyên độ dài, câu tràn đẩy lùi câu sau.
 - Câu cuối cùng: chỗ trống tính tới hết video.
 - Danh sách rỗng.
 

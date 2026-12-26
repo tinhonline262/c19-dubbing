@@ -1,4 +1,4 @@
-# Feature Specification: Sửa bản dịch rồi chỉ đọc lại đoạn có câu vừa sửa
+# Feature Specification: Sửa bản dịch rồi chỉ đọc lại câu vừa sửa
 
 **Feature Branch**: `139-utterance-edit`
 
@@ -12,17 +12,17 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Sửa bản dịch rồi chỉ đọc lại đoạn có câu vừa sửa (Priority: P1)
+### User Story 1 - Sửa bản dịch rồi chỉ đọc lại câu vừa sửa (Priority: P1)
 
 Là giảng viên, tôi sửa một câu dịch sai và có bản mới trong một phút.
 
 **Why this priority**: Đây là cổng của Phase 3, và là lý do người dùng tin được kết quả của máy.
 
-**Independent Test**: Động cơ giả đếm số đoạn được đọc lại; thử tay với video mẫu 5 phút.
+**Independent Test**: Động cơ giả đếm số câu được đọc lại; thử tay với video mẫu 5 phút.
 
 **Acceptance Scenarios**:
 
-1. **Given** video 5 phút đã xong, **When** sửa một câu, **Then** có bản mới trong 1 phút, chỉ một đoạn được đọc lại.
+1. **Given** video 5 phút đã xong, **When** sửa một câu, **Then** có bản mới trong 1 phút, chỉ câu đó được đọc lại.
 2. **Given** đang có bản mới dở dang, **When** mở video, **Then** vẫn xem được bản cũ.
 3. **Given** đọc lại bị hỏng, **When** chờ, **Then** giữ bản cũ, câu vừa sửa được báo lỗi.
 4. **Given** khôi phục bản máy dịch, **When** gửi lại đúng câu cũ, **Then** `isEdited` trở về false.
@@ -49,7 +49,7 @@ Là giảng viên, tôi sửa một câu dịch sai và có bản mới trong m�
 ### Measurable Outcomes
 
 - **SC-001**: Sửa một câu của video 5 phút: có bản mới trong 1 phút với một máy xử lý.
-- **SC-002**: Sửa ba câu ở ba đoạn khác nhau: đúng ba đoạn được đọc lại.
+- **SC-002**: Sửa ba câu ở ba chỗ khác nhau: đúng ba câu được đọc lại.
 
 ## Assumptions
 

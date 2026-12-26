@@ -49,5 +49,5 @@ Là giảng viên, tôi vừa xem vừa sửa, không phải mở trang khác.
 
 - Ngoài phạm vi: không tự gửi khi người dùng còn đang gõ.
 - Ngoài phạm vi: không làm lịch sử nhiều phiên bản: chỉ có bản máy dịch và bản hiện tại.
-- Cần xong trước: #139 (Sửa bản dịch rồi chỉ đọc lại đoạn có câu vừa sửa).
+- Cần xong trước: #139 (Sửa bản dịch rồi chỉ đọc lại câu vừa sửa).
 - Cần xong trước: #96 (Thử tự động cả luồng người dùng bằng trình duyệt trong mọi PR).

@@ -12,13 +12,13 @@ export const metadata: Metadata = {
 
 // Theo docs/phases.md; đổi ở đó thì sửa ở đây. Mốc của đồ án cố ý không đưa lên trang này.
 const PHASES = [
-  { id: "1", title: "End-to-End Dubbing MVP", dates: "Dự kiến 19/1/2027", isCurrent: true, result: "Đăng nhập, tải video trên web, nhận bản tiếng Anh", gate: "9 trên 10 video 5 phút tự xong; chặn được bốn ca tấn công qua lời nói" },
-  { id: "2", title: "Nhiều máy, khớp hình", dates: "Dự kiến 27/1/2027", isCurrent: false, result: "Nhanh hơn nhờ nhiều máy, lời khớp hình hơn, đứt mạng không phải gửi lại từ đầu, mã hóa đường truyền giữa các máy", gate: "95% số câu lệch không quá 800 ms; tắt một máy thì việc được giao lại trong 40 giây" },
-  { id: "1B", title: "Quản trị, credit, mua thử", dates: "Dự kiến 2/2/2027", isCurrent: false, result: "Xem và dùng credit, mua thử bằng tiền giả", gate: "Sổ credit khớp với mọi video, lần chỉnh và đơn mua thử" },
-  { id: "3", title: "Sửa lời và chia sẻ", dates: "Dự kiến 8/3/2027", isCurrent: false, result: "Sửa từng câu, xem khi đang xử lý, gửi link cho người khác", gate: "Sửa một câu có bản mới trong 1 phút; thu hồi link thì mất quyền xem ngay" },
-  { id: "4", title: "CLI và khóa API", dates: "Dự kiến 23/3/2027", isCurrent: false, result: "Tải lên và lấy kết quả bằng dòng lệnh", gate: "Thu hồi khóa có hiệu lực trong 1 phút" },
-  { id: "5", title: "Go-live", dates: "Dự kiến 6/4/2027", isCurrent: false, result: "Ai cũng đăng ký được, mua gói thật", gate: "Hỏng một máy không mất dữ liệu; đã rà bảo mật; gói mua, đổi, hủy được và có hóa đơn" },
-  { id: "6", title: "Mở rộng", dates: "Dự kiến 22/4/2027", isCurrent: false, result: "Tiện ích Chrome, thêm ngôn ngữ, mất một máy chủ vẫn chạy", gate: "Tắt một máy điều phối mà không mất video nào" },
+  { id: "1", title: "End-to-End Dubbing MVP", dates: "Dự kiến 22/1/2027", isCurrent: true, result: "Đăng nhập, tải video trên web, nhận bản tiếng Anh", gate: "9 trên 10 video 5 phút tự xong; chặn được bốn ca tấn công qua lời nói" },
+  { id: "2", title: "Nhiều máy, khớp hình", dates: "Dự kiến 30/1/2027", isCurrent: false, result: "Nhanh hơn nhờ nhiều máy, lời khớp hình hơn, đứt mạng không phải gửi lại từ đầu, mã hóa đường truyền giữa các máy", gate: "95% số câu lệch không quá 800 ms; tắt một máy thì việc được giao lại trong 40 giây" },
+  { id: "1B", title: "Quản trị, credit, mua thử", dates: "Dự kiến 27/2/2027", isCurrent: false, result: "Xem và dùng credit, mua thử bằng tiền giả", gate: "Sổ credit khớp với mọi video, lần chỉnh và đơn mua thử" },
+  { id: "3", title: "Sửa lời và chia sẻ", dates: "Dự kiến 13/3/2027", isCurrent: false, result: "Sửa từng câu, xem khi đang xử lý, gửi link cho người khác", gate: "Sửa một câu có bản mới trong 1 phút; thu hồi link thì mất quyền xem ngay" },
+  { id: "4", title: "CLI và khóa API", dates: "Dự kiến 27/3/2027", isCurrent: false, result: "Tải lên và lấy kết quả bằng dòng lệnh", gate: "Thu hồi khóa có hiệu lực trong 1 phút" },
+  { id: "5", title: "Go-live", dates: "Dự kiến 14/4/2027", isCurrent: false, result: "Ai cũng đăng ký được, mua gói thật", gate: "Video 5 phút xong trong 30 giây, đo trên server thật; hỏng một máy không mất dữ liệu; gói mua, đổi, hủy được và có hóa đơn" },
+  { id: "6", title: "Mở rộng", dates: "Dự kiến 6/5/2027", isCurrent: false, result: "Tiện ích Chrome, thêm ngôn ngữ, mất một máy chủ vẫn chạy", gate: "Tắt một máy điều phối mà không mất video nào" },
 ] as const;
 
 export default function RoadmapPage() {
