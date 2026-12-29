@@ -1,4 +1,4 @@
-FROM maven:3.10.0-eclipse-temurin-27 AS build
+FROM maven:3.10.2-eclipse-temurin-27 AS build
 WORKDIR /src
 COPY . .
 RUN mvn -B -q -pl worker -am package -DskipTests
